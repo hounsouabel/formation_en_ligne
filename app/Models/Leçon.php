@@ -1,0 +1,38 @@
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Leçon extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'titre',
+        'contenu',
+        'video_url',
+        'document_url',
+        'live_link',
+        'duree',
+        'module_id',
+        'cour_id',
+    ];
+
+    /**
+     * Relation avec le cours associé.
+     */
+    public function module()
+    {
+        return $this->belongsTo('App\Models\Module');
+    }
+
+    /**
+     * Relation avec le cours associé.
+     */
+
+    public function cour()
+    {
+        return $this->belongsTo('App\Models\Cour');
+    }
+}

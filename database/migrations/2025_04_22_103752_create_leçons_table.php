@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('leçons', function (Blueprint $table) {
+            $table->id();
+            $table->string('titre', 1000);
+            $table->enum('contenu', ['video', 'document', 'live']);
+            $table->string('video_url', 1000)->nullable();
+            $table->string('document_url', 1000)->nullable();
+            $table->string('live_link', 1000)->nullable();
+            $table->string('duree');
+            $table->unsignedBigInteger('module_id');
+            $table->unsignedBigInteger('cour_id');
+            $table->timestamps();
+
+            $table->foreign('module_id')->references('id')->on('modules')->onDelete('cascade');
+            $table->foreign('cour_id')->references('id')->on('cours')->onDelete('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('leçons');
+    }
+};
