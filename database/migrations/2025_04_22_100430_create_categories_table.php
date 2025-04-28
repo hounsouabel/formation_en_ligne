@@ -14,11 +14,7 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('nom')->unique();
-            $table->string('slug')->nullable();
             $table->timestamps();
-            $table->softDeletes();
-
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
         });
     }
 

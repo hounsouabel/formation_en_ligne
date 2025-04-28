@@ -5,14 +5,14 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use InvalidArgumentException;
-use NotificationChannels\WebPush\HasPushSubscriptions;
+use Illuminate\Database\Eloquent\Model;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasPushSubscriptions;
+    use HasFactory;
+    use HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -20,9 +20,20 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'nom', 'prenom', 'email', 'role', 'email_verified_at', 'password', 'telephone', 'biographie',
-        'isActive', 'photo', 'statut', 'remember_token', 'fcm_token',
-        'created_at', 'updated_at'
+        'nom', 
+        'prenom', 
+        'email', 
+        'telephone', 
+        'email_verified_at', 
+        'password', 
+        'cv', 
+        'domaine_formation', 
+        'isActive', 
+        'photo', 
+        'verification_code', 
+        'remember_token', 
+        'created_at', 
+        'updated_at'
     ];
 
     /**
@@ -33,11 +44,25 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'verification_code', // Masquer le code de vérification dans les réponses JSON
     ];
 
-    protected $casts = 
-    [
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Generate a verification code for the user.
+     */
+    public function generateVerificationCode(): void
+    {
+        $this->verification_code = rand(100000, 999999); // Génère un code à 6 chiffres
+        $this->save();
+    }
 }
