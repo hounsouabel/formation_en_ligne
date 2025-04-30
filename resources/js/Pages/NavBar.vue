@@ -16,124 +16,29 @@
             <div class="auth-buttons">
                 <button class="btn btn-login"><a href="/login">Connexion</a></button>
                 <button class="btn btn-signup"><a href="/choixprofile">Inscription</a></button>
+                <!-- Icône de déconnexion avec tooltip -->
+                <div class="logout-container" @click="handleLogout">
+                    <i class="fas fa-sign-out-alt logout-icon"></i>
+                    <span class="logout-tooltip">Déconnexion</span>
+                </div>
             </div>
         </nav>
       </header>
     </div>
 </template>
-  <script>
-     export default {
-     name: 'NavBar',
-     };
-  </script>
 
-    <style scoped>
-          
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+<script>
+export default {
+    name: 'NavBar',
+    methods: {
+        handleLogout() {
+            // Votre logique de déconnexion ici
+            console.log("Déconnexion de l'utilisateur");
+            // Redirection vers la page de login par exemple
+            window.location.href = '/login';
         }
-        
-        body {
-            background-color: #f5f7fa;
-            color:  #103F69;
-        }
-        
-        /* Header */
-        header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo img {
-            height: 40px;
-            margin-right: 10px;
-        }
-        
-        .logo h1 {
-            color: var(--primary-color);
-            font-size: 1.5rem;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 2rem;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: black;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color:  #103F69;
-        }
-        
-        .auth-buttons .btn {
-            margin-left: 1rem;
-            padding: 0.5rem 1.5rem;
-            border-radius: 5px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .btn-login {
-            
-            background-color: transparent;
-            border: 1px solid  #103F69;
-            color:  #103F69;
-        }
-        .btn-login a{
-            text-decoration: none;
-            color :#103F69;
-        }
-        .btn-login:hover {
-            background-color:  #103F69;
-        }
-        .btn-login a:hover {
-            background-color:  #103F69;
-            color: #FFFFFF;
-        }
-        
-        .btn-signup {
-           
-            background-color:  #103F69;
-            border: 1px solid  #103F69;
-            color: #FFFFFF;
-        }
-        .btn-signup a{
-            text-decoration: none;
-            color :#FFFFFF;
-        }
-        .btn-signup:hover {
-            background-color:  #103F69;
-            border-color:  #103F69;
-        }
-    </style>
+    }
+};
+import '../Styles/NavBar.css';
+</script>
+
