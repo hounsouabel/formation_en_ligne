@@ -3,7 +3,7 @@
         <header>
         <nav class="navbar">
             <div class="logo">
-                <img src="C:\xampp\htdocs\agrivision\resources\images\logo.jpg" alt="AgriLearn Logo">
+                <img :src="logo" alt="AgriLearn Logo">
                 <h1>Agrivision</h1>
             </div>
             <ul class="nav-links">
@@ -21,11 +21,18 @@
       </header>
     </div>
 </template>
-  <script>
-     export default {
-     name: 'NavBar',
-     };
-  </script>
+<script>
+import logo from '../../images/logo.jpg'; // Chemin relatif
+
+export default {
+  name: 'NavBar',
+  data() {
+    return {
+      logo,
+    };
+  },
+};
+</script>
 
     <style scoped>
           

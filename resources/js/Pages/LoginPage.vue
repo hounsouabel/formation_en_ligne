@@ -38,37 +38,41 @@
     },
     methods: {
       login() {
-        // Ici, vous implémenterez la logique de connexion de l'utilisateur.
-        // Cela impliquera généralement d'envoyer une requête à votre backend
-        // avec les informations d'identification (email et mot de passe).
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]');
+        if (!csrfToken) {
+          alert('CSRF token manquant. Veuillez vérifier votre configuration.');
+          return;
+      }
+        const userData = {
+          email: this.email,
+          password: this.motdepasse,
+        };
   
         console.log('Tentative de connexion avec:', this.email, this.motdepasse);
   
-        // Exemple de requête (vous devrez adapter cela à votre API):
-        // fetch('/api/login', {
-        //   method: 'POST',
-        //   headers: {
-        //     'Content-Type': 'application/json',
-        //   },
-        //   body: JSON.stringify({
-        //     email: this.email,
-        //     password: this.motdepasse,
-        //   }),
-        // })
-        // .then(response => response.json())
-        // .then(data => {
-        //   if (data.success) {
-        //     // Rediriger l'utilisateur vers la page d'accueil ou une autre page après la connexion
-        //     this.$router.push('/');
-        //   } else {
-        //     // Afficher un message d'erreur à l'utilisateur
-        //     alert('Identifiants incorrects.');
-        //   }
-        // })
-        // .catch(error => {
-        //   console.error('Erreur lors de la connexion:', error);
-        //   alert('Une erreur s\'est produite lors de la connexion.');
-        // });
+        // Envoyer une requête POST au backend
+        fetch('/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken.getAttribute('content'),
+          },
+          body: JSON.stringify(userData),
+        })
+        .then(response => response.json())
+      .then(data => {
+        if (data.message === 'Connexion réussie !') {
+          alert(data.message);
+          window.location.href = '/'; // Rediriger vers la page d'accueil
+        } else {
+          alert(data.message); // Afficher un message d'erreur
+       }
+      })
+      .catch(error => {
+        console.error('Erreur lors de la connexion :', error);
+        alert('Une erreur s\'est produite.');
+      });
       },
     },
   };
