@@ -1,8 +1,80 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 
 
+Route::get('/', function () {
+    return Inertia::render('HomePage', [
+        'message' => 'Bienvenue sur Inertia.js avec Vue.js',
+    ]);
+});
 
+Route::get('/signup', function () {
+    return Inertia::render('SignUpPage');
+});
 
+Route::get('/login', function () {
+    return Inertia::render('LoginPage');
+});
+
+Route::get('/formation', function () {
+    return Inertia::render('FormationPage');
+});
+
+Route::get('/detailformation', function () {
+    return Inertia::render('DetailFormation');
+});
+
+Route::get('/navbar', function () {
+    return Inertia::render('NavBar');
+});
+
+Route::get('/formulaire', function () {
+    return Inertia::render('Formulaire');
+});
+
+Route::get('/contactus', function () {
+    return Inertia::render('ContactUs');
+});
+
+Route::get('/choixprofile', function () {
+    return Inertia::render('ChoixInscription');
+});
+
+Route::get('/pdfviewer', function () {
+    return Inertia::render('PdfViewer');
+});
+Route::get('/dashboard-admin', function () {
+    return view('layout_admin.layout');
+})->name('setAdmin.dashboard');
+
+Route::get('/dashboard-trainer', function () {
+    return view('layout_trainer.layout');
+})->name('setTrainer.dashboard');
+
+// Routes pour CategorieController
+Route::controller(CategorieController::class)->group(function() {
+    Route::get('admin/categories/index', 'index')->name('categories.index');
+    Route::get('/admin/categories/create', 'create')->name('categories.create');
+    Route::post('/admin/categories/store', 'store')->name('categories.store');
+    Route::get('/admin/categories/{categorie}', 'show')->name('categories.show');
+    Route::get('/admin/edit/{id}', 'edit')->name('categories.edit');
+    Route::put('/admin/categories/update/{categorie}', 'update')->name('categories.update');
+    Route::delete('/admin/categories/delete/{categorie}', 'destroy')->name('categories.destroy');
+    });
+
+// Route pour afficher la liste des apprenants
+Route::get('/apprenants', [UserController::class, 'listApprenants'])->name('apprenants.index');
+
+// Route pour enregistrer un utilisateur (inscription)
+Route::post('/register', [UserController::class, 'register'])->name('register');
+
+// Route pour la connexion
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+// Route pour la déconnexion
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

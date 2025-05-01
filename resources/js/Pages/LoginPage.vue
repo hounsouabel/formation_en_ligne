@@ -19,7 +19,6 @@
           <p class="forgot-password"><a href="#">Mot de passe oublié ?</a></p>
         </div>
       </section>
-      
     </div>
   </template>
   
@@ -76,115 +75,7 @@
       },
     },
   };
+  import '../Styles/Login.css';
   </script>
   
-  <style scoped>
-  .auth-page {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
   
-  .auth-section {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem 5%;
-    background-color: #f5f7fa;
-  }
-  
-  .auth-container {
-    background-color: white;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 400px;
-  }
-  
-  .auth-container h2 {
-    text-align: center;
-    color: var(--primary-color);
-    margin-bottom: 1.5rem;
-  }
-  
-  .form-group {
-    margin-bottom: 1rem;
-  }
-  
-  .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--dark-color);
-    font-weight: 500;
-  }
-  
-  .form-group input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 1rem;
-  }
-  
-  .btn-primary {
-    display: block;
-    width: 100%;
-    padding: 0.75rem;
-    background-color:  #103F69;
-    color:  #FFFFFF;
-    border: none;
-    border-radius: 5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
-  
-  .btn-primary:hover {
-    background-color:  #103F69;
-  }
-  
-  .signup-link {
-    text-align: center;
-    margin-top: 1rem;
-    color: #7f8c8d;
-    font-size: 0.9rem;
-  }
-  
-  .signup-link a {
-    color:  #103F69;
-    text-decoration: none;
-    font-weight: 500;
-  }
-  
-  .signup-link a:hover {
-    text-decoration: underline;
-  }
-  
-  .forgot-password {
-    text-align: center;
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-  }
-  
-  .forgot-password a {
-    color: red;
-    text-decoration: none;
-  }
-  
-  .forgot-password a:hover {
-    text-decoration: underline;
-  }
-  
-  /* Style pour le bouton actif dans la navigation */
-  .auth-buttons .active {
-    background-color:  #103F69;
-    color: white;
-  }
-  
-  .auth-buttons .active:hover {
-    background-color:  #103F69;
-    color: white;
-  }
-  </style>

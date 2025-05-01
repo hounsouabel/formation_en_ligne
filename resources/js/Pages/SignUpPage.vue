@@ -90,68 +90,9 @@ export default {
           this.loading = false;
         },
       });
+
+      }
     },
-  },
-};
-</script>
-
-<style scoped>
-.auth-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-.auth-section {
-  flex-grow: 1;
-}
-
-.auth-container {
-  max-width: 400px;
-  margin: 0 auto;
-  padding: 20px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.btn-primary {
-  width: 100%;
-  padding: 10px;
-  background-color: #007bff;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.btn-primary:disabled {
-  background-color: #ccc;
-}
-
-.success-message {
-  color: green;
-  margin-top: 10px;
-}
-
-.error-message {
-  color: red;
-  margin-top: 10px;
-}
-</style>
+  };
+  import '../Styles/SignUp.css';
+  </script>

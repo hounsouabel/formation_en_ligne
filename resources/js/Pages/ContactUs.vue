@@ -1,7 +1,7 @@
 <template>
     <div>
         <NavBar/>
-        <header>
+        <header class="header">
         <div class="container">
             <h1>Contactez-nous</h1>
             <p>Nous sommes à votre écoute pour toute question, suggestion ou demande d'assistance</p>
@@ -11,7 +11,7 @@
         <div class="contact-grid">
             <div class="contact-card">
                 <div class="contact-icon">
-                    <i class="fas fa-phone-alt"></i>
+                    <i class="fa-solid fa-phone"></i>
                 </div>
                 <div class="contact-method">
                     <h3>Support téléphonique</h3>
@@ -105,163 +105,6 @@
     NavBar
     },
 }
+import '../Styles/ContactUs.css';
 </script>
 
-<style scoped>
-       
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #FFFFFF;
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        header {
-            background: linear-gradient(135deg, #103F69, #FFFFFF);
-            color: #FFFFFF;
-            padding: 20px 0;
-            text-align: center;
-            border-radius: 0 0 10px 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        h1 {
-            margin-bottom: 10px;
-        }
-        
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .contact-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .contact-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-        
-        .contact-icon {
-            font-size: 2.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 20px;
-        }
-        
-        .contact-method {
-            margin-bottom: 30px;
-        }
-        
-        .contact-method h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-        
-        .contact-info {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        
-        .contact-info i {
-            margin-right: 10px;
-            color: var(--secondary-color);
-        }
-        
-        .suggestion-form {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-        
-        input, textarea, select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
-            transition: border 0.3s ease;
-        }
-        
-        input:focus, textarea:focus, select:focus {
-            border-color: var(--secondary-color);
-            outline: none;
-        }
-        
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-        
-        button {
-            background-color: #103F69;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-            width: 100%;
-        }
-        
-        button:hover {
-            background-color: #103F69;
-        }
-        
-        .success-message {
-            display: none;
-            background-color: #006633;
-            color: white;
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 20px;
-            text-align: center;
-        }
-        
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            padding: 20px;
-            color: #FFFFFF;
-            font-size: 14px;
-        }
-        
-        @media (max-width: 768px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
