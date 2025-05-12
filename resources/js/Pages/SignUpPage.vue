@@ -2,60 +2,38 @@
   <div class="auth-page">
     <NavBar />
     <section class="auth-section">
-      <div class="auth-containers">
-        <h2>Créer un compte</h2>
+
+      <div class="auth-container">
+        <h2>Inscription</h2>
         <form @submit.prevent="register">
           <div class="form-group">
             <label for="nom">Nom</label>
-            <input type="text" id="nom" v-model="nom" required>
+            <input type="text" id="nom" v-model="nom" required />
           </div>
           <div class="form-group">
             <label for="prenom">Prénom</label>
-            <input type="text" id="prenom" v-model="prenom" required>
+            <input type="text" id="prenom" v-model="prenom" required />
           </div>
           <div class="form-group">
-            <label for="email">Adresse e-mail</label>
-            <input type="email" id="email" v-model="email" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" v-model="email" required />
           </div>
           <div class="form-group">
-            <label for="phone">Numero de télephone</label>
-            <input type="phone" id="phone" v-model="phone" required>
+            <label for="phone">Téléphone</label>
+            <input type="text" id="phone" v-model="phone" required />
           </div>
-          <div class="form-group password-input">
+          <div class="form-group">
             <label for="motdepasse">Mot de passe</label>
-            <input
-              :type="passwordVisible ? 'text' : 'password'"
-              id="motdepasse"
-              v-model="motdepasse"
-              required
-            >
-            <button
-              type="button"
-              class="toggle-password"
-              @click="togglePasswordVisibility"
-            >
-              <font-awesome-icon :icon="passwordVisible ? faEyeSlash : faEye" />
-            </button>
+            <input type="password" id="motdepasse" v-model="motdepasse" required />
           </div>
-          <div class="form-group password-input">
+          <div class="form-group">
             <label for="confirmation">Confirmer le mot de passe</label>
-            <input
-              :type="confirmationVisible ? 'text' : 'password'"
-              id="confirmation"
-              v-model="confirmation"
-              required
-            >
-            <button
-              type="button"
-              class="toggle-password"
-              @click="toggleConfirmationVisibility"
-            >
-              <font-awesome-icon :icon="confirmationVisible ? faEyeSlash : faEye" />
-            </button>
+            <input type="password" id="confirmation" v-model="confirmation" required />
           </div>
-          <button type="submit" class="btn btn-primary">S'inscrire</button>
+          <button type="submit" class="btn-primary" :disabled="loading">S'inscrire</button>
+          <p v-if="successMessage" class="success-message">{{ successMessage }}</p>
+          <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
         </form>
-        <p class="login-link">Déjà un compte ? <a href="/login">Connectez-vous</a></p>
       </div>
     </section>
   </div>

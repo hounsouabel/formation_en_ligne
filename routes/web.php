@@ -3,7 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\CategorieController;
-use App\Http\Controllers\Admin\FormateurController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
+
 
 Route::get('/', function () {
     return Inertia::render('HomePage', [
@@ -105,12 +107,14 @@ Route::controller(CategorieController::class)->group(function() {
     Route::delete('/admin/categories/delete/{categorie}', 'destroy')->name('categories.destroy');
     });
 
-// Route pour FormateurController
-Route::controller(FormateurController::class)->group(function() {
-    Route::get('/admin/formateurs/index', 'index')->name('formateurs.index');
-    Route::get('/admin/formateurs/create', 'create')->name('formateurs.create');
-    Route::post('/admin/formateurs/store', 'store')->name('formateurs.store');
-    Route::get('/admin/formateurs/{formateur}/edit', 'edit')->name('formateurs.edit');
-    Route::put('/admin/formateurs/{formateur}', 'update')->name('formateurs.update');
-    Route::delete('/admin/formateurs/{formateur}', 'destroy')->name('formateurs.destroy');
-    });
+// Route pour afficher la liste des apprenants
+Route::get('/apprenants', [UserController::class, 'listApprenants'])->name('apprenants.index');
+
+// Route pour enregistrer un utilisateur (inscription)
+Route::post('/register', [UserController::class, 'register'])->name('register');
+
+// Route pour la connexion
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+// Route pour la déconnexion
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

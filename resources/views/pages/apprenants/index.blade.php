@@ -19,7 +19,7 @@
                 <div class="card-body">
                   <h4 class="card-title">Striped Table</h4>
                   <div>
-                    <a class="nav-link" href="{{route('formateurs.create')}}">
+                    <a class="nav-link" href="">
                         <button type="button" class="btn btn-primary btn-icon-text btn-rounded">
                             <i class="ti-plus btn-icon-prepend"></i>Ajouter une catégorie
                         </button>
@@ -29,9 +29,6 @@
                     <table class="table table-striped">
                       <thead>
                         <tr>
-                          <th>
-                            N°
-                          </th>
                           <th>
                             Nom
                           </th>
@@ -44,58 +41,34 @@
                           <th>
                             Téléphone
                           </th>
-                          <th>
-                            Mot de passe
-                          </th>
-                          <th>
-                            Biographie
-                          </th>
-                          <th>
-                            Photo
-                          </th>
-                          <th>
-                            Actions
-                          </th>
                         </tr>
                       </thead>
                       <tbody>
-                      @foreach ($formateurs as $user)
+                      @foreach ($apprenants as $apprenant)
                         <tr data-item-id="1">
-                          <td class="py-1">
-                            {{$user->id}}
+                          <td>
+                            {{$apprenant->nom}}
                           </td>
                           <td>
-                            {{$user->nom ?? 'À compléter'}}
+                            {{$apprenant->prenom}}
                           </td>
                           <td>
-                            {{$user->prenom}}
+                            {{$apprenant->email}}
                           </td>
                           <td>
-                            {{$user->email}}
-                          </td>
-                          <td>
-                            {{$user->telephone}}
-                          </td>
-                          <td>
-                            {{$user->password}}
-                          </td>
-                          <td>
-                            {{$user->biographie}}
-                          </td>
-                          <td>
-                            <img src="{{ asset('storage/' . $user->photo) }}" alt="User Photo" style="width: 50px; height: 50px; border-radius: 50%;">
+                            {{$apprenant->telephone}}
                           </td>
                           <td class="actions-column">
                             <div class="actions-container">
                                 <!-- Icône Modifier -->
-                                <a href="{{route('users.edit', $user->id)}}" class="icon-btn edit-btn">
+                                <a href="" class="icon-btn edit-btn">
                                     <i class="ti-pencil"></i>
                                 </a>
                                 <!-- Icône Supprimer -->
-                                <form id="delete-form-{{ $user->id }}" action="{{ route('users.destroy', $user->id) }}" method="POST" class="d-inline-block">
+                                <form id="" action="" method="POST" class="d-inline-block">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="button" class="icon-btn delete-btn" onclick="confirmDelete({{ $user->id }})">
+                                    <button type="button" class="icon-btn delete-btn" >
                                         <i class="ti-trash"></i>
                                     </button>
                                 </form>

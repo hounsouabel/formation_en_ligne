@@ -31,6 +31,18 @@
     </header>
   </div>
 </template>
+<script>
+import logo from '../../images/logo.jpg'; // Chemin relatif
+
+export default {
+  name: 'NavBar',
+  data() {
+    return {
+      logo,
+    };
+  },
+};
+</script>
 
 <script>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
