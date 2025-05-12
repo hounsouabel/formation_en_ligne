@@ -13,8 +13,6 @@
           <li><a href="/userhistory">Historique</a></li>
           <li><a href="#">A propos</a></li>
           <li><a href="/contactus">Contact</a></li>
-          
-
         </ul>
         <div class="auth-buttons">
           <button class="btn btn-login"><a href="/login">Connexion</a></button>
@@ -31,18 +29,6 @@
     </header>
   </div>
 </template>
-<script>
-import logo from '../../images/logo.jpg'; // Chemin relatif
-
-export default {
-  name: 'NavBar',
-  data() {
-    return {
-      logo,
-    };
-  },
-};
-</script>
 
 <script>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -60,14 +46,13 @@ export default {
       logo,
       faSignOutAlt,
       faBars,
-      isMenuOpen: false, // État pour contrôler l'ouverture du menu
+      isMenuOpen: false,
     };
   },
   methods: {
     handleLogout() {
       // Votre logique de déconnexion ici
       console.log("Déconnexion de l'utilisateur");
-      // Redirection vers la page de login par exemple
       window.location.href = '/login';
     },
     toggleMenu() {
@@ -76,4 +61,3 @@ export default {
   },
 };
 </script>
-
