@@ -8,15 +8,15 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" href="{{route('categories.index')}}">
+            <a class="nav-link" href="{{route('cours.index')}}">
               <i class="ti-book menu-icon"></i>
-              <span class="menu-title">Cours</span>
+              <span class="menu-title">Formations</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="pages/charts/chartjs.html">
+            <a class="nav-link" href="{{route('modules.index')}}">
               <i class="ti-agenda menu-icon"></i>
-              <span class="menu-title">Leçons</span>
+              <span class="menu-title">Modules de formation</span>
             </a>
           </li>
           <li class="nav-item">

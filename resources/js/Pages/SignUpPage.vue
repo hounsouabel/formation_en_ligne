@@ -40,7 +40,7 @@
 
 <script>
 import NavBar from '/resources/js/Pages/NavBar.vue';
-import { Inertia } from '@inertiajs/inertia';
+import axios from 'axios';
 
 export default {
   name: "SignUpPage",
@@ -61,38 +61,46 @@ export default {
     };
   },
   methods: {
-    register() {
+    async register() {
       if (this.motdepasse !== this.confirmation) {
         this.errorMessage = "Les mots de passe ne correspondent pas.";
         return;
       }
 
       this.loading = true;
+      this.errorMessage = '';
+      this.successMessage = '';
 
-      const userData = {
-        nom: this.nom,
-        prenom: this.prenom,
-        email: this.email,
-        phone: this.phone,
-        motdepasse: this.motdepasse,
-      };
+      try {
+        const response = await axios.post('/api/register', {
+          nom: this.nom,
+          prenom: this.prenom,
+          email: this.email,
+          phone: this.phone,
+          motdepasse: this.motdepasse,
+          motdepasse_confirmation: this.confirmation, // Nécessaire pour la validation "confirmed"
+        });
 
-      Inertia.post('/register', userData, {
-        onSuccess: () => {
-          this.successMessage = "Inscription réussie ! Redirection en cours...";
-          this.loading = false;
-          setTimeout(() => {
-            Inertia.visit('/');
-          }, 1500);
-        },
-        onError: (errors) => {
-          this.errorMessage = "Erreur lors de l'inscription.";
-          this.loading = false;
-        },
-      });
+        this.successMessage = response.data.message;
+        this.loading = false;
 
+        // Redirection après succès
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1500);
+      } catch (error) {
+        if (error.response && error.response.data.errors) {
+          this.errorMessage = Object.values(error.response.data.errors).flat().join(', ');
+        } else {
+          this.errorMessage = "Une erreur est survenue. Veuillez réessayer.";
+        }
+        this.loading = false;
       }
     },
-  };
-  import '../Styles/SignUp.css';
-  </script>
+  },
+};
+import '../Styles/SignUp.css';
+</script>
+
+  
+  

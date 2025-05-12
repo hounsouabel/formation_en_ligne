@@ -1,101 +1,118 @@
 <template>
-  
-  <div class="pdf-upload-container">
-    <p class="subtitle">(votre CV est obligatoire)</p>
-    
-    <div class="divider"></div>
-    
+  <div class="file-upload-container">
     <label class="file-selector">
       <input 
         type="file" 
-        accept=".pdf" 
+        :accept="acceptType === 'pdf' ? '.pdf' : '.jpg, .jpeg, .png, .svg'" 
         @change="handleFileSelect"
         style="display: none;"
       >
-      <span class="file-selector-text">Cliquez pour sélectionner des fichiers PDF</span>
+      <span class="file-selector-text">
+        {{ acceptType === 'pdf' ? 'Cliquez pour sélectionner un fichier PDF' : 'Cliquez pour sélectionner une image' }}
+      </span>
     </label>
-    
-    <p class="file-requirements">Formats acceptés: PDF uniquement</p>
-    
+
+    <p class="file-requirements">
+      Formats acceptés : {{ acceptType === 'pdf' ? 'PDF' : 'JPG, JPEG, PNG, SVG' }}
+    </p>
+
     <div v-if="selectedFile" class="selected-file">
-      <i class="fas fa-file-pdf"></i>
+      <i :class="fileIcon"></i>
       <span>{{ selectedFile.name }}</span>
       <button @click="removeFile" class="remove-btn">
-        <i class="fas fa-times"></i>
+        <i class="fas fa-times"></i> Annuler
       </button>
     </div>
-    
-    <iframe 
-      v-if="pdfUrl" 
-      :src="pdfUrl" 
-      class="pdf-preview"
-      frameborder="0"
-    ></iframe>
+
+    <div v-if="fileType === 'pdf'" class="file-preview">
+      <iframe :src="fileUrl" class="pdf-preview" frameborder="0"></iframe>
+    </div>
+    <div v-if="fileType === 'image'" class="file-preview">
+      <img :src="fileUrl" class="image-preview" alt="Aperçu de l'image" />
+    </div>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'PdfUpload',
+  name: 'PdfViewer',
+  props: {
+    acceptType: {
+      type: String,
+      required: true,
+      validator: (value) => ['pdf', 'image'].includes(value),
+    },
+  },
   data() {
     return {
       selectedFile: null,
-      pdfUrl: null
-    }
+      fileUrl: null,
+      fileType: null, // 'pdf' ou 'image'
+    };
+  },
+  computed: {
+    fileIcon() {
+      if (this.fileType === 'pdf') {
+        return 'fas fa-file-pdf';
+      } else if (this.fileType === 'image') {
+        return 'fas fa-file-image';
+      }
+      return '';
+    },
   },
   methods: {
     handleFileSelect(event) {
       const file = event.target.files[0];
-      if (file && file.type === 'application/pdf') {
+      if (file) {
+        this.$emit('file-selected', file); // Émet le fichier sélectionné
+      }
+
+      const fileType = file.type;
+
+      // Validation stricte des types de fichiers
+      if (this.acceptType === 'pdf' && fileType === 'application/pdf') {
+        this.fileType = 'pdf';
         this.selectedFile = file;
-        this.pdfUrl = URL.createObjectURL(file);
+        this.fileUrl = URL.createObjectURL(file);
+        this.$emit('file-selected', file); // Émettre l'événement uniquement si le fichier est valide
+      } else if (this.acceptType === 'image' && fileType.startsWith('image/')) {
+        this.fileType = 'image';
+        this.selectedFile = file;
+        this.fileUrl = URL.createObjectURL(file);
+        this.$emit('file-selected', file); // Émettre l'événement uniquement si le fichier est valide
       } else {
-        alert('Veuillez sélectionner un fichier PDF valide.');
+        alert(`Veuillez sélectionner un fichier valide (${this.acceptType === 'pdf' ? 'PDF' : 'image'}).`);
+        this.removeFile(); // Réinitialiser si le fichier est invalide
       }
     },
     removeFile() {
-      if (this.pdfUrl) {
-        URL.revokeObjectURL(this.pdfUrl);
+      if (this.fileUrl) {
+        URL.revokeObjectURL(this.fileUrl);
       }
       this.selectedFile = null;
-      this.pdfUrl = null;
-      // Reset file input
-      event.target.parentNode.querySelector('input[type=file]').value = '';
-    }
+      this.fileUrl = null;
+      this.fileType = null;
+
+      // Réinitialiser l'input file
+      const input = this.$el.querySelector('input[type="file"]');
+      if (input) input.value = '';
+    },
   },
   beforeUnmount() {
-    if (this.pdfUrl) {
-      URL.revokeObjectURL(this.pdfUrl);
+    if (this.fileUrl) {
+      URL.revokeObjectURL(this.fileUrl);
     }
-  }
-}
+  },
+};
 </script>
 
 <style scoped>
-.pdf-upload-container {
+.file-upload-container {
   max-width: 600px;
   margin: 0 auto;
   padding: 20px;
   font-family: 'Arial', sans-serif;
   color: #333;
-}
-
-h3 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.subtitle {
-  margin: 5px 0 15px;
-  font-size: 14px;
-  color: #666;
-}
-
-.divider {
-  height: 1px;
-  background-color: #ddd;
-  margin: 10px 0;
 }
 
 .file-selector {
@@ -159,11 +176,22 @@ h3 {
   color: #e74c3c;
 }
 
+.file-preview {
+  margin-top: 10px;
+}
+
 .pdf-preview {
   width: 100%;
   height: 500px;
   border: 1px solid #eee;
   border-radius: 5px;
-  margin-top: 10px;
+}
+
+.image-preview {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border: 1px solid #eee;
+  border-radius: 5px;
 }
 </style>

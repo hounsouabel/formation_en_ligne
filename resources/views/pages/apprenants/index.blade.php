@@ -60,10 +60,6 @@
                           </td>
                           <td class="actions-column">
                             <div class="actions-container">
-                                <!-- Icône Modifier -->
-                                <a href="" class="icon-btn edit-btn">
-                                    <i class="ti-pencil"></i>
-                                </a>
                                 <!-- Icône Supprimer -->
                                 <form id="" action="" method="POST" class="d-inline-block">
                                     @csrf

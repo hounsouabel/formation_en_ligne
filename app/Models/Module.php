@@ -19,6 +19,6 @@ class Module extends Model
      */
     public function cour()
     {
-        return $this->belongsTo('App\Models\Cour' );
+        return $this->belongsTo('App\Models\Cours' );
     }
 }

@@ -31,6 +31,7 @@ class User extends Authenticatable
         'isActive', 
         'photo', 
         'verification_code', 
+        'connexion_code',
         'remember_token', 
         'created_at', 
         'updated_at'

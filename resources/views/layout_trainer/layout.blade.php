@@ -1,9 +1,9 @@
-@include('layout_trainer.css')
+@include('layout_admin.css')
 
 <body>
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
-    @include('layout_trainer.nav')
+    @include('layout_admin.nav')
     <!-- partial -->
     <div class="container-fluid page-body-wrapper">
       <!-- partial:partials/_sidebar.html -->
@@ -82,12 +82,12 @@
             <img src="images/agrivision_logo.png" alt="Bienvenue" class="welcome-image">
           </div>
           <div class="rows">
-            <h1 class="welcome-trainer">Prêt à diriger ? Bienvenue ! 🏆</h1>
+            <h1 class="welcome-admin">Prêt à diriger ? Bienvenue ! 🏆</h1>
           </div>
         </div>
         <!-- content-wrapper ends -->
         <!-- partial:partials/_footer.html -->
-        @include('layout_trainer.footer')
+        @include('layout_admin.footer')
         <!-- partial -->
       </div>
       <!-- main-panel ends -->
@@ -97,7 +97,7 @@
   <!-- container-scroller -->
 
   <!-- plugins:js -->
-  @include('layout_trainer.js')
+  @include('layout_admin.js')
   <!-- End custom js for this page-->
 </body>
 

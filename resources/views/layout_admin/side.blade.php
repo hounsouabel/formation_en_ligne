@@ -14,7 +14,7 @@
             </a>
             <div class="collapse" id="ui-basic">
               <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="">Gérer les formateurs</a></li>
+                <li class="nav-item"> <a class="nav-link" href="{{ route('formateurs.index') }}">Gérer les formateurs</a></li>
                 <li class="nav-item"> <a class="nav-link" href="{{ route('apprenants.index') }}">Liste des apprenants</a></li>
               </ul>
             </div>

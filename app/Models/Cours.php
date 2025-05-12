@@ -16,7 +16,7 @@ class Cours extends Model
         'is_published',
         'is_free',
         'formateur_id',
-        'categories_id',
+        'categorie_id',
     ];
 
     public function categorie()
