@@ -11,7 +11,7 @@
         <div class="contact-grid">
             <div class="contact-card">
                 <div class="contact-icon">
-                    <i class="fa-solid fa-phone"></i>
+                    <font-awesome-icon :icon="faPhone" />
                 </div>
                 <div class="contact-method">
                     <h3>Support téléphonique</h3>
@@ -20,7 +20,7 @@
                     <p><strong>Samedi:</strong> 9h-13h</p>
                     
                     <div class="contact-info">
-                        <i class="fas fa-phone"></i>
+                        <font-awesome-icon :icon="faWhatsapp" />
                         <br><br><br>
                         <div>
                             <strong>WhatsApp:</strong>
@@ -29,7 +29,7 @@
                     </div>
             
                     <div class="contact-info">
-                        <i class="fas fa-phone"></i>
+                        <font-awesome-icon :icon="faPhone" />
                         <div>
                             <strong>Urgences:</strong>
                             <p>+229 01 65 67 90 90</p>
@@ -40,7 +40,7 @@
                 <div class="contact-method">
                     <h3>Adresse email</h3>
                     <div class="contact-info">
-                        <i class="fas fa-envelope"></i>
+                        <font-awesome-icon :icon="faEnvelope" />
                         <div>
                             <strong>Contact général:</strong>
                             <p>agrivisionholding@gmail.com</p>
@@ -99,11 +99,24 @@
 
 <script>
     import NavBar from '/resources/js/Pages/NavBar.vue';
-    export default {
+    import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+    import { faPhone } from '@fortawesome/free-solid-svg-icons'
+    import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+    import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+
+   export default {
     name: "ContactUs",
     components:{
-    NavBar
-    },
+    NavBar,
+    FontAwesomeIcon
+    },  
+    data() {
+    return {
+        faPhone,
+        faWhatsapp,
+        faEnvelope
+    }
+  }
 }
 import '../Styles/ContactUs.css';
 </script>

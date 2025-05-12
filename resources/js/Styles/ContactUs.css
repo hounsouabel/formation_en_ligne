@@ -52,7 +52,7 @@
         
         .contact-icon {
             font-size: 2.5rem;
-            color: var(--secondary-color);
+            
             margin-bottom: 20px;
         }
         
@@ -61,7 +61,7 @@
         }
         
         .contact-method h3 {
-            color: var(--primary-color);
+            
             margin-bottom: 10px;
         }
         
@@ -73,7 +73,7 @@
         
         .contact-info i {
             margin-right: 10px;
-            color: var(--secondary-color);
+            
         }
         
         .suggestion-form {
@@ -91,7 +91,7 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
-            color: var(--primary-color);
+            
         }
         
         input, textarea, select {
@@ -104,7 +104,7 @@
         }
         
         input:focus, textarea:focus, select:focus {
-            border-color: var(--secondary-color);
+           
             outline: none;
         }
         

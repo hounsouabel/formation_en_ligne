@@ -8,7 +8,11 @@
             <p>Accédez à des centaines de formations en ligne dans divers domaines agricoles et bien plus encore. Apprenez à votre rythme avec des experts du secteur.</p>
             <div class="search-bars">
                 <input type="text" placeholder="Rechercher une formation...">
-                <button><i class="fas fa-search">Rechercher</i></button>
+                <div class="search-bars">
+                    <button>
+                        <font-awesome-icon :icon="faSearch" />
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -226,7 +230,7 @@
             <h3>Prêt à développer vos compétences ?</h3>
             <p>Rejoignez notre communauté d'apprenants et accédez à des centaines de formations de qualité dans le domaine agricole.</p>
             <div class="cta-buttons">
-                <button class="cta-btn btn-primary01">Parcourir les formations</button>
+                <button class="cta-btn btn-primary01"><a href="/formation">Parcourir les formations</a></button>
                 <button class="cta-btn btn-secondary02"><a href="/formulaire">Devenir formateur</a></button>
             </div>
         </div>
@@ -287,13 +291,22 @@
   </template>
   
   <script>
+  import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+  import { faSearch } from '@fortawesome/free-solid-svg-icons';
   import NavBar from '/resources/js/Pages/NavBar.vue';
   export default {
     name: "HomePage",
     components: {
-    NavBar
-  },
+    NavBar,
+    FontAwesomeIcon,
+    },
+    data() {
+      return {
+        faSearch,
+      };
+    },
   };
+  
   import '../Styles/HomePage.css';
   </script>
   

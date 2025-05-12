@@ -14,7 +14,7 @@
     background-color: #f5f7fa;
   }
   
-  .auth-container {
+  .auth-containers {
     background-color: white;
     padding: 2rem;
     border-radius: 10px;
@@ -23,9 +23,9 @@
     max-width: 500px;
   }
   
-  .auth-container h2 {
+  .auth-containers h2 {
     text-align: center;
-    color: var(--primary-color);
+    color: black;
     margin-bottom: 1.5rem;
   }
   
@@ -92,4 +92,44 @@
     background-color:  #103F69;
     color: white;
   }
+  .password-input {
+    position: relative;
+  }
   
+  .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 0%;
+    width: 30px;
+  }
+  
+  .toggle-password:focus {
+    outline: none;
+  }
+  
+  .toggle-password:active {
+    background-color: transparent;
+  }
+  
+  .toggle-password svg {
+    font-size: 0.9em;
+    color: #555;
+  }
+  
+  /* Ajustement pour les petits écrans (exemple: moins de 600px de largeur) */
+  @media (max-width: 600px) {
+    .toggle-password {
+      right: 5px;
+    }
+  }

@@ -13,7 +13,7 @@
         <div class="choice-cards">
             <div class="choice-card student" id="studentCard">
                 <div class="choice-icon">
-                    <i class="fas fa-graduation-cap"></i>
+                    <font-awesome-icon :icon="faUserGraduate" />
                 </div>
                 <h2 class="choice-title">Étudiant</h2>
                 <p class="choice-description">
@@ -31,7 +31,7 @@
             
             <div class="choice-card" id="teacherCard">
                 <div class="choice-icon">
-                    <i class="fas fa-chalkboard-teacher"></i>
+                    <font-awesome-icon :icon="faChalkboardUser" />
                 </div>
                 <h2 class="choice-title">Formateur</h2>
                 <p class="choice-description">
@@ -62,12 +62,23 @@
 
 <script>
   import NavBar from '/resources/js/Pages/NavBar.vue';
+  import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+  import { faUserGraduate } from '@fortawesome/free-solid-svg-icons'
+  import { faChalkboardUser } from '@fortawesome/free-solid-svg-icons'
+
+  
   export default {
     name: "ChoixInscription",
     components:{
-    NavBar
+    NavBar,
+    FontAwesomeIcon
     },
+    data() {
+    return {
+        faChalkboardUser,
+        faUserGraduate,
+    }
+  }
 }
 import '../Styles/ChoixInscription.css';
 </script>
-

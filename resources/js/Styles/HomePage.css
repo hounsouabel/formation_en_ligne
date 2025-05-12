@@ -46,17 +46,16 @@
         .search-bars button {
             padding: 0 1.5rem;
             background-color:  #FFFFFF;
-            color:  #006633;
+            color:  #103F69;
             border: none;
             border-radius: 0 5px 5px 0;
             cursor: pointer;
             transition: background-color 0.3s;
         }
-        
         .search-bars button:hover {
-            background-color:  #006633;
+            background-color:  #103F69;
+            color: white;
         }
-        
         /* Categories Section */
         .categories {
             padding: 4rem 5%;
