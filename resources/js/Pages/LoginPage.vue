@@ -2,7 +2,7 @@
   <div class="auth-page">
     <NavBar />
     <section class="auth-section">
-      <div class="auth-containers">
+      <div class="auth-container">
         <h2>Se connecter</h2>
         <form @submit.prevent="login">
           <div class="form-group">
@@ -38,31 +38,53 @@
   import NavBar from '/resources/js/Pages/NavBar.vue';
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
   import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+  import axios from 'axios';
 
   export default {
-    name: 'LoginPage',
-    components: {
-      NavBar,
-      FontAwesomeIcon,
+  name: 'LoginPage',
+  components: {
+    NavBar,
+  },
+  data() {
+    return {
+      email: '',
+      motdepasse: '',
+      loading: false,
+      errorMessage: '',
+    };
+  },
+  methods: {
+    async login() {
+      this.loading = true;
+      this.errorMessage = '';
+
+      try {
+        const response = await axios.post('/api/login', {
+          email: this.email,
+          password: this.motdepasse,
+        });
+
+        alert(response.data.message);
+        this.loading = false;
+
+        // Redirection après connexion réussie
+        window.location.href = '/';
+      } catch (error) {
+        if (error.response && error.response.data.message) {
+          this.errorMessage = error.response.data.message;
+        } else {
+          this.errorMessage = 'Une erreur est survenue. Veuillez réessayer.';
+        }
+        this.loading = false;
+      }
     },
-    data() {
-      return {
-        email: '',
-        motdepasse: '',
-        passwordVisible: false,
-        faEye,
-        faEyeSlash,
-      };
-    },
-    methods: {
-      login() {
-        // ... votre logique de connexion ...
-      },
-      togglePasswordVisibility() {
-        this.passwordVisible = !this.passwordVisible;
-      },
-    },
-  };
+  },
+};
   import '../Styles/Login.css';
 </script>
-
+<style>
+.error-message {
+  color: red;
+  margin-top: 10px;
+}
+</style>

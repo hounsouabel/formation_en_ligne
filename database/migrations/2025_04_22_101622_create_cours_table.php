@@ -15,7 +15,7 @@ class CreateCoursTable extends Migration
             $table->string('image', 1000);
             $table->boolean('is_published')->default(false);
             $table->boolean('is_free')->default(false);
-            $table->unsignedBigInteger('user_id'); // Ajout de la colonne user_id
+            $table->unsignedBigInteger('user_id')->nullable(); // Ajout de la colonne user_id
             $table->unsignedBigInteger('categorie_id'); // Ajout de la colonne categorie_id
             $table->timestamps();
 

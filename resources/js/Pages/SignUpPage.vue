@@ -112,3 +112,4 @@
   import '../Styles/SignUp.css';
 </script>
 
+

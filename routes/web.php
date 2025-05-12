@@ -1,10 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+// Removed duplicate use statement
 use Inertia\Inertia;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\FormateurController;
+use App\Http\Controllers\CoursController;
+use App\Http\Controllers\ModuleController;
+use Illuminate\Support\Facades\Route;
+
 
 
 Route::get('/', function () {
@@ -107,14 +112,31 @@ Route::controller(CategorieController::class)->group(function() {
     Route::delete('/admin/categories/delete/{categorie}', 'destroy')->name('categories.destroy');
     });
 
+// Routes pour le CRUD des cours
+Route::resource('cours', CoursController::class);
+Route::patch('cours/{id}/publish', [CoursController::class, 'publish'])->name('cours.publish');
+
+Route::resource('modules', ModuleController::class);
+
 // Route pour afficher la liste des apprenants
 Route::get('/apprenants', [UserController::class, 'listApprenants'])->name('apprenants.index');
 
 // Route pour enregistrer un utilisateur (inscription)
-Route::post('/register', [UserController::class, 'register'])->name('register');
+Route::post('/api/register', [UserController::class, 'register'])->name('api.register');
 
 // Route pour la connexion
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/api/login', [AuthController::class, 'login'])->name('api.login');
 
 // Route pour la déconnexion
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/api/logout', [AuthController::class, 'logout'])->name('api.logout');
+
+// Routes pour le FormateurController
+Route::post('/api/formateurs/register', [FormateurController::class, 'register'])->name('formateurs.register');
+Route::post('/api/formateurs/{id}/upload-files', [FormateurController::class, 'uploadFiles'])->name('formateurs.upload-files');
+Route::get('/api/formateurs/{id}/files/{type}', [FormateurController::class, 'showFile'])->name('formateurs.show-file');
+Route::get('/formateurs', [FormateurController::class, 'listFormateurs'])->name('formateurs.index');
+
+// Route pour la page de succès
+Route::get('/formateur-success', function () {
+    return Inertia::render('FormateurSuccess');
+})->name('formateur.success');

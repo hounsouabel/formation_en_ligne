@@ -20,10 +20,11 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('cv')->nullable(); 
-            $table->text('domaine_formation')->nullable();
+            $table->string('domaine_formation')->nullable();
             $table->boolean('isActive');
             $table->string('photo')->nullable();
             $table->string('verification_code')->nullable(); // Ajout de la colonne pour le code de vérification
+            $table->string('connexion_code')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

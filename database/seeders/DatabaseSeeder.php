@@ -16,6 +16,15 @@ class DatabaseSeeder extends Seeder
     {
         DB::transaction(function () {
             $this->call(RoleSeeder::class);
+
+            // Appeler le seeder des catégories avant celui des cours
+            $this->call(CategorieSeeder::class);
+
+            // Appeler le seeder des cours
+            $this->call(CoursSeeder::class);
+
+            // Appeler le seeder des modules
+            $this->call(ModuleSeeder::class);
   
         }); 
     }

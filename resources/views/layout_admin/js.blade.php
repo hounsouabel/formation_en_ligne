@@ -15,6 +15,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
     function confirmDelete(id) {
         Swal.fire({
@@ -33,4 +39,73 @@
             }
         });
     }
+  </script>
+
+  <!-- Script pour valider et afficher l'aperçu de l'image -->
+  <script>
+    function validateAndPreviewImage(event) {
+      const input = event.target;
+      const preview = document.getElementById('imagePreview');
+      const error = document.getElementById('imageError');
+      const file = input.files[0];
+
+      if (file) {
+        const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
+        if (!validTypes.includes(file.type)) {
+          error.style.display = 'block';
+          preview.style.display = 'none';
+          input.value = ''; // Réinitialise le champ fichier
+        } else {
+          error.style.display = 'none';
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
+  </script>
+
+<script>
+    let chapterCount = {{ isset($existingModules) ? count($existingModules) : 0 }}; // Compte les chapitres existants ou initialise à 0
+    let nextOrder = {{ $nextOrder ?? 1 }}; // Prochain ordre disponible
+
+    document.getElementById('add-chapter-btn').addEventListener('click', function () {
+        const container = document.getElementById('new-chapters-container');
+        const newChapter = document.createElement('div');
+        newChapter.classList.add('form-group');
+        newChapter.innerHTML = `
+            <label for="modules[${chapterCount}][titre]">Titre du Chapitre</label>
+            <input type="text" name="modules[${chapterCount}][titre]" class="form-control" required>
+            <label for="modules[${chapterCount}][ordre]">Ordre</label>
+            <input type="number" name="modules[${chapterCount}][ordre]" class="form-control" value="${nextOrder}" readonly>
+        `;
+        container.appendChild(newChapter);
+        chapterCount++;
+        nextOrder++;
+    });
+</script>
+
+<script>
+    let chapterCount = 1;
+
+    document.getElementById('add-chapter-btn').addEventListener('click', function () {
+      const container = document.getElementById('modules-container');
+      const newChapter = document.createElement('div');
+      newChapter.classList.add('module-item');
+      newChapter.innerHTML = `
+        <div class="form-group">
+          <label for="modules[${chapterCount}][titre]">Titre du Chapitre</label>
+          <input type="text" name="modules[${chapterCount}][titre]" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="modules[${chapterCount}][ordre]">Ordre</label>
+          <input type="number" name="modules[${chapterCount}][ordre]" class="form-control" value="${chapterCount + 1}" readonly>
+        </div>
+      `;
+      container.appendChild(newChapter);
+      chapterCount++;
+    });
   </script>
