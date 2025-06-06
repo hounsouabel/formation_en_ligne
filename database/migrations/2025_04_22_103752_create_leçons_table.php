@@ -18,9 +18,9 @@ return new class extends Migration
             $table->string('video_url', 1000)->nullable();
             $table->string('document_url', 1000)->nullable();
             $table->string('live_link', 1000)->nullable();
-            $table->string('duree');
-            $table->unsignedBigInteger('module_id');
-            $table->unsignedBigInteger('cour_id');
+            $table->string('duree')->nullable();
+            $table->unsignedBigInteger('module_id')->nullable();
+            $table->unsignedBigInteger('cour_id')->nullable();
             $table->timestamps();
 
             $table->foreign('module_id')->references('id')->on('modules')->onDelete('cascade');

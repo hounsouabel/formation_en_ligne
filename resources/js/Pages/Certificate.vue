@@ -7,7 +7,7 @@
           
           <!-- En-tête -->
           <div class="certificate-header">
-            <img :src="logo" alt="Agrivision Logo" class="logo-img">
+            <img :src="logos" alt="Agrivision Logo" class="logo-img">
 
             <h2>ATTESTATION DE FORMATION</h2>
             <div class="header-divider"></div>
@@ -77,12 +77,12 @@
   
   <script>
   import html2pdf from 'html2pdf.js';
-  import logo from '../../images/logo.jpg';
+  import logos from '../../images/logos.jpg';
   export default {
     name: 'InfinityCoachCertificate',
     data() {
       return {
-        logo,
+        logos,
         certificate: {
           studentName: 'Edma Da CRUZ',
           courseTitle: 'Développement Personnel Avancé',

@@ -8,11 +8,13 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\FormateurController;
 use App\Http\Controllers\CoursController;
 use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\LeçonController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Models\Role;
+use App\Models\Categorie;
+use App\Models\Cours;
 
-
-
-Route::get('/', function () {
+Route::get('/home', function () {
     return Inertia::render('HomePage', [
         'message' => 'Bienvenue sur Inertia.js avec Vue.js',
     ]);
@@ -24,7 +26,7 @@ Route::get('/signup', function () {
 
 Route::get('/login', function () {
     return Inertia::render('LoginPage');
-});
+})->name('login');
 
 Route::get('/formation', function () {
     return Inertia::render('FormationPage');
@@ -80,6 +82,9 @@ Route::get('/live', function () {
 Route::get('/videoplayer', function () {
     return Inertia::render('VideoPlayer');
 });
+Route::get('/videopage', function () {
+    return Inertia::render('VideoPage');
+});
 Route::get('/chat', function () {
     return Inertia::render('ChatWindow');
 });
@@ -89,6 +94,35 @@ Route::get('/liveview', function () {
 Route::get('/nolive', function () {
     return Inertia::render('NoLive');
 });
+Route::get('/categoriecontainer', function () {
+    return Inertia::render('CategorieContainer');
+});
+
+Route::get('/categoriecontainer/{id}', function ($id) {
+    return Inertia::render('CategorieContainer', ['id' => $id]);
+});
+
+Route::get('/formationbycategorie', function () {
+    return Inertia::render('FormationByCategorie');
+});
+
+Route::get('/trainerprofil', function () {
+    return Inertia::render('TrainerProfil');
+});
+
+Route::get('/chapiterlessons', function () {
+    return Inertia::render('ChapiterLessons');
+});
+
+Route::get('/visualiseurpdf', function () {
+    return Inertia::render('VisualiseurPdf');
+});
+
+Route::get('/footer', function () {
+    return Inertia::render('Footer');
+});
+
+
 
 
 
@@ -99,7 +133,7 @@ Route::get('/dashboard-admin', function () {
 
 Route::get('/dashboard-trainer', function () {
     return view('layout_trainer.layout');
-})->name('setTrainer.dashboard');
+})->middleware('auth')->name('setTrainer.dashboard');
 
 // Routes pour CategorieController
 Route::controller(CategorieController::class)->group(function() {
@@ -118,6 +152,32 @@ Route::patch('cours/{id}/publish', [CoursController::class, 'publish'])->name('c
 
 Route::resource('modules', ModuleController::class);
 
+// Routes pour le CRUD des leçons
+Route::get('lecons/documents', [LeçonController::class, 'index'])->name('leçons.documents.index');
+Route::get('lecons/documents/create', [LeçonController::class, 'create'])->name('leçons.documents.create');
+Route::post('lecons/documents', [LeçonController::class, 'store'])->name('leçons.documents.store');
+Route::get('lecons/documents/{id}/edit', [LeçonController::class, 'edit'])->name('leçons.documents.edit');
+Route::put('lecons/documents/{id}', [LeçonController::class, 'update'])->name('leçons.documents.update');
+Route::delete('lecons/documents/{id}', [LeçonController::class, 'destroy'])->name('leçons.documents.destroy');
+
+// Leçons vidéos
+Route::prefix('lecons/videos')->name('leçons.videos.')->group(function () {
+    Route::get('/', [LeçonController::class, 'indexVideos'])->name('index');
+    Route::get('/create', [LeçonController::class, 'createVideos'])->name('create');
+    Route::post('/', [LeçonController::class, 'storeVideos'])->name('store');
+    Route::get('/{id}/edit', [LeçonController::class, 'editVideo'])->name('edit');
+    Route::put('/{id}', [LeçonController::class, 'updateVideo'])->name('update');
+    Route::delete('/{id}', [LeçonController::class, 'destroyVideo'])->name('destroy');
+});
+
+// Leçons lives
+Route::prefix('lecons/lives')->name('leçons.lives.')->group(function () {
+    Route::get('/', [LeçonController::class, 'indexLives'])->name('index');
+    Route::get('/create', [LeçonController::class, 'createLive'])->name('create');
+    Route::post('/', [LeçonController::class, 'storeLive'])->name('store');
+    Route::delete('/{id}', [LeçonController::class, 'destroyLive'])->name('destroy');
+});
+
 // Route pour afficher la liste des apprenants
 Route::get('/apprenants', [UserController::class, 'listApprenants'])->name('apprenants.index');
 
@@ -129,14 +189,59 @@ Route::post('/api/login', [AuthController::class, 'login'])->name('api.login');
 
 // Route pour la déconnexion
 Route::post('/api/logout', [AuthController::class, 'logout'])->name('api.logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 
 // Routes pour le FormateurController
 Route::post('/api/formateurs/register', [FormateurController::class, 'register'])->name('formateurs.register');
 Route::post('/api/formateurs/{id}/upload-files', [FormateurController::class, 'uploadFiles'])->name('formateurs.upload-files');
 Route::get('/api/formateurs/{id}/files/{type}', [FormateurController::class, 'showFile'])->name('formateurs.show-file');
 Route::get('/formateurs', [FormateurController::class, 'listFormateurs'])->name('formateurs.index');
+Route::delete('/formateurs/{id}', [FormateurController::class, 'deleteFormateur'])->name('formateurs.destroy');
 
 // Route pour la page de succès
 Route::get('/formateur-success', function () {
     return Inertia::render('FormateurSuccess');
 })->name('formateur.success');
+
+Route::get('/api/categories', function () {
+    return \App\Models\Categorie::withCount(['cours as cours_count' => function ($query) {
+        $query->where('is_published', true);
+    }])->get();
+});
+
+Route::get('/api/categories/{id}', function ($id) {
+    return Categorie::findOrFail($id);
+});
+
+Route::get('/api/categories/{id}/cours', function ($id) {
+    return Cours::with('user')
+        ->where('categorie_id', $id)
+        ->where('is_published', true)
+        ->get();
+});
+
+Route::get('/cour/{id}', function ($id) {
+    $cour = Cours::with(['user', 'module'])->findOrFail($id);
+    return Inertia::render('DetailFormation', [
+        'cour' => $cour
+    ]);
+});
+
+Route::get('/categoriecontainer/{id}', function ($id) {
+    // Optionnel : tu peux charger la catégorie ici si besoin
+    return Inertia::render('CategorieContainer', [
+        'id' => $id
+    ]);
+});
+
+Route::get('/course/{courseId}/module/{moduleId}/lessons', function ($courseId, $moduleId) {
+    $course = \App\Models\Cours::findOrFail($courseId);
+    $module = \App\Models\Module::with('lecons')->findOrFail($moduleId);
+    $category = $course->categorie;
+    return Inertia::render('ChapiterLessons', [
+        'cour' => $course,
+        'module' => $module,
+        'categorie' => $category,
+    ]);
+});

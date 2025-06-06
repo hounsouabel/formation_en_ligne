@@ -15,7 +15,7 @@ class Cours extends Model
         'image',
         'is_published',
         'is_free',
-        'formateur_id',
+        'user_id',
         'categorie_id',
     ];
 
@@ -26,12 +26,12 @@ class Cours extends Model
 
     public function user()
     {
-        return $this->belongsTo('App\Models\User');
+        return $this->belongsTo(User::class);
     }
 
     public function module()
     {
-        return $this->hasMany('App\Models\Module' );
+        return $this->hasMany(Module::class, 'cour_id'); // <-- préciser la clé étrangère
     }
 
     public function lecon()

@@ -66,4 +66,11 @@ class User extends Authenticatable
         $this->verification_code = rand(100000, 999999); // Génère un code à 6 chiffres
         $this->save();
     }
+
+public function getPhotoUrlAttribute()
+{
+    return $this->photo
+        ? asset('storage/' . $this->photo)
+        : asset('images/default-avatar.jpeg');
+}
 }

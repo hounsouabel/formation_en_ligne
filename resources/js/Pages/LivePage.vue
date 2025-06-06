@@ -1,155 +1,363 @@
 <template>
-  <div class="instructor-live-container">
-    <!-- En-tête -->
-     <NavBar />
-    <header class="header">
-      <h1 class="title">Session de Formation en Direct</h1>
-      <div class="live-controls">
-        <button @click="toggleLive" :class="['live-btn', { 'live-active': isLive }]">
-          {{ isLive ? 'Arrêter le Live' : 'Démarrer le Live' }}
-        </button>
-      </div>
-    </header>
+  <div>
+    <Navbar />
+    <div class="live-container">
+      <!-- Navigation hiérarchique -->
+      <nav class="navigation">
+        <a href="/categoriecontainer/1" class="nav-link">Catégorie Exemple</a>
+        <span class="nav-separator">›</span>
+        <a href="/cour/1" class="nav-link">Cours Exemple</a>
+        <span class="nav-separator">›</span>
+        <span class="nav-current">Leçon en Direct</span>
+      </nav>
 
-    <!-- Zone principale -->
-    <main class="main-content">
-      <!-- Zone vidéo du formateur -->
-      <div class="video-section">
-        <div class="video-wrapper">
-          <video ref="video" class="video-feed" autoplay muted></video>
-          <div v-if="!isCameraOn" class="video-off-overlay">
-            Caméra désactivée
+      <!-- Main Live Section -->
+      <main class="live-content">
+        <div class="video-section">
+          <h1 class="live-title">Leçon en Direct</h1>
+          <div class="video-player">
+            <div class="live-status online">
+              <i class="fas fa-circle"></i> En direct
+            </div>
+            <!-- Placeholder for video player -->
+            <div class="video-placeholder">
+              <video
+                src="#"
+                controls
+                autoplay
+                class="live-video"
+              ></video>
+            </div>
           </div>
-          <div class="video-controls">
-            <button @click="toggleCamera" class="control-btn">
-              <svg v-if="isCameraOn" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="icon">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="icon">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.636 18.364A9 9 0 0112 3a9 9 0 016.364 15.364M3 3l18 18" />
-              </svg>
-              {{ isCameraOn ? 'Désactiver Caméra' : 'Activer Caméra' }}
-            </button>
-            <button @click="toggleMic" class="control-btn">
-              <svg v-if="isMicOn" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="icon">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-              </svg>
-              <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="icon">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.636 18.364A9 9 0 0112 3a9 9 0 016.364 15.364M3 3l18 18" />
-              </svg>
-              {{ isMicOn ? 'Désactiver Micro' : 'Activer Micro' }}
-            </button>
-          </div>
-        </div>
 
-        <!-- Liste des participants -->
-        <div class="participants-section">
-          <h2 class="section-title">Participants ({{ participants.length }})</h2>
-          <div class="participants-list">
-            <div v-for="(participant, index) in participants" :key="index" class="participant">
-              {{ participant.name }}
+          <div class="video-info">
+            <p class="live-description">
+              Description de la leçon en direct. Rejoignez-nous pour une session interactive avec votre formateur.
+            </p>
+            <div class="live-stats">
+              <div class="stat-item">
+                <i class="fas fa-users stat-icon"></i>
+                <span>150 spectateurs</span>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-clock stat-icon"></i>
+                <span>1h30min</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Section des commentaires -->
-      <div class="comments-section">
-        <h2 class="section-title">Commentaires</h2>
-        <div class="comments-list">
-          <div v-for="(comment, index) in comments" :key="index" class="comment">
-            <span class="comment-user">{{ comment.user }}:</span>
-            <span class="comment-text">{{ comment.text }}</span>
+        <!-- Chat Section -->
+        <aside class="chat-section">
+          <h2 class="chat-title">Discussion en direct</h2>
+          <div class="chat-messages">
+            <div class="chat-message">
+              <span class="message-user">Jean Dupont</span>
+              <p class="message-text">Super cours, merci pour les explications !</p>
+              <span class="message-time">11:15</span>
+            </div>
+            <div class="chat-message own-message">
+              <span class="message-user">Vous</span>
+              <p class="message-text">Une question sur le dernier point ?</p>
+              <span class="message-time">11:16</span>
+            </div>
           </div>
-        </div>
-      </div>
-    </main>
+          <form class="chat-form">
+            <input
+              type="text"
+              placeholder="Écrire un message..."
+              class="chat-input"
+            />
+            <button type="submit" class="send-btn">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </aside>
+      </main>
+    </div>
+    <Footer />
   </div>
 </template>
 
 <script>
-import NavBar from './NavBar.vue'; 
+import Navbar from '/resources/js/Pages/NavBar.vue';
+import Footer from '/resources/js/Pages/Footer.vue';
+
 export default {
-  name: 'InstructorLive',
+  name: 'LiveLesson',
   components: {
-    NavBar,
-  },
-  data() {
-    return {
-      isLive: false,
-      isCameraOn: false,
-      isMicOn: false,
-      stream: null,
-      participants: [
-        { name: 'Étudiant 1' },
-        { name: 'Étudiant 2' },
-        { name: 'Étudiant 3' },
-      ],
-      comments: [
-        { user: 'Étudiant 1', text: 'Merci pour la session !' },
-        { user: 'Étudiant 2', text: 'Pouvez-vous répéter la dernière partie ?' },
-      ],
-    };
-  },
-  methods: {
-    async toggleCamera() {
-      if (!this.isCameraOn) {
-        try {
-          this.stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: this.isMicOn });
-          this.$refs.video.srcObject = this.stream;
-          this.isCameraOn = true;
-        } catch (err) {
-          console.error('Erreur lors de l\'accès à la caméra :', err);
-        }
-      } else {
-        const videoTrack = this.stream?.getVideoTracks()[0];
-        if (videoTrack) videoTrack.stop();
-        this.isCameraOn = false;
-      }
-    },
-    async toggleMic() {
-      if (!this.isMicOn && !this.stream) {
-        try {
-          this.stream = await navigator.mediaDevices.getUserMedia({ video: this.isCameraOn, audio: true });
-          this.$refs.video.srcObject = this.stream;
-          this.isMicOn = true;
-        } catch (err) {
-          console.error('Erreur lors de l\'accès au micro :', err);
-        }
-      } else {
-        const audioTrack = this.stream?.getAudioTracks()[0];
-        if (audioTrack) {
-          audioTrack.enabled = !audioTrack.enabled;
-          this.isMicOn = audioTrack.enabled;
-        } else {
-          try {
-            const newStream = await navigator.mediaDevices.getUserMedia({ video: this.isCameraOn, audio: true });
-            this.stream.getTracks().forEach(track => track.stop());
-            this.stream = newStream;
-            this.$refs.video.srcObject = this.stream;
-            this.isMicOn = true;
-          } catch (err) {
-            console.error('Erreur lors de l\'accès au micro :', err);
-          }
-        }
-      }
-    },
-    toggleLive() {
-      this.isLive = !this.isLive;
-      if (!this.isLive && this.stream) {
-        this.stream.getTracks().forEach(track => track.stop());
-        this.isCameraOn = false;
-        this.isMicOn = false;
-        this.stream = null;
-      }
-    },
-  },
-  beforeDestroy() {
-    if (this.stream) {
-      this.stream.getTracks().forEach(track => track.stop());
-    }
+    Navbar,
+    Footer,
   },
 };
-import '../Styles/LivePage.css';
 </script>
 
+<style scoped>
+/* Variables */
+:root {
+  --primary: #4f46e5;
+  --primary-light: #e8edff;
+  --secondary: #3b0764;
+  --success: #06b6d4;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f9fafb;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Layout */
+.live-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+
+/* Navigation */
+.navigation {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.nav-link {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.nav-link:hover {
+  background: var(--primary-light);
+  color: var(--secondary);
+}
+
+.nav-separator {
+  margin: 0 0.75rem;
+  color: var(--text-light);
+}
+
+.nav-current {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Live Content */
+.live-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.video-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.live-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text);
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.3;
+}
+
+.video-player {
+  position: relative;
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.live-status {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 10;
+}
+
+.live-status.online {
+  background: var(--success);
+  color: white;
+}
+
+.live-status i {
+  font-size: 0.8rem;
+}
+
+.video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f2937;
+}
+
+.live-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.live-description {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.live-stats {
+  display: flex;
+  gap: 2rem;
+  background: var(--bg);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.stat-icon {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* Chat Section */
+.chat-section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+}
+
+.chat-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding-right: 0.5rem;
+}
+
+.chat-message {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.chat-message.own-message {
+  background: var(--primary-light);
+  margin-left: 2rem;
+}
+
+.message-user {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.message-text {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.message-time {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.send-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.send-btn:hover {
+  background: var(--secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .live-container {
+    padding: 2rem 1rem;
+  }
+
+  .live-content {
+    grid-template-columns: 1fr;
+  }
+
+  .live-title {
+    font-size: 2rem;
+  }
+
+  .chat-section {
+    height: 400px;
+  }
+
+  .live-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+</style>

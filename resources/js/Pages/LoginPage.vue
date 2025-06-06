@@ -31,56 +31,71 @@
         <p class="forgot-password"><a href="#">Mot de passe oublié ?</a></p>
       </div>
     </section>
+    <Footer />
   </div>
 </template>
 
 <script>
-  import NavBar from '/resources/js/Pages/NavBar.vue';
-  import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-  import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
-  import axios from 'axios';
+import NavBar from '/resources/js/Pages/NavBar.vue';
+import Footer from '/resources/js/Pages/Footer.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import axios from 'axios';
 
-  export default {
+export default {
   name: 'LoginPage',
   components: {
     NavBar,
+    Footer,
+    FontAwesomeIcon,
   },
   data() {
     return {
       email: '',
       motdepasse: '',
+      passwordVisible: false,
       loading: false,
       errorMessage: '',
     };
   },
   methods: {
-    async login() {
-      this.loading = true;
-      this.errorMessage = '';
-
-      try {
-        const response = await axios.post('/api/login', {
-          email: this.email,
-          password: this.motdepasse,
-        });
-
-        alert(response.data.message);
-        this.loading = false;
-
-        // Redirection après connexion réussie
-        window.location.href = '/';
-      } catch (error) {
-        if (error.response && error.response.data.message) {
-          this.errorMessage = error.response.data.message;
-        } else {
-          this.errorMessage = 'Une erreur est survenue. Veuillez réessayer.';
-        }
-        this.loading = false;
-      }
+    togglePasswordVisibility() {
+      this.passwordVisible = !this.passwordVisible;
     },
+async login() {
+  this.loading = true;
+  this.errorMessage = '';
+
+  // Vérification admin en dur
+  if (
+    this.email === 'hounsouabel24@gmail.com' &&
+    this.motdepasse === 'JOYEUX2005'
+  ) {
+    window.location.href = '/dashboard-admin';
+    return;
+  }
+
+  try {
+    const response = await axios.post('/api/login', {
+      email: this.email,
+      password: this.motdepasse,
+    });
+
+    // Redirection selon le backend
+    window.location.href = response.data.redirect_url;
+  } catch (error) {
+    if (error.response && error.response.data.message) {
+      this.errorMessage = error.response.data.message;
+    } else {
+      this.errorMessage = 'Une erreur est survenue. Veuillez réessayer.';
+    }
+    this.loading = false;
+  }
+}
+// ...existing code...
   },
 };
-  import '../Styles/Login.css';
+import '../Styles/Login.css';
 </script>
 <style>
 .error-message {

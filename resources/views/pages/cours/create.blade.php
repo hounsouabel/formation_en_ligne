@@ -24,7 +24,7 @@
                     </div>
                     <div class="form-group">
                       <label for="prix">Prix</label>
-                      <input type="number" name="prix" class="form-control" id="prix">
+                      <input type="number" name="prix" class="form-control" id="prix" min="0" step="any">
                     </div>
                     <div class="form-group">
                       <label for="categorie_id">Catégorie</label>

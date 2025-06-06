@@ -67,6 +67,7 @@ class CoursController extends Controller
             'categorie_id' => $request->categorie_id,
             'is_free' => $request->is_free,
             'is_published' => false,
+            'user_id' => auth()->id(), // Associer le cours à l'utilisateur connecté
         ]);
     
         return to_route('cours.index')->with('success', 'Cours créé avec succès');

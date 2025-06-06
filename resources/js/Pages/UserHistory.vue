@@ -122,13 +122,13 @@
           </div>
         </div>
       </div>
-  
-      
     </div>
+    <Footer />
   </template>
   
   <script>
  import NavBar from '/resources/js/Pages/NavBar.vue';
+ import Footer from '/resources/js/Pages/Footer.vue';
  import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
  import { faBookmark as fasBookmark } from '@fortawesome/free-solid-svg-icons'; // Icône de marque-page solide (si vous préférez)
  import { faBookmark as farBookmark } from '@fortawesome/free-regular-svg-icons'; // Icône de marque-page régulière (contour)
@@ -143,6 +143,7 @@
     name: 'UserHistory',
     components: {
     NavBar,
+    Footer,
     FontAwesomeIcon,
     
   },
@@ -250,19 +251,17 @@
       }
     },
     methods: {
-    handleAvatarUpload(event) {
+      handleAvatarUpload(event) {
       const file = event.target.files[0];
       if (file) {
-        // Ici vous pourriez uploader le fichier vers votre serveur
-        // Pour l'instant, nous créons juste une URL locale pour l'aperçu
-        this.user.photoUrl = URL.createObjectURL(file);
-        
-        // En production, vous voudrez:
-        // 1. Uploader le fichier vers votre serveur
-        // 2. Recevoir l'URL de l'image depuis le serveur
-        // 3. Mettre à jour le profil utilisateur dans votre base de données
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          this.trainer.photoUrl = e.target.result;
+          // Ici vous devriez envoyer l'image au serveur
+        };
+        reader.readAsDataURL(file);
       }
-    }
+    },
     },
     computed: {
       filteredHistory() {

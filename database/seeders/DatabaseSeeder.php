@@ -25,6 +25,9 @@ class DatabaseSeeder extends Seeder
 
             // Appeler le seeder des modules
             $this->call(ModuleSeeder::class);
+
+            // Appeler le seeder des leçons
+            $this->call(LeconSeeder::class);
   
         }); 
     }

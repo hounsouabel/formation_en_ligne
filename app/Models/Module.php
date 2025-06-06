@@ -19,6 +19,11 @@ class Module extends Model
      */
     public function cour()
     {
-        return $this->belongsTo('App\Models\Cours' );
+        return $this->belongsTo(Cours::class, 'cour_id'); // <-- préciser la clé étrangère
+    }
+
+    public function lecons()
+    {
+    return $this->hasMany(\App\Models\Leçon::class, 'module_id');
     }
 }

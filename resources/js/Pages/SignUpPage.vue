@@ -36,11 +36,13 @@
         </form>
       </div>
     </section>
+    <Footer />
   </div>
 </template>
 
 <script>
   import NavBar from '/resources/js/Pages/NavBar.vue';
+  import Footer from '/resources/js/Pages/Footer.vue';
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
   import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
@@ -48,6 +50,7 @@
     name: "SignUpPage",
     components: {
       NavBar,
+      Footer,
       FontAwesomeIcon,
     },
     data() {

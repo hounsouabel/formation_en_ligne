@@ -15,8 +15,10 @@ class Categorie extends Model
     /**
      * Relation avec les cours associés à cette catégorie.
      */
+
     public function cours()
     {
-        return $this->hasMany(Cour::class, 'categories_id');
+        return $this->hasMany(\App\Models\Cours::class, 'categorie_id');
     }
+    
 }

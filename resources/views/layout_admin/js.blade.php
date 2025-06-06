@@ -1,72 +1,69 @@
-<script src="vendors/base/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page-->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <!-- End plugin js for this page-->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <script src="js/todolist.js"></script>
-  <!-- endinject -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
+<script src="{{ asset('vendors/base/vendor.bundle.base.js') }}"></script>
+<!-- endinject -->
+<!-- Plugin js for this page-->
+<script src="{{ asset('vendors/chart.js/Chart.min.js') }}"></script>
+<!-- End plugin js for this page-->
+<!-- inject:js -->
+<script src="{{ asset('js/off-canvas.js') }}"></script>
+<script src="{{ asset('js/hoverable-collapse.js') }}"></script>
+<script src="{{ asset('js/template.js') }}"></script>
+<script src="{{ asset('js/todolist.js') }}"></script>
+<!-- endinject -->
+<!-- Custom js for this page-->
+<script src="{{ asset('js/dashboard.js') }}"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function confirmDelete(id) {
+      Swal.fire({
+          title: 'Êtes-vous sûr ?',
+          text: "Cette action est irréversible !",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Oui, supprimer !',
+          cancelButtonText: 'Annuler'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              document.getElementById(`delete-form-${id}`).submit();
+          }
+      });
+  }
+</script>
 
-  <script>
-    function confirmDelete(id) {
-        Swal.fire({
-            title: 'Êtes-vous sûr ?',
-            text: "Cette action est irréversible !",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Oui, supprimer !',
-            cancelButtonText: 'Annuler'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Soumettre le formulaire de suppression
-                document.getElementById(`delete-form-${id}`).submit();
-            }
-        });
-    }
-  </script>
+<script>
+  function validateAndPreviewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('imagePreview');
+    const error = document.getElementById('imageError');
+    const file = input.files[0];
 
-  <!-- Script pour valider et afficher l'aperçu de l'image -->
-  <script>
-    function validateAndPreviewImage(event) {
-      const input = event.target;
-      const preview = document.getElementById('imagePreview');
-      const error = document.getElementById('imageError');
-      const file = input.files[0];
-
-      if (file) {
-        const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
-        if (!validTypes.includes(file.type)) {
-          error.style.display = 'block';
-          preview.style.display = 'none';
-          input.value = ''; // Réinitialise le champ fichier
-        } else {
-          error.style.display = 'none';
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            preview.src = e.target.result;
-            preview.style.display = 'block';
-          };
-          reader.readAsDataURL(file);
-        }
+    if (file) {
+      const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
+      if (!validTypes.includes(file.type)) {
+        error.style.display = 'block';
+        preview.style.display = 'none';
+        input.value = '';
+      } else {
+        error.style.display = 'none';
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
       }
     }
-  </script>
+  }
+</script>
 
 <script>
     let chapterCount = {{ isset($existingModules) ? count($existingModules) : 0 }}; // Compte les chapitres existants ou initialise à 0
@@ -109,3 +106,18 @@
       chapterCount++;
     });
   </script>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const prixInput = document.getElementById('prix');
+    const isFreeSelect = document.getElementById('is_free');
+
+    prixInput.addEventListener('input', function () {
+        if (prixInput.value && prixInput.value > 0) {
+            isFreeSelect.value = "0"; // Non
+        } else {
+            isFreeSelect.value = "1"; // Oui
+        }
+    });
+});
+</script>

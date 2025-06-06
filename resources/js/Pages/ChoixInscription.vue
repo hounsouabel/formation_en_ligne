@@ -52,16 +52,14 @@
             <a href="/login" class="btn" style="background: #006633; color: #FFFFFF;">J'ai déjà un compte</a>
         </div>
     </div>
-    
-    <footer>
-        <p>© 2025 Agrivision Holding. Tous droits réservés.</p>
-    </footer>
+    <Footer/>
     </div>
     
 </template>
 
 <script>
   import NavBar from '/resources/js/Pages/NavBar.vue';
+  import Footer from '/resources/js/Pages/Footer.vue';
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
   import { faUserGraduate } from '@fortawesome/free-solid-svg-icons'
   import { faChalkboardUser } from '@fortawesome/free-solid-svg-icons'
@@ -71,6 +69,7 @@
     name: "ChoixInscription",
     components:{
     NavBar,
+    Footer,
     FontAwesomeIcon
     },
     data() {

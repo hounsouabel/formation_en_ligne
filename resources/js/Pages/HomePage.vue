@@ -235,58 +235,7 @@
             </div>
         </div>
     </section>
-    <footer>
-        <div class="footer-container">
-            <div class="footer-col">
-                <h4>À propos d'AgriLearn</h4>
-                <p>AgriLearn est la plateforme de référence pour les formations en ligne dans le domaine agricole. Nous connectons les apprenants avec les meilleurs experts du secteur.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Liens rapides</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Accueil</a></li>
-                    <li><a href="#">Formations</a></li>
-                    <li><a href="#">Formateurs</a></li>
-                    <li><a href="#">Prix</a></li>
-                    <li><a href="#">Blog</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Support</h4>
-                <ul class="footer-links">
-                    <li><a href="#">FAQ</a></li>
-                    <li><a href="#">Centre d'aide</a></li>
-                    <li><a href="#">Conditions d'utilisation</a></li>
-                    <li><a href="#">Politique de confidentialité</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Newsletter</h4>
-                <p>Abonnez-vous à notre newsletter pour recevoir les dernières actualités et offres spéciales.</p>
-                <div class="newsletter-form">
-                    <input type="email" placeholder="Votre email" style="width: 100%; padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 5px; border: none;">
-                    <button style="width: 100%; padding: 0.75rem; background-color: #125a28; color: white; border: none; border-radius: 5px; cursor: pointer;">S'abonner</button>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="copyright">
-                &copy; 2025 AgriLearn. Tous droits réservés.
-            </div>
-            <ul class="footer-nav">
-                <li><a href="#">Mentions légales</a></li>
-                <li><a href="#">CGU</a></li>
-                <li><a href="#">Cookies</a></li>
-            </ul>
-        </div>
-    </footer>
+    <Footer /> 
     </div>
   </template>
   
@@ -294,10 +243,13 @@
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
   import { faSearch } from '@fortawesome/free-solid-svg-icons';
   import NavBar from '/resources/js/Pages/NavBar.vue';
+  import Footer from '/resources/js/Pages/Footer.vue';
+
   export default {
     name: "HomePage",
     components: {
     NavBar,
+    Footer,
     FontAwesomeIcon,
     },
     data() {

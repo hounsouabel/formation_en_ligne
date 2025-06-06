@@ -1,15 +1,16 @@
 <template>
     <div>
         <header>
-        <nav class="navbar">
-            <div class="logo">
-                <img :src="logo" alt="AgriLearn Logo">
+        <nav class="navbare">
+            <div class="logos">
+               <img :src="logos" alt="AgriLearn Logo">
                 <h1>Agrivision</h1>
             </div>
             <ul class="nav-links">
-                <li><a href="/">Accueil</a></li>
+                <li><a href="/home">Accueil</a></li>
                 <li><a href="formation">Formations</a></li>
-                <li><a href="#">Formateurs</a></li>
+                <li><a href="live">Live</a></li>
+                <li><a href="userhistory">Historique</a></li>
                 <li><a href="#">Entreprise</a></li>
                 <li><a href="/contactus">Contact</a></li>
             </ul>
@@ -28,29 +29,22 @@
 </template>
 
 <script>
-import logo from '../../images/logo.jpg'; // Chemin relatif
+import logos from '../../images/logos.jpg'; // Chemin relatif
 
 export default {
   name: 'NavBar',
   data() {
     return {
-      logo,
+      logos,
     };
   },
-};
-</script>
-
-<script>
-export default {
-    name: 'NavBar',
-    methods: {
-        handleLogout() {
-            // Votre logique de déconnexion ici
-            console.log("Déconnexion de l'utilisateur");
-            // Redirection vers la page de login par exemple
-            window.location.href = '/login';
-        }
+  methods: {
+    handleLogout() {
+      // Votre logique de déconnexion ici
+      console.log("Déconnexion de l'utilisateur");
+      window.location.href = '/login';
     }
+  }
 };
+import '../Styles/NavBar.css';
 </script>
-

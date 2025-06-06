@@ -1,8 +1,8 @@
 <script setup>
 import StudentVideoPlayer from '../Pages/VideoPlayer/StudentVideoPlayer.vue';
-
+import Video from '../../images/video.mp4'
 const currentVideo = {
-  url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+  url: Video,
   title: 'Introduction au cours',
   course: 'Développement Web Avancé'
 };

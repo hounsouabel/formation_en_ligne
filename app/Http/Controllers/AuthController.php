@@ -27,11 +27,26 @@ class AuthController extends Controller
         // Tenter de connecter l'utilisateur
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            $user = Auth::user();
 
-            return response()->json([
-                'message' => 'Connexion réussie !',
-                'user' => Auth::user(),
-            ], 200);
+            // Vérifie le rôle de l'utilisateur (Spatie)
+            $role = method_exists($user, 'getRoleNames') ? $user->getRoleNames()->first() : null;
+
+            // Redirection selon le rôle
+            if (strtolower($role) === 'formateur') {
+    $redirect = '/dashboard-trainer';
+} elseif (strtolower($role) === 'admin') {
+    $redirect = '/dashboard-admin';
+} else {
+    $redirect = '/home';
+}
+
+return response()->json([
+    'message' => 'Connexion réussie !',
+    'user' => $user,
+    'role' => strtolower($role), // <-- renvoie toujours en minuscule
+    'redirect_url' => $redirect,
+], 200);
         }
 
         // Si la connexion échoue

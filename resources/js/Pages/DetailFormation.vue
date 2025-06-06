@@ -1,28 +1,10 @@
 <template>
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                <img src="https://via.placeholder.com/40" alt="AgriLearn Logo">
-                <h1>AgriLearn</h1>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#">Accueil</a></li>
-                <li><a href="#">Formations</a></li>
-                <li><a href="#">Formateurs</a></li>
-                <li><a href="#">Entreprise</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-            <div class="auth-buttons">
-                <button class="btn btn-login">Connexion</button>
-                <button class="btn btn-signup">Inscription</button>
-            </div>
-        </nav>
-    </header>
+    <Navbar />
     <!-- Course Header -->
-    <section class="course-header">
+    <section class="course-header" v-if="cour">
         <div class="course-header-container">
             <div class="course-title">
-                <h1>Introduction à l'agriculture biologique</h1>
+                <h1>{{ cour.titre }}</h1>
                 <div class="course-meta">
                     <span><i class="fas fa-star"></i> 4.8 (24 avis)</span>
                     <span><i class="fas fa-users"></i> 125 étudiants</span>
@@ -30,27 +12,33 @@
                     <span><i class="fas fa-signal"></i> Débutant</span>
                 </div>
                 <div class="course-instructor">
-                    <img src="https://via.placeholder.com/50" alt="Formateur">
+                    <img :src="cour.user?.photo_url || '/images/default-avatar.jpeg'" alt="Formateur">
                     <div class="instructor-info">
-                        <h4>Dr. Jean Dupont</h4>
-                        <p>Expert en agriculture durable - 10 ans d'expérience</p>
+                        <h4>{{ cour.user ? cour.user.nom + ' ' + cour.user.prenom : 'Auteur inconnu' }}</h4>
+                        <p>{{ cour.user?.domaine_formation || '' }}</p>
                     </div>
                 </div>
                 <div class="course-description">
-                    <p>Cette formation complète vous initiera aux principes fondamentaux de l'agriculture biologique. Vous apprendrez les techniques de base, les avantages environnementaux et économiques, ainsi que les réglementations en vigueur. À la fin de ce cours, vous serez capable de démarrer votre propre projet agricole biologique ou d'améliorer vos pratiques existantes.</p>
+                    <p>{{ cour.description }}</p>
                 </div>
                 <div class="course-tags">
-                    <span class="course-tag">Agriculture</span>
-                    <span class="course-tag">Biologique</span>
-                    <span class="course-tag">Débutant</span>
-                    <span class="course-tag">Développement durable</span>
+                    <a
+                        v-for="module in modulesSorted"
+                        :key="module.id"
+                        class="course-tag"
+                        :href="`/course/${cour.id}/module/${module.id}/lessons`"
+                    >
+                        Chapitre {{ module.ordre }} : {{ module.titre }}
+                    </a>
                 </div>
             </div>
             <div class="course-sidebar">
                 <div class="course-preview">
-                    <img src="https://via.placeholder.com/400x225" alt="Prévisualisation de la formation">
+                    <img :src="cour.image ? '/storage/' + cour.image : '/images/default.jpg'" alt="Prévisualisation de la formation">
                 </div>
-                <div class="course-price">49€</div>
+                <div class="course-price" :class="{ free: cour.is_free }">
+                    {{ cour.is_free ? 'Gratuit' : cour.prix + '€' }}
+                </div>
                 <div class="course-actions">
                     <button class="course-btn btn-enroll">S'inscrire maintenant</button>
                     <button class="course-btn btn-wishlist"><i class="far fa-heart"></i> Ajouter à ma liste</button>
@@ -80,6 +68,7 @@
             </div>
         </div>
     </section>
+
     <!-- Course Content -->
     <section class="course-content">
         <div class="course-content-container">
@@ -230,7 +219,7 @@
                 </ul>
             </div>
         </div>
-    </section>
+    </section> -->
     <!-- Instructor Section -->
     <section class="course-content" style="background-color: #f5f7fa;">
         <div class="course-content-container">
@@ -264,14 +253,32 @@
             </div>
         </div>
     </section>
+    
 
 
     
 </template>
   
   <script>
+import { computed } from 'vue'
+import Navbar from '/resources/js/Pages/NavBar.vue'
+import { usePage } from '@inertiajs/vue3'
+  
   export default {
     name: 'FormationsPage',
+    components: {
+      Navbar
+    },
+    setup() {
+    const cour = computed(() => usePage().props.cour)
+    const modulesSorted = computed(() => {
+      // Sécurise si cour.value.module est undefined
+      return cour.value && cour.value.module
+        ? [...cour.value.module].sort((a, b) => a.ordre - b.ordre)
+        : []
+    })
+    return { cour, modulesSorted }
+  }
   };
   </script>
 <style scoped>

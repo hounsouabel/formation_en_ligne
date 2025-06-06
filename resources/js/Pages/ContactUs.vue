@@ -89,16 +89,13 @@
             </div>
         </div>
     </div>
-    <footer>
-        <div class="container">
-            <p>© 2025 Agrivision Holding. Tous droits réservés.</p>
-        </div>
-    </footer>
+    <Footer />
     </div>
 </template>
 
 <script>
     import NavBar from '/resources/js/Pages/NavBar.vue';
+    import Footer from '/resources/js/Pages/Footer.vue';
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
     import { faPhone } from '@fortawesome/free-solid-svg-icons'
     import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
@@ -108,6 +105,7 @@
     name: "ContactUs",
     components:{
     NavBar,
+    Footer,
     FontAwesomeIcon
     },  
     data() {

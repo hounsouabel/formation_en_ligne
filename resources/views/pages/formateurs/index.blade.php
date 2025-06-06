@@ -17,14 +17,6 @@
             <div class="col-lg-12 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
-                  <h4 class="card-title">Striped Table</h4>
-                  <div>
-                    <a class="nav-link" href="">
-                        <button type="button" class="btn btn-primary btn-icon-text btn-rounded">
-                            <i class="ti-plus btn-icon-prepend"></i>Ajouter une catégorie
-                        </button>
-                    </a>
-                  </div>
                   <div class="table-responsive">
                     <table class="table table-striped">
                       <thead>
@@ -50,6 +42,9 @@
                           <th>
                             Photo
                           </th>
+                          <th>
+                            Actions
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -62,32 +57,36 @@
                         <td>{{ $formateur->domaine_formation }}</td>
                         <td>
                           @if ($formateur->cv)
-                            <a href="{{ asset('storage/' . $formateur->cv) }}" target="_blank" class="btn btn-info btn-sm">
-                              Voir le CV
-                            </a>
+                            {{ basename($formateur->cv) }}
                           @else
                             <span>Aucun CV</span>
                           @endif
                         </td>
                         <td>
-                          @if ($formateur->photo)
-                            <a href="{{ asset('storage/' . $formateur->photo) }}" target="_blank" class="btn btn-primary btn-sm">
-                              Voir la photo
-                            </a>
-                          @else
-                            <span>Aucune photo</span>
-                          @endif
+                          <img
+                            src="{{ $formateur->photo ? asset('storage/' . $formateur->photo) : asset('/images/default-avatar.jpeg') }}"
+                            alt="Photo"
+                            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
                         </td>
                         <td class="actions-column">
-                          <form action="" method="POST" class="d-inline-block">
-                            @csrf
-                            @method('DELETE')
-                            <button type="button" class="icon-btn delete-btn">
-                              <i class="ti-trash"></i>
+                          <div class="actions-container">
+                            <!-- Icône Détails -->
+                            <button type="button" class="icon-btn details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal-{{ $formateur->id }}">
+                              <i class="ti-eye"></i>
                             </button>
-                          </form>
+                            <!-- Icône Supprimer -->
+                            <form id="delete-form-{{ $formateur->id }}" action="{{ route('formateurs.destroy', $formateur->id) }}" method="POST" class="d-inline-block">
+                              @csrf
+                              @method('DELETE')
+                              <button type="button" class="icon-btn delete-btn" onclick="confirmDelete({{ $formateur->id }})">
+                                <i class="ti-trash"></i>
+                              </button>
+                            </form>
+                          </div>
                         </td>
                       </tr>
+                      <!-- Modal pour afficher les détails -->
+                      @include('pages.formateurs.modal')
                       @endforeach
                     </tbody>
                     </table>

@@ -22,59 +22,51 @@
           </div>
           <div class="row">
             <div class="col-md-3 grid-margin stretch-card">
-              <div class="card1">
-                <div class="fond1">
-                  <div class="card-body">
-                    <p class="card-title text-md-center text-xl-left">Gerer les</p>
-                    <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
-                      <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">Cours publié</h3>
-                      <i class="ti-book icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
-                    </div>  
-                    <p class="mb-0 mt-2 text-danger"><span class="text-black ml-1"><small>Agrivision</small></span></p>
+              <div class="carte1">
+                <div class="carte1-inner">
+                  <div class="carte1-front">
+                    <p>Agrivision Holding Executive Academy</p>
+                  </div>
+                  <div class="carte1-back">
+                    <p>Back Side</p>
                   </div>
                 </div>
               </div>
             </div>
             <div class="col-md-3 grid-margin stretch-card">
-              <div class="card2">
-                <div class="fond2">
-                  <div class="card-body">
-                    <p class="card-title text-md-center text-xl-left">Gerer les</p>
-                    <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
-                      <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">Leçons conçernées</h3>
-                      <i class="ti-agenda icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
-                    </div>  
-                    <p class="mb-0 mt-2 text-danger"><span class="text-black ml-1"><small>Agrivision</small></span></p>
+              <div class="carte2">
+                <div class="carte2-inner">
+                  <div class="carte2-front">
+                    <p>Agrivision Holding Executive Academy</p>
                   </div>
-                </div>  
+                  <div class="carte2-back">
+                    <p>Back Side</p>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="col-md-3 grid-margin stretch-card">
-              <div class="card3">
-                <div class="fond3">
-                  <div class="card-body">
-                    <p class="card-title text-md-center text-xl-left">Gerer les</p>
-                    <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
-                      <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">Avis proposées</h3>
-                      <i class="ti-comment-alt icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
-                    </div>  
-                    <p class="mb-0 mt-2 text-success"><span class="text-black ml-1"><small>Agrivision</small></span></p>
+              <div class="carte3">
+                <div class="carte3-inner">
+                  <div class="carte3-front">
+                    <p>Agrivision Holding Executive Academy</p>
                   </div>
-                </div>  
+                  <div class="carte3-back">
+                    <p>Back Side</p>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="col-md-3 grid-margin stretch-card">
-              <div class="card">
-                <div class="fond4">
-                  <div class="card-body">
-                    <p class="card-tit text-md-center text-xl-left">GERER LES</p>
-                    <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
-                      <h3 class="mb-0 mb-md-2 mb-xl order-md-1 order-xl-0">Messages reçus/envoyées</h3>
-                      <i class="ti-email icon-md text-mutede mb-0 mb-md-3 mb-xl-0"></i>
-                    </div>  
-                    <p class="mb-0 mt-2 text-success"><span class="text-black ml-1"><small class="text">Agrivision</small></span></p>
+              <div class="carte4">
+                <div class="carte4-inner">
+                  <div class="carte4-front">
+                    <p>Agrivision Holding Executive Academy</p>
                   </div>
-                </div> 
+                  <div class="carte4-back">
+                    <p>Back Side</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

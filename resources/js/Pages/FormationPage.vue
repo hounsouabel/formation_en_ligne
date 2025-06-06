@@ -13,9 +13,9 @@
           <div class="search-bar">
             <input type="text" placeholder="Rechercher une formation, un domaine...">
             <div class="search-bar">
-              <button   >
+              <button>
                 <font-awesome-icon :icon="faSearch" class="search-icon" />
-            </button>
+              </button>
             </div>
           </div>
           <br>
@@ -36,44 +36,51 @@
         <p class="section-subtitle">Découvrez nos domaines d'expertise</p>
         
         <div class="categories-grid">
-          <div class="category-card">
-            <div class="category-icon">
-              <i class="fas fa-leaf"></i>
+          <div
+            class="category-card"
+            v-for="categorie in categories"
+            :key="categorie.id"
+            @click="showCategoryDetails(categorie)"
+          >
+            <div class="icon">
+              <font-awesome-icon :icon="getCategoryIcon(categorie.nom)" />
             </div>
-            <h3>Agriculture Biologique</h3>
-            <p>12 formations</p>
+            <h3>{{ categorie.nom }}</h3>
+            <p>{{ categorie.cours_count ?? 0 }} formations</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal pour afficher les détails de la catégorie -->
+      <div class="category-modal" v-if="selectedCategory" @click.self="selectedCategory = null">
+        <div class="modal-content">
+          <button class="close-modal" @click="selectedCategory = null">
+            <font-awesome-icon :icon="['fas', 'times']" />
+          </button>
+          
+          <div class="modal-header">
+            <div class="category-icon ">
+              <font-awesome-icon :icon="getCategoryIcon(selectedCategory.nom)" />
+            </div>
+            <h2>{{ selectedCategory.nom }}</h2>
+            <p>{{ selectedCategory.cours_count ?? 0 }} formations disponibles</p>
           </div>
           
-          <div class="category-card">
-            <div class="category-icon">
-              <i class="fas fa-tractor"></i>
+          <div class="modal-body">
+            <p v-if="selectedCategory.description">{{ selectedCategory.description }}</p>
+            <p v-else>Découvrez nos formations spécialisées dans ce domaine passionnant.</p>
+            
+            <div class="popular-courses" v-if="selectedCategory.cours && selectedCategory.cours.length">
+              <h3>Formations populaires</h3>
+              <div class="courses-list">
+                <div class="course-item" v-for="course in selectedCategory.cours.slice(0, 3)" :key="course.id">
+                  <a :href="`/cour/${cour.slug}`">{{ cour.titre }}</a>
+                </div>
+              </div>
             </div>
-            <h3>Machinisme Agricole</h3>
-            <p>8 formations</p>
-          </div>
-          
-          <div class="category-card">
-            <div class="category-icon">
-              <i class="fas fa-water"></i>
-            </div>
-            <h3>Gestion de l'Eau</h3>
-            <p>5 formations</p>
-          </div>
-          
-          <div class="category-card">
-            <div class="category-icon">
-              <i class="fas fa-tree"></i>
-            </div>
-            <h3>Agroforesterie</h3>
-            <p>7 formations</p>
-          </div>
-          
-          <div class="category-card">
-            <div class="category-icon">
-              <i class="fas fa-seedling"></i>
-            </div>
-            <h3>Horticulture</h3>
-            <p>9 formations</p>
+            <button class="view-all-btn" @click="goToCategorieContainer(selectedCategory)">
+              Voir toutes les formations
+            </button>
           </div>
         </div>
       </div>
@@ -85,7 +92,7 @@
         <div class="section-header">
           <h2 class="section-title">Nos formations populaires</h2>
           <p class="section-subtitle">Les préférées de nos apprenants</p>
-          <router-link to="/toutes-les-formations" class="view-all">Voir toutes les formations <i class="fas fa-arrow-right"></i></router-link>
+          <a href="/toutes-les-formations" class="view-all">Voir toutes les formations</a>
         </div>
         
         <div class="courses-grid">
@@ -238,103 +245,64 @@
         </div>
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="main-footer">
-      <div class="footer-top">
-        <div class="container">
-          <div class="footer-grid">
-            <div class="footer-col about-col">
-              <h3>AgriFormation</h3>
-              <p>La plateforme de référence pour les formations agricoles en ligne. Nous connectons les agriculteurs avec les meilleurs experts du secteur.</p>
-              <div class="social-links">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-              </div>
-            </div>
-            
-            <div class="footer-col">
-              <h4>Formations</h4>
-              <ul>
-                <li><a href="#">Agriculture Biologique</a></li>
-                <li><a href="#">Élevage Durable</a></li>
-                <li><a href="#">Gestion de l'Eau</a></li>
-                <li><a href="#">Agroforesterie</a></li>
-                <li><a href="#">Machinisme Agricole</a></li>
-              </ul>
-            </div>
-            
-            <div class="footer-col">
-              <h4>Entreprise</h4>
-              <ul>
-                <li><a href="#">À propos</a></li>
-                <li><a href="#">Nos formateurs</a></li>
-                <li><a href="#">Carrières</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Contact</a></li>
-              </ul>
-            </div>
-            
-            <div class="footer-col">
-              <h4>Support</h4>
-              <ul>
-                <li><a href="#">Centre d'aide</a></li>
-                <li><a href="#">FAQ</a></li>
-                <li><a href="#">Conditions d'utilisation</a></li>
-                <li><a href="#">Politique de confidentialité</a></li>
-                <li><a href="#">Mentions légales</a></li>
-              </ul>
-            </div>
-            
-            <div class="footer-col newsletter-col">
-              <h4>Newsletter</h4>
-              <p>Abonnez-vous pour recevoir nos dernières formations et offres spéciales.</p>
-              <form class="newsletter-form">
-                <input type="email" placeholder="Votre email">
-                <button type="submit"><i class="fas fa-paper-plane"></i></button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="footer-bottom">
-        <div class="container">
-          <div class="footer-bottom-content">
-            <p>&copy; 2025 AgriFormation. Tous droits réservés.</p>
-            <div class="payment-methods">
-              <i class="fab fa-cc-visa"></i>
-              <i class="fab fa-cc-mastercard"></i>
-              <i class="fab fa-cc-paypal"></i>
-              <i class="fab fa-cc-apple-pay"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </div>
 </template>
 
 <script>
 import NavBar from '/resources/js/Pages/NavBar.vue';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faSearch } from '@fortawesome/free-solid-svg-icons';
+import Footer from '/resources/js/Pages/Footer.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faSearch, faBook } from '@fortawesome/free-solid-svg-icons';
+import axios from 'axios';
+import { router } from '@inertiajs/vue3';
+
 export default {
   name: 'FormationsPage',
   components: {
     NavBar,
+    Footer,
     FontAwesomeIcon
   },
   data() {
     return {
       faSearch,
+      categories: [],
+      selectedCategory: null
     };
   },
+  mounted() {
+    axios.get('/api/categories').then(res => {
+      this.categories = res.data;
+    });
+  },
+  methods: {
+    getCategoryIcon(nom) {
+      const icons = {
+         
+      };
+      return icons[nom] || faBook;
+    },
 
+    goToCategorieContainer(categorie) {
+      router.visit(`/categoriecontainer/${categorie.id}`);
+    },
+    
+    async showCategoryDetails(categorie) {
+      // Charge les détails supplémentaires si nécessaire
+      if (!categorie.description) {
+        try {
+          const response = await axios.get(`/api/categories/${categorie.id}`);
+          this.selectedCategory = response.data;
+        } catch (error) {
+          this.selectedCategory = categorie; // Utilise les données de base si l'API échoue
+        }
+      } else {
+        this.selectedCategory = categorie;
+      }
+    }
+  }
 };
+
 import '../Styles/FormationPage.css';
 </script>
-
