@@ -56,6 +56,8 @@ export default {
       passwordVisible: false,
       loading: false,
       errorMessage: '',
+      faEye,
+      faEyeSlash,
     };
   },
   methods: {
@@ -84,6 +86,7 @@ async login() {
     // Redirection selon le backend
     window.location.href = response.data.redirect_url;
   } catch (error) {
+    console.log(error.response); // Ajoute ceci pour déboguer
     if (error.response && error.response.data.message) {
       this.errorMessage = error.response.data.message;
     } else {
