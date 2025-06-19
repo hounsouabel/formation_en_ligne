@@ -59,45 +59,47 @@ Route::get('/choixprofile', function () {
 Route::get('/pdfviewer', function () {
     return Inertia::render('PdfViewer');
 });
-Route::get('/formateur', function () {
-    return Inertia::render('Formateur');
-});
+
 Route::get('/etudiant', function () {
     return Inertia::render('Etudiant');
 });
+
 Route::get('/studentvideo', function () {
     return Inertia::render('StudentVideoPlayer');
 });
+
 Route::get('/trainervideo', function () {
     return Inertia::render('TrainerVideoPlayer');
 });
+
 Route::get('/videocontrols', function () {
     return Inertia::render('VideoControls');
 });
+
 Route::get('/userhistory', function () {
     return Inertia::render('UserHistory');
 });
+
 Route::get('/certificate', function () {
     return Inertia::render('Certificate');
 });
+
 Route::get('/live', function () {
     return Inertia::render('LivePage');
 });
-Route::get('/videoplayer', function () {
-    return Inertia::render('VideoPlayer');
-});
+
 Route::get('/videopage', function () {
     return Inertia::render('VideoPage');
 });
-Route::get('/chat', function () {
-    return Inertia::render('ChatWindow');
-});
-Route::get('/liveview', function () {
+
+Route::get('/liveview', function () { 
     return Inertia::render('LiveView');
 });
+
 Route::get('/nolive', function () {
     return Inertia::render('NoLive');
 });
+
 Route::get('/categoriecontainer', function () {
     return Inertia::render('CategorieContainer');
 });

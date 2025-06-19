@@ -1,363 +1,253 @@
 <template>
   <div>
-    <Navbar />
-    <div class="live-container">
-      <!-- Navigation hiérarchique -->
-      <nav class="navigation">
-        <a href="/categoriecontainer/1" class="nav-link">Catégorie Exemple</a>
-        <span class="nav-separator">›</span>
-        <a href="/cour/1" class="nav-link">Cours Exemple</a>
-        <span class="nav-separator">›</span>
-        <span class="nav-current">Leçon en Direct</span>
-      </nav>
-
-      <!-- Main Live Section -->
-      <main class="live-content">
-        <div class="video-section">
-          <h1 class="live-title">Leçon en Direct</h1>
-          <div class="video-player">
-            <div class="live-status online">
-              <i class="fas fa-circle"></i> En direct
+    <NavBar />
+    <section>
+      <div>
+        <div>
+          <div class="auth-form">
+            <!-- Liste des Lives -->
+            <div class="live-header">
+              <h2><font-awesome-icon :icon="faCircle" class="live-icon" /> Formations en Direct – Apprenez en Live !</h2>
             </div>
-            <!-- Placeholder for video player -->
-            <div class="video-placeholder">
-              <video
-                src="#"
-                controls
-                autoplay
-                class="live-video"
-              ></video>
+            <div class="live-list">
+              <div 
+                v-for="live in ongoingLives" 
+                :key="live.id" 
+                class="live-card"
+              >
+                <div class="live-badge">
+                  <font-awesome-icon :icon="faCircle" class="live-icon" /> EN DIRECT
+                </div>
+                <div class="card-content">
+                  <h3>{{ live.title }}</h3>
+                  <p class="live-description">{{ live.description }}</p>
+                  <div class="live-meta">
+                    <span><font-awesome-icon :icon="faUserTie" /> {{ live.trainer }}</span>
+                    <span><font-awesome-icon :icon="faHourglassHalf" /> {{ live.duration }}</span>
+                  </div>
+                </div>
+                <div class="live-actions">
+                  <a 
+                    :href="live.link" 
+                    class="join-button"
+                    target="_blank"
+                  >
+                    Rejoindre
+                  </a>
+                  <span class="live-time">
+                    <font-awesome-icon :icon="faClock" /> {{ live.startTime }}
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div class="video-info">
-            <p class="live-description">
-              Description de la leçon en direct. Rejoignez-nous pour une session interactive avec votre formateur.
+            <p v-if="ongoingLives.length === 0" class="empty-message">
+              Aucun live en cours pour le moment.
             </p>
-            <div class="live-stats">
-              <div class="stat-item">
-                <i class="fas fa-users stat-icon"></i>
-                <span>150 spectateurs</span>
-              </div>
-              <div class="stat-item">
-                <i class="fas fa-clock stat-icon"></i>
-                <span>1h30min</span>
-              </div>
-            </div>
           </div>
         </div>
-
-        <!-- Chat Section -->
-        <aside class="chat-section">
-          <h2 class="chat-title">Discussion en direct</h2>
-          <div class="chat-messages">
-            <div class="chat-message">
-              <span class="message-user">Jean Dupont</span>
-              <p class="message-text">Super cours, merci pour les explications !</p>
-              <span class="message-time">11:15</span>
-            </div>
-            <div class="chat-message own-message">
-              <span class="message-user">Vous</span>
-              <p class="message-text">Une question sur le dernier point ?</p>
-              <span class="message-time">11:16</span>
-            </div>
-          </div>
-          <form class="chat-form">
-            <input
-              type="text"
-              placeholder="Écrire un message..."
-              class="chat-input"
-            />
-            <button type="submit" class="send-btn">
-              <i class="fas fa-paper-plane"></i>
-            </button>
-          </form>
-        </aside>
-      </main>
-    </div>
+      </div>
+    </section>
     <Footer />
   </div>
 </template>
 
 <script>
-import Navbar from '/resources/js/Pages/NavBar.vue';
+import NavBar from '/resources/js/Pages/NavBar.vue';
 import Footer from '/resources/js/Pages/Footer.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faClock, faCircle, faUserTie, faHourglassHalf } from '@fortawesome/free-solid-svg-icons';
 
 export default {
-  name: 'LiveLesson',
+  name: 'LivePage',
   components: {
-    Navbar,
+    NavBar,
     Footer,
+    FontAwesomeIcon
   },
+  data() {
+    return {
+      lives: [
+        {
+          id: 1,
+          title: "Marketing Digital Avancé",
+          description: "Maîtrisez les outils Google Ads et Facebook Business avec des cas pratiques concrets pour booster vos campagnes.",
+          trainer: "Jean Dupont",
+          duration: "1h30",
+          link: "https://meet.google.com/abc-xyz",
+          status: "ongoing",
+          startTime: "14:00"
+        },
+        {
+          id: 2,
+          title: "Gestion de Projet Agile",
+          description: "Découvrez comment implémenter Scrum dans vos projets avec des retours d'expérience d'experts du secteur.",
+          trainer: "Marie Martin",
+          duration: "2h",
+          link: "https://meet.google.com/def-uvw",
+          status: "ongoing",
+          startTime: "16:00"
+        },
+        {
+          id: 3,
+          title: "Développement Web Moderne",
+          description: "Apprenez Vue.js et Tailwind CSS à travers un projet pratique de création de tableau de bord administrateur.",
+          trainer: "Thomas Lambert",
+          duration: "1h45",
+          link: "https://meet.google.com/ghi-rst",
+          status: "ongoing",
+          startTime: "10:00"
+        }
+      ],
+      faClock,
+      faCircle,
+      faUserTie,
+      faHourglassHalf
+    };
+  },
+  computed: {
+    ongoingLives() {
+      return this.lives.filter(live => live.status === 'ongoing');
+    }
+  }
 };
 </script>
 
 <style scoped>
-/* Variables */
-:root {
-  --primary: #4f46e5;
-  --primary-light: #e8edff;
-  --secondary: #3b0764;
-  --success: #06b6d4;
-  --text: #1f2937;
-  --text-light: #6b7280;
-  --border: #e5e7eb;
-  --bg: #f9fafb;
-  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Layout */
-.live-container {
+.auth-layout {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
+  padding: 1rem;
 }
 
-/* Navigation */
-.navigation {
-  display: flex;
-  align-items: center;
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-light);
+.auth-form {
+  width: 100%;
 }
 
-.nav-link {
-  color: var(--primary);
-  text-decoration: none;
-  transition: var(--transition);
-  padding: 0.25rem 0.5rem;
-  border-radius: 6px;
-}
-
-.nav-link:hover {
-  background: var(--primary-light);
-  color: var(--secondary);
-}
-
-.nav-separator {
-  margin: 0 0.75rem;
-  color: var(--text-light);
-}
-
-.nav-current {
-  font-weight: 600;
-  color: var(--text);
-}
-
-/* Live Content */
-.live-content {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-}
-
-.video-section {
+.live-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
+  width: 100%;
 }
 
-.live-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--text);
-  background: linear-gradient(to right, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  line-height: 1.3;
-}
-
-.video-player {
-  position: relative;
-  background: var(--bg);
-  border-radius: 12px;
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-}
-
-.live-status {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
+.live-card {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 1rem;
+  background: white;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-content {
+  flex-grow: 1;
+  padding-right: 1rem;
+}
+
+.live-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 0.5rem;
-  padding: 0.4rem 0.9rem;
+}
+
+.live-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
   border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  z-index: 10;
+  font-size: 0.75em;
+  background: white;
+  color: red;
+  margin-right: 1rem;
+  white-space: nowrap;
+  border: 1px solid red;
 }
 
-.live-status.online {
-  background: var(--success);
-  color: white;
+.live-icon {
+  color: red;
+  margin-right: 0.5rem;
+}
+.icon{
+  color: var(--black);
+}
+.live-time {
+  font-size: 0.8em;
+  color: #555;
+  white-space: nowrap;
 }
 
-.live-status i {
-  font-size: 0.8rem;
-}
-
-.video-placeholder {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #1f2937;
-}
-
-.live-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.3rem 0;
+  color: var(--black);
 }
 
 .live-description {
-  color: var(--text-light);
-  font-size: 1.1rem;
-  line-height: 1.7;
-  margin-bottom: 1rem;
-}
-
-.live-stats {
-  display: flex;
-  gap: 2rem;
-  background: var(--bg);
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: var(--card-shadow);
-}
-
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.stat-icon {
-  color: var(--primary);
-  font-size: 1.2rem;
-}
-
-/* Chat Section */
-.chat-section {
-  background: white;
-  border-radius: 12px;
-  box-shadow: var(--card-shadow);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  height: 500px;
-}
-
-.chat-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 1rem;
-}
-
-.chat-messages {
-  flex: 1;
-  overflow-y: auto;
-  margin-bottom: 1rem;
-  padding-right: 0.5rem;
-}
-
-.chat-message {
-  margin-bottom: 1rem;
-  padding: 0.75rem;
-  border-radius: 8px;
-  background: var(--bg);
-}
-
-.chat-message.own-message {
-  background: var(--primary-light);
-  margin-left: 2rem;
-}
-
-.message-user {
-  font-weight: 600;
-  color: var(--primary);
+  color: #666;
+  margin: 0.3rem 0;
   font-size: 0.9rem;
+  line-height: 1.4;
 }
 
-.message-text {
-  margin: 0.5rem 0;
-  font-size: 0.95rem;
-  color: var(--text);
-}
-
-.message-time {
-  font-size: 0.8rem;
-  color: var(--text-light);
-}
-
-.chat-form {
+.live-meta {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
+  font-size: 0.8em;
+  color: var(--black);
+  margin-top: 0.5rem;
+}
+
+.live-meta span {
+  display: flex;
   align-items: center;
+  gap: 0.3rem;
 }
 
-.chat-input {
-  flex: 1;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
+.join-button {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
   border-radius: 6px;
-  font-size: 0.95rem;
-}
-
-.chat-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
-}
-
-.send-btn {
-  background: var(--primary);
+  background: var(--primary-color);
   color: white;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: var(--transition);
+  text-decoration: none;
+  transition: background 0.2s;
+  white-space: nowrap;
 }
 
-.send-btn:hover {
-  background: var(--secondary);
+.empty-message {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  padding: 2rem;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
-  .live-container {
-    padding: 2rem 1rem;
-  }
-
-  .live-content {
-    grid-template-columns: 1fr;
-  }
-
-  .live-title {
-    font-size: 2rem;
-  }
-
-  .chat-section {
-    height: 400px;
-  }
-
-  .live-stats {
+  .live-card {
     flex-direction: column;
-    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .card-content {
+    padding-right: 0;
+    margin: 0.5rem 0;
+  }
+  
+  .live-actions {
+    align-items: flex-end;
+    width: 100%;
+  }
+  
+  .join-button {
+    align-self: flex-end;
+  }
+  
+  .live-time {
+    align-self: flex-end;
   }
 }
 </style>

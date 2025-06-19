@@ -6,8 +6,8 @@
         <h4>À propos d'Agrivision</h4>
         <p>Agrivision Holding Executive Academy est la plateforme de référence pour les formations professionnelles dans le domaine agricole.</p>
         <div class="social-links">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/AgrivisionHolding/" aria-label="Facebook"><FontAwesomeIcon :icon="faFacebook" /></a>
+          <a href="https://wa.me/+22951070320" aria-label="WhatsApp"><font-awesome-icon :icon="faWhatsapp" /></a>
           <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
@@ -17,11 +17,12 @@
       <div class="footer-col">
         <h4>Liens rapides</h4>
         <ul class="footer-links">
-          <li><router-link to="/">Accueil</router-link></li>
-          <li><router-link to="/formations">Formations</router-link></li>
-          <li><router-link to="/formateurs">Formateurs</router-link></li>
-          <li><router-link to="/tarifs">Tarifs</router-link></li>
-          <li><router-link to="/blog">Blog</router-link></li>
+          <li><a href="/home">Accueil</a></li>
+          <li><a href="/formation">Formations</a></li>
+          <li><a href="/live">Live</a></li>
+          <li><a href="/userhistory">Historique</a></li>
+          <li><a href="#">Entreprise</a></li>
+          
         </ul>
       </div>
 
@@ -33,7 +34,7 @@
           <li><router-link to="/aide">Centre d'aide</router-link></li>
           <li><router-link to="/conditions">Conditions</router-link></li>
           <li><router-link to="/confidentialite">Confidentialité</router-link></li>
-          <li><router-link to="/contact">Contact</router-link></li>
+          <li><a href="/contactus">Contact</a></li>
         </ul>
       </div>
 
@@ -68,11 +69,21 @@
 </template>
 
 <script>
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import { faFacebook } from '@fortawesome/free-brands-svg-icons';
+
+
 export default {
   name: 'Footer',
+  components:{
+    FontAwesomeIcon
+    },
   data() {
     return {
-      email: ''
+      email: '',
+      faWhatsapp,
+      faFacebook,
     }
   },
   methods: {
@@ -90,17 +101,24 @@ export default {
 .main-footer {
   background-color: #2c3e50;
   color: #ecf0f1;
-  padding: 3rem 0 0;
+  padding: 1.5rem 0; /* Réduit le padding en haut */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 0; /* Supprime toute marge en haut */
 }
 
 .footer-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0; /* Supprime le padding horizontal */
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 2rem;
+}
+
+.footer-bottom {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem 0; /* Réduit le padding */
+  margin-top: 1rem; /* Réduit la marge en haut */
 }
 
 .footer-col h4 {
@@ -136,17 +154,19 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 50%;
   color: #ecf0f1;
+  font-size: 20px; /* taille des icônes */
+  transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 
 .social-links a:hover {
   background: #125a28;
-  transform: translateY(-3px);
+  transform: scale(1.1);
 }
 
 .footer-links {
@@ -159,15 +179,11 @@ export default {
 }
 
 .footer-links a {
-  color: #bdc3c7;
-  transition: color 0.3s ease;
+  color: #fff;
   text-decoration: none;
 }
 
-.footer-links a:hover {
-  color: #125a28;
-  padding-left: 5px;
-}
+
 
 .newsletter-form {
   display: flex;

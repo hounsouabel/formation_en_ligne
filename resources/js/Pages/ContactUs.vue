@@ -9,7 +9,7 @@
         </header>
         <div class="container">
         <div class="contact-grid">
-            <div class="contact-card">
+            <div class="contact-card"> 
                 <div class="contact-icon">
                     <font-awesome-icon :icon="faPhone" />
                 </div>
@@ -24,7 +24,7 @@
                         <br><br><br>
                         <div>
                             <strong>WhatsApp:</strong>
-                            <p>+229 01 65 67 90 90</p>
+                            <p><a href="https://wa.me/+22951070320" style="color: blue; text-decoration: underline;">https://wa.me/+22951070320</a></p>
                         </div>
                     </div>
             
@@ -32,7 +32,7 @@
                         <font-awesome-icon :icon="faPhone" />
                         <div>
                             <strong>Urgences:</strong>
-                            <p>+229 01 65 67 90 90</p>
+                            <p><a href="tel:+22951070320" style="color: blue;">Appeler maintenant</a></p>
                         </div>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                         <font-awesome-icon :icon="faEnvelope" />
                         <div>
                             <strong>Contact général:</strong>
-                            <p>agrivisionholding@gmail.com</p>
+                            <p><a href="agrivisionholding@gmail.com" style="color: blue; text-decoration: underline;">agrivisionholding@gmail.com</a></p>
                         </div>
                     </div>
                 </div>
@@ -115,7 +115,7 @@
         faEnvelope
     }
   }
-}
+} 
 import '../Styles/ContactUs.css';
 </script>
 

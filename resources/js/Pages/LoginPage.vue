@@ -1,35 +1,54 @@
 <template>
   <div class="auth-page">
     <NavBar />
-    <section class="auth-section">
-      <div class="auth-container">
-        <h2>Se connecter</h2>
-        <form @submit.prevent="login">
-          <div class="form-group">
-            <label for="email">Adresse e-mail</label>
-            <input type="email" id="email" v-model="email" required>
+    <section>
+      <div>
+        <div class="auth-layout">
+          <!-- Image Column -->
+          <div class="auth-image">
+            <div class="welcome-text">
+              <h1>Bienvenue sur <span>Agrivision</span></h1>
+              <p>Connectez-vous pour accéder à vos formations et ressources.</p>
+            </div>
+            <img :src="connexion_image" alt="Image de connexion" />
           </div>
-          <div class="form-group password-input">
-            <label for="motdepasse">Mot de passe</label>
-            <input
-              :type="passwordVisible ? 'text' : 'password'"
-              id="motdepasse"
-              v-model="motdepasse"
-              required
-            >
-            <button
-              type="button"
-              class="toggle-password"
-              @click="togglePasswordVisibility"
-            >
-              <font-awesome-icon :icon="passwordVisible ? faEyeSlash : faEye" />
-            </button>
+
+          <!-- Form Column -->
+          <div class="auth-form">
+            <h2>Se connecter</h2>
+            <form @submit.prevent="login">
+              <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" v-model="email" required />
+              </div>
+              <div class="form-group password-input">
+                <label for="motdepasse">Mot de passe</label>
+                <input
+                  :type="passwordVisible ? 'text' : 'password'"
+                  id="motdepasse"
+                  v-model="motdepasse"
+                  required
+                />
+                <font-awesome-icon
+                  :icon="passwordVisible ? faEyeSlash : faEye"
+                  class="eye-icon"
+                  @click="togglePasswordVisibility"
+                  
+                />
+              </div>
+              <button type="submit" class="btn-primary" :disabled="loading">
+                Se connecter
+              </button>
+              <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
+            </form>
+            <p class="signup-link">
+              Pas encore de compte ? <a href="/choixprofile">Inscrivez-vous</a>
+            </p>
+            <p class="forgot-password">
+              <a href="#">Mot de passe oublié ?</a>
+            </p>
           </div>
-          <button type="submit" class="btn btn-primary">Se connecter</button>
-          <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
-        </form>
-        <p class="signup-link">Pas encore de compte ? <a href="/choixprofile" >Inscrivez-vous</a></p>
-        <p class="forgot-password"><a href="#">Mot de passe oublié ?</a></p>
+        </div>
       </div>
     </section>
     <Footer />
@@ -42,6 +61,7 @@ import Footer from '/resources/js/Pages/Footer.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
+import connexion_image from '../../images/connexion-image.png';
 
 export default {
   name: 'LoginPage',
@@ -59,6 +79,7 @@ export default {
       errorMessage: '',
       faEye,
       faEyeSlash,
+      connexion_image,
     };
   },
   methods: {

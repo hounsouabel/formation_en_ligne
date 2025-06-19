@@ -18,13 +18,6 @@
               </button>
             </div>
           </div>
-          <br>
-          <div class="search-tags">
-            <span>Populaire :</span>
-            <a href="#">Agroécologie</a>
-            <a href="#">Permaculture</a>
-            <a href="#">Hydroponie</a>
-          </div>
         </div>
       </div>
     </section>
@@ -32,7 +25,7 @@
     <!-- Catégories de formations -->
     <section class="categories-section">
       <div class="container">
-        <h2 class="section-title">Explorez par catégorie</h2>
+        <h3 class="section-title">Explorez par catégorie</h3>
         <p class="section-subtitle">Découvrez nos domaines d'expertise</p>
         
         <div class="categories-grid">
@@ -154,7 +147,7 @@
               <div class="course-meta">
                 <div class="course-level">Avancé</div>
                 <div class="course-duration"><i class="far fa-clock"></i> 4 semaines</div>
-              </div>
+              </div> 
               
               <div class="course-footer">
                 <div class="course-price">
