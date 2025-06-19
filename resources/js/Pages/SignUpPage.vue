@@ -1,42 +1,91 @@
 <template>
   <div class="auth-page">
     <NavBar />
-    <section class="auth-section">
-
-      <div class="auth-container">
-        <h2>Inscription</h2>
-        <form @submit.prevent="register">
-          <div class="form-group">
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" v-model="nom" required />
+    <section >
+        <div class="auth-layout">
+          <!-- Colonne image -->
+          <div class="auth-image">
+            <div class="welcome-text">
+              <h1>Bienvenue sur <span>Agrivision</span></h1>
+              <p>Inscrivez-vous pour accéder à nos formations et ressources.</p>
+            </div>
+            <img :src="connexion_image" alt="Image de connexion" />
           </div>
-          <div class="form-group">
-            <label for="prenom">Prénom</label>
-            <input type="text" id="prenom" v-model="prenom" required />
+          
+          <!-- Colonne formulaire -->
+          <div class="auth-form">
+            <h2>Inscription</h2>
+            <form @submit.prevent="register">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nom">Nom</label>
+                  <input type="text" id="nom" v-model="nom" required />
+                </div>
+                <div class="form-group">
+                  <label for="prenom">Prénom</label>
+                  <input type="text" id="prenom" v-model="prenom" required />
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" v-model="email" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="phone">Téléphone</label>
+                <input type="text" id="phone" v-model="phone" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="motdepasse">Mot de passe</label>
+                <div class="password-input">
+                  <input 
+                    :type="passwordVisible ? 'text' : 'password'" 
+                    id="motdepasse" 
+                    v-model="motdepasse" 
+                    required 
+                  />
+                  <font-awesome-icon 
+                    :icon="passwordVisible ? faEyeSlash : faEye" 
+                    @click="togglePasswordVisibility" 
+                    class="eye-icon"
+                  />
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="confirmation">Confirmer le mot de passe</label>
+                <div class="password-input">
+                  <input 
+                    :type="confirmationVisible ? 'text' : 'password'" 
+                    id="confirmation" 
+                    v-model="confirmation" 
+                    required 
+                  />
+                  <font-awesome-icon 
+                    :icon="confirmationVisible ? faEyeSlash : faEye" 
+                    @click="toggleConfirmationVisibility" 
+                    class="eye-icon"
+                  />
+                </div>
+              </div>
+              
+              <button type="submit" class="btn-primary" :disabled="loading">
+                S'inscrire
+              </button>
+              
+              <p v-if="successMessage" class="success-message">{{ successMessage }}</p>
+              <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
+              
+              <p class="login-link">
+                Déjà un compte ? <a href="/login">Connectez-vous</a>
+              </p>
+            </form>
           </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" v-model="email" required />
-          </div>
-          <div class="form-group">
-            <label for="phone">Téléphone</label>
-            <input type="text" id="phone" v-model="phone" required />
-          </div>
-          <div class="form-group">
-            <label for="motdepasse">Mot de passe</label>
-            <input type="password" id="motdepasse" v-model="motdepasse" required />
-          </div>
-          <div class="form-group">
-            <label for="confirmation">Confirmer le mot de passe</label>
-            <input type="password" id="confirmation" v-model="confirmation" required />
-          </div>
-          <button type="submit" class="btn-primary" :disabled="loading">S'inscrire</button>
-          <p v-if="successMessage" class="success-message">{{ successMessage }}</p>
-          <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
-        </form>
-      </div>
+        </div>
+        <Footer />
     </section>
-    <Footer />
   </div>
 </template>
 
@@ -45,6 +94,8 @@
   import Footer from '/resources/js/Pages/Footer.vue';
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
   import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+  import connexion_image from '../../images/connexion-image.png';  
+
 
   export default {
     name: "SignUpPage",
@@ -68,6 +119,7 @@
         confirmationVisible: false,
         faEye,
         faEyeSlash,
+        connexion_image
       };
     },
     methods: {
@@ -108,7 +160,7 @@
         this.passwordVisible = !this.passwordVisible;
       },
       toggleConfirmationVisibility() {
-        this.confirmationVisible = !this.confirmationVisible;
+        this.confirmationVisible = !this.confirmationVisible ;
       },
     },
   };

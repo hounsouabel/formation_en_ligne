@@ -4,7 +4,7 @@
   @apply flex flex-col h-screen bg-gray-100;
 }
 
-.title {
+.title { 
   @apply text-xl font-semibold;
 }
 

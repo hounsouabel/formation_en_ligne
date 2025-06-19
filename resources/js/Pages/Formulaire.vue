@@ -1,71 +1,103 @@
 <template>
-  <div class="auth-page">
+  <div class="trainer-page">
     <NavBar />
-    <section class="auth-section">
-      <div class="auth-container">
-        <h2>Devenir Formateur</h2>
-        <form @submit.prevent="submitForm" enctype="multipart/form-data">
-          <div class="form-group">
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" v-model="form.nom" required />
-          </div>
-          <div class="form-group">
-            <label for="prenom">Prénom</label>
-            <input type="text" id="prenom" v-model="form.prenom" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Adresse e-mail</label>
-            <input type="email" id="email" v-model="form.email" required />
-          </div>
-          <div class="form-group">
-            <label for="password">Mot de passe</label>
-            <input type="password" id="password" v-model="form.password" required />
-          </div>
-          <div class="form-group">
-            <label for="password_confirmation">Confirmer le mot de passe</label>
-            <input type="password" id="password_confirmation" v-model="form.password_confirmation" required />
-          </div>
-          <div class="form-group">
-            <label for="telephone">Numéro de téléphone</label>
-            <input type="tel" id="telephone" v-model="form.telephone" />
-          </div>
-          <div class="form-group">
-            <label for="domaines">Domaine(s) de formation</label>
-            <input type="text" id="domaines" v-model="form.domaines" placeholder="Séparer par des virgules" required />
-          </div>
-          <div class="form-group">
-            <label for="cv">Curriculum Vitae (PDF)</label>
-            <input type="file" id="cv" accept="application/pdf" @change="onFileChange($event, 'cv')" required />
-            <div v-if="cvPreview" class="cv-preview mt-2">
-              <iframe :src="cvPreview" width="100%" height="300px"></iframe>
-              <a :href="cvPreview" target="_blank" class="btn btn-link mt-1">Ouvrir le CV dans un nouvel onglet</a>
+    <section>
+      <div class="trainer-wrapper">
+        <div class="trainer-layout">
+          <!-- Colonne image -->
+          <div class="trainer-image">
+            <div class="trainer-welcome">
+              <h1>Bienvenue sur <span>Agrivision</span></h1>
+              <p>Inscrivez-vous pour accéder à nos formations et ressources.</p>
             </div>
+            <img :src="connexion_image" alt="Image de connexion" />
           </div>
-          <div class="form-group">
-            <label for="photo">Photo (optionnel)</label>
-            <input type="file" id="photo" accept="image/*" @change="onFileChange($event, 'photo')" />
-            <div class="avatar-preview mt-2">
-              <img
-                v-if="photoPreview"
-                :src="photoPreview"
-                alt="Aperçu de la photo"
-                class="avatar-img"
-              />
-              <img
-                v-else
-                :src="defaultAvatar"
-                alt="Avatar par défaut"
-                class="avatar-img"
-              />
-            </div>
+
+          <!-- Colonne formulaire -->
+          <div class="trainer-form">
+            <h2>Inscription</h2>
+            <form @submit.prevent="submitForm" enctype="multipart/form-data">
+              <!-- Nom et Prénom sur la même ligne -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="nom">Nom</label>
+                  <input type="text" id="nom" v-model="form.nom" required />
+                </div>
+                <div class="form-field">
+                  <label for="prenom">Prénom</label>
+                  <input type="text" id="prenom" v-model="form.prenom" required />
+                </div>
+              </div>
+
+              <!-- Email seul -->
+              <div class="form-field full-width">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" v-model="form.email" required />
+              </div>
+
+              <!-- Mot de passe et Confirmer mot de passe sur la même ligne -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="password">Mot de passe</label>
+                  <input type="password" id="password" v-model="form.password" required />
+                </div>
+                <div class="form-field">
+                  <label for="password_confirmation">Confirmer le mot de passe</label>
+                  <input type="password" id="password_confirmation" v-model="form.password_confirmation" required />
+                </div>
+              </div>
+
+              <!-- Numéro de téléphone et Domaines sur la même ligne -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="telephone">Numéro de téléphone</label>
+                  <input type="tel" id="telephone" v-model="form.telephone" />
+                </div>
+                <div class="form-field">
+                  <label for="domaines">Domaine(s) de formation</label>
+                  <input type="text" id="domaines" v-model="form.domaines" placeholder="Séparer par des virgules" required />
+                </div>
+              </div>
+
+              <!-- CV et Photo sur la même ligne -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cv">Curriculum Vitae (PDF)</label>
+                  <input type="file" id="cv" accept="application/pdf" @change="onFileChange($event, 'cv')" required />
+                  <div v-if="cvPreview" class="cv-preview mt-2">
+                    <iframe :src="cvPreview" width="100%" height="200px"></iframe> <!-- Hauteur réduite -->
+                    <a :href="cvPreview" target="_blank" class="btn btn-link mt-1">Ouvrir le CV</a>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="photo">Photo (optionnel)</label>
+                  <input type="file" id="photo" accept="image/*" @change="onFileChange($event, 'photo')" />
+                  <div class="avatar-preview mt-2">
+                    <img
+                      v-if="photoPreview"
+                      :src="photoPreview"
+                      alt="Aperçu de la photo"
+                      class="avatar-img"
+                    />
+                    <img
+                      v-else
+                      :src="defaultAvatar"
+                      alt="Avatar par défaut"
+                      class="avatar-img"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" :disabled="loading">
+                <span v-if="loading">Envoi en cours...</span>
+                <span v-else>Envoyer les informations</span>
+              </button>
+            </form>
+            <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
+            <p v-if="successMessage" class="success-message">{{ successMessage }}</p>
           </div>
-          <button type="submit" class="btn btn-primary" :disabled="loading">
-            <span v-if="loading">Envoi en cours...</span>
-            <span v-else>Envoyer les informations</span>
-          </button>
-        </form>
-        <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
-        <p v-if="successMessage" class="success-message">{{ successMessage }}</p>
+        </div>
       </div>
     </section>
     <Footer />
@@ -77,6 +109,7 @@ import NavBar from '/resources/js/Pages/NavBar.vue';
 import Footer from '/resources/js/Pages/Footer.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import axios from 'axios';
+import connexion_image from '../../images/connexion-image.png';
 
 export default {
   name: "Formulaire",
@@ -104,6 +137,7 @@ export default {
       errorMessage: '',
       successMessage: '',
       defaultAvatar: '/images/default-avatar.jpeg',
+      connexion_image,
     };
   },
   methods: {
@@ -147,19 +181,18 @@ export default {
         });
         this.successMessage = response.data.message;
         setTimeout(() => {
-          window.location.href = "/dashboard-trainer"; // <-- utilise l'URL du backend
+          window.location.href = "/dashboard-trainer";
         }, 1000);
       } catch (error) {
-  if (error.response && error.response.data && error.response.data.errors) {
-    // Affiche tous les messages d'erreur
-    this.errorMessage = Object.values(error.response.data.errors).flat().join(' ');
-  } else if (error.response && error.response.data && error.response.data.message) {
-    this.errorMessage = error.response.data.message;
-  } else {
-    this.errorMessage = 'Une erreur est survenue lors de l’enregistrement.';
-  }
-  this.loading = false;
-} finally {
+        if (error.response && error.response.data && error.response.data.errors) {
+          this.errorMessage = Object.values(error.response.data.errors).flat().join(' ');
+        } else if (error.response && error.response.data && error.response.data.message) {
+          this.errorMessage = error.response.data.message;
+        } else {
+          this.errorMessage = 'Une erreur est survenue lors de l’enregistrement.';
+        }
+        this.loading = false;
+      } finally {
         this.loading = false;
       }
     }
@@ -167,31 +200,3 @@ export default {
 };
 import '../Styles/Formulaire.css';
 </script>
-
-<style scoped>
-.success-message {
-  color: green;
-  margin-top: 10px;
-}
-
-.error-message {
-  color: red;
-  margin-top: 10px;
-}
-
-.avatar-preview {
-  display: flex;
-  align-items: center;
-  min-height: 60px;
-}
-.avatar-img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #ddd;
-}
-.cv-preview {
-  margin-top: 10px;
-}
-</style>

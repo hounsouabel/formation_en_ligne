@@ -24,38 +24,30 @@
         </div>
         <div class="category-grid">
             <div class="category-card">
-                <div class="category-icon">
-                    <i class="fas fa-leaf"></i>
-                </div>
+                <font-awesome-icon :icon="faBook" class="category-icon"/>
                 <div class="category-info">
-                    <h4>Agriculture durable</h4>
+                    <h3>Agriculture durable</h3>
                     <p>24 formations</p>
                 </div>
-            </div>
+            </div> 
             <div class="category-card">
-                <div class="category-icon">
-                    <i class="fas fa-tractor"></i>
-                </div>
+                <font-awesome-icon :icon="faBook" class="category-icon" />
                 <div class="category-info">
-                    <h4>Machinisme agricole</h4>
+                    <h3>Machinisme agricole</h3>
                     <p>18 formations</p>
                 </div>
             </div>
             <div class="category-card">
-                <div class="category-icon">
-                    <i class="fas fa-seedling"></i>
-                </div>
+                <font-awesome-icon :icon="faBook" class="category-icon"/>
                 <div class="category-info">
-                    <h4>Agroécologie</h4>
+                    <h3>Agroécologie</h3>
                     <p>15 formations</p>
                 </div>
             </div>
             <div class="category-card">
-                <div class="category-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
+                <font-awesome-icon :icon="faBook" class="category-icon"/>
                 <div class="category-info">
-                    <h4>Gestion d'exploitation</h4>
+                    <h3>Gestion d'exploitation</h3>
                     <p>22 formations</p>
                 </div>
             </div>
@@ -79,7 +71,7 @@
                     <div class="course-image">
                         <img src="https://via.placeholder.com/400x225" alt="Formation">
                         <div class="course-price">49€</div>
-                    </div>
+                    </div> 
                     <div class="course-info">
                         <h4>Introduction à l'agriculture biologique</h4>
                         <div class="course-instructor">
@@ -238,10 +230,10 @@
     <Footer /> 
     </div>
   </template>
-  
+   
   <script>
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-  import { faSearch } from '@fortawesome/free-solid-svg-icons';
+  import { faSearch, faBook } from '@fortawesome/free-solid-svg-icons';
   import NavBar from '/resources/js/Pages/NavBar.vue';
   import Footer from '/resources/js/Pages/Footer.vue';
 
@@ -255,6 +247,7 @@
     data() {
       return {
         faSearch,
+        faBook,
       };
     },
   };

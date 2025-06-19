@@ -1,474 +1,603 @@
 <template>
-  <div class="video-page-container">
-    <div class="main-content">
-      <!-- Lecteur vidéo et informations -->
-      <div class="video-container">
-        <video-player :options="videoOptions" />
+  <NavBar/>
+  
+  <div class="video-training-page">
+    <div class="video-layout">
+      <!-- Zone principale avec le lecteur vidéo -->
+      <div class="video-main">
+        <div class="video-wrapper">
+          <!-- Remplacement du video-player par une balise vidéo HTML5 native -->
+          <video 
+            ref="videoPlayer"
+            class="video-js"
+            controls
+            preload="auto"
+            :poster="currentVideo.thumbnail"
+            @play="isPlaying = true"
+            @pause="isPlaying = false"
+          >
+            <source :src="currentVideo.source" type="video/mp4">
+            Votre navigateur ne supporte pas la balise vidéo HTML5.
+          </video>
+          
+          <div class="video-controls">
+            <button class="control-btn" @click="togglePlay">
+              <font-awesome-icon :icon="isPlaying ? faPause : faPlay" />
+            </button>
+            <button class="control-btn" @click="skip(-10)">
+              <font-awesome-icon :icon="faBackward" />
+            </button>
+            <button class="control-btn" @click="skip(10)">
+              <font-awesome-icon :icon="faForward" />
+            </button>
+            <button class="control-btn" @click="toggleFullscreen">
+              <font-awesome-icon :icon="isFullscreen ? faCompress : faExpand" />
+            </button>
+          </div>
+        </div>
         
         <!-- Informations sur la vidéo -->
         <div class="video-info">
           <h1>{{ currentVideo.title }}</h1>
           <div class="video-meta">
-            <div class="channel-info">
-              <img :src="currentVideo.channelAvatar" class="channel-avatar">
-              <span class="channel-name">{{ currentVideo.channel }}</span>
-              <span class="subscribers">{{ currentVideo.subscribers }}</span>
+            <div class="course-info">
+              <span class="course-module">Module {{ currentVideo.module }}</span>
+              <span class="course-duration">{{ currentVideo.duration }}</span>
             </div>
-            <button class="subscribe-btn">S'abonner</button>
-          </div>
-          <div class="video-actions">
-            <button class="action-btn"><i class="fas fa-thumbs-up"></i> {{ currentVideo.likes || '10 k' }}</button>
-            <button class="action-btn"><i class="fas fa-thumbs-down"></i></button>
-            <button class="action-btn"><i class="fas fa-share"></i> Partager</button>
-            <button class="action-btn more-btn"><i class="fas fa-ellipsis-h"></i></button>
-          </div>
-        </div>
-        
-        <!-- Section commentaires (non visible dans l'image mais incluse pour complétude) -->
-        <div class="comments-section">
-          <h3>Commentaires</h3>
-          <div class="comment-form">
-            <textarea v-model="newComment" placeholder="Ajouter un commentaire..."></textarea>
-            <button @click="addComment">Publier</button>
-          </div>
-          <div class="comments-list">
-            <div v-for="comment in comments" :key="comment.id" class="comment">
-              <img :src="comment.user.avatar" class="user-avatar">
-              <div class="comment-content">
-                <strong>{{ comment.user.name }}</strong>
-                <p>{{ comment.text }}</p>
-                <small>{{ comment.date }}</small>
-              </div>
+            <div class="video-actions">
+              <button class="action-btn">
+                <font-awesome-icon :icon="faShare" /> Partager
+              </button>
+              <button class="action-btn">
+                <font-awesome-icon :icon="faDownload" /> Télécharger
+              </button>
             </div>
+          </div>
+          <div class="video-description">
+            <p>{{ currentVideo.description }}</p>
           </div>
         </div>
       </div>
       
-      <!-- Liste des suggestions -->
-      <div class="suggestions-sidebar">
-        <div v-for="video in suggestedVideos" :key="video.id" class="suggested-video" @click="changeVideo(video)">
-          <img :src="video.thumbnail" class="video-thumbnail">
-          <div class="video-details">
-            <h4>{{ video.title }}</h4>
-            <p>{{ video.channel }}</p>
-            <div class="video-stats">
-              <span>{{ video.views }} vues</span>
-              <span>•</span>
-              <span>{{ video.date }}</span>
+      <!-- Sidebar des suggestions -->
+      <div class="video-sidebar" :class="{ 'collapsed': isSidebarCollapsed }">
+        <div class="sidebar-content">
+          <h3 class="sidebar-title"> Contenu de la formation </h3>
+          <div class="chapters-list">
+            <div v-for="chapter in courseChapters" :key="chapter.id" class="chapter">
+              <h4 class="chapter-title" @click="toggleChapter(chapter)">
+                <font-awesome-icon :icon="chapter.isOpen ? faChevronDown : faChevronRight" />
+                {{ chapter.title }}
+              </h4>
+              <div v-if="chapter.isOpen" class="videos-list">
+                <div
+                  v-for="video in chapter.videos"
+                  :key="video.id"
+                  class="video-item"
+                  :class="{ 'active': video.id === currentVideo.id }"
+                  @click="changeVideo(video)"
+                >
+                  <div class="video-thumbnail">
+                    <img :src="video.thumbnail" alt="">
+                    <span class="video-duration">{{ video.duration }}</span>
+                  </div>
+                  <div class="video-details">
+                    <h5>{{ video.title }}</h5>
+                    <div class="video-progress">
+                      <div class="progress-bar" :style="{ width: video.progress + '%' }"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+  
+  <Footer />
 </template>
 
 <script>
-import VideoPlayer from './VideoPlayer.vue'
+import NavBar from '/resources/js/Pages/NavBar.vue';
+import Footer from '/resources/js/Pages/Footer.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { 
+  faPlay, 
+  faPause, 
+  faBackward, 
+  faForward, 
+  faExpand, 
+  faCompress,
+  faChevronRight,
+  faChevronLeft,
+  faChevronDown
+} from '@fortawesome/free-solid-svg-icons';
+import { 
+  faShare, 
+  faDownload 
+} from '@fortawesome/free-solid-svg-icons';
 
 export default {
   components: {
-    VideoPlayer
+    NavBar,
+    Footer,
+    FontAwesomeIcon
   },
   data() {
     return {
+      isSidebarCollapsed: false,
+      isPlaying: false,
+      isFullscreen: false,
+      // Icônes
+      faPlay,
+      faPause,
+      faBackward,
+      faForward,
+      faExpand,
+      faCompress,
+      faChevronRight,
+      faChevronLeft,
+      faChevronDown,
+      faShare,
+      faDownload,
+      // Données vidéo
       currentVideo: {
         id: 1,
-        title: "Une Amitié Inattendue | Tessa Thompson (Thor) | Film Complet en Français | Comédie Dramatique",
-        views: "1,07 M",
-        date: "il y a 2 semaines",
-        channel: "Boxoffice | TEEN",
-        subscribers: "1,07 M d'abonnés",
-        likes: "10 k",
-        channelAvatar: "https://via.placeholder.com/40", // Remplace par une URL réelle si nécessaire
+        title: "Introduction à l'agriculture biologique",
+        module: "1.1",
+        duration: "15:25",
+        description: "Dans cette vidéo, nous allons découvrir les principes de base de l'agriculture biologique et son importance dans le contexte actuel.",
+        thumbnail: "https://via.placeholder.com/160x90",
+        source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
       },
-      newComment: "",
-      comments: [
+      courseChapters: [
         {
           id: 1,
-          user: {
-            name: "Jean Dupont",
-            avatar: "https://i.pravatar.cc/40?img=1"
-          },
-          text: "Très bon film, j'ai adoré la performance de Tessa Thompson !",
-          date: "il y a 2 jours"
+          title: "Module 1 : Les fondamentaux",
+          isOpen: true,
+          videos: [
+            {
+              id: 1,
+              title: "Introduction à l'agriculture biologique",
+              duration: "15:25",
+              progress: 100,
+              thumbnail: "https://via.placeholder.com/160x90",
+              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+            },
+            {
+              id: 2,
+              title: "Les principes de base",
+              duration: "12:40",
+              progress: 75,
+              thumbnail: "https://via.placeholder.com/160x90",
+              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+            },
+            {
+              id: 3,
+              title: "Préparation des sols",
+              duration: "18:15",
+              progress: 0,
+              thumbnail: "https://via.placeholder.com/160x90",
+              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+            }
+          ]
         },
         {
           id: 2,
-          user: {
-            name: "Marie Martin",
-            avatar: "https://i.pravatar.cc/40?img=2"
-          },
-          text: "La fin m'a vraiment surprise, je ne m'y attendais pas du tout.",
-          date: "il y a 1 jour"
+          title: "Module 2 : Techniques avancées",
+          isOpen: false,
+          videos: [
+            {
+              id: 4,
+              title: "Gestion des cultures",
+              duration: "22:30",
+              progress: 0,
+              thumbnail: "https://via.placeholder.com/160x90",
+              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+            },
+            {
+              id: 5,
+              title: "Lutte biologique",
+              duration: "14:50",
+              progress: 0,
+              thumbnail: "https://via.placeholder.com/160x90",
+              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+            }
+          ]
         }
-      ],
-      suggestedVideos: [
-        {
-          id: 2,
-          title: "Escort Girl Pour Payer Ses études (2019) | Alexandra...",
-          channel: "Movie Surf | French Thriller",
-          views: "693 k",
-          date: "il y a 1 an",
-          thumbnail: "https://via.placeholder.com/110x62"
-        },
-        {
-          id: 3,
-          title: "Women Prison | Film Complet en Français | Suspense",
-          channel: "Boxoffice | Films Complets en F...",
-          views: "931 k",
-          date: "il y a 1 mois",
-          thumbnail: "https://via.placeholder.com/110x62"
-        },
-        {
-          id: 4,
-          title: "MOI ET MOI - ARGENT ET AFFAIRES",
-          channel: "FERICHTY247",
-          views: "1,4 M",
-          date: "il y a 3 semaines",
-          thumbnail: "https://via.placeholder.com/110x62"
-        },
-        {
-          id: 5,
-          title: "FASHIONISTA | Film Complet en Français | Comédie",
-          channel: "myChiKbAA",
-          views: "654 k",
-          date: "il y a 1 an",
-          thumbnail: "https://via.placeholder.com/110x62"
-        },
-        {
-          id: 6,
-          title: "La fausse baby-sitter | Film Thriller Complet en Français !",
-          channel: "The Best Of Thriller",
-          views: "55 k",
-          date: "il y a 3 jours",
-          thumbnail: "https://via.placeholder.com/110x62",
-          isNew: true
-        }
-      ],
-      videoOptions: {
-        autoplay: false,
-        controls: true,
-        sources: [{
-          src: 'https://example.com/video.mp4',
-          type: 'video/mp4'
-        }]
-      }
+      ]
     }
   },
   methods: {
-    addComment() {
-      if (this.newComment.trim()) {
-        this.comments.unshift({
-          id: Date.now(),
-          user: {
-            name: "Vous",
-            avatar: "https://i.pravatar.cc/40?img=5"
-          },
-          text: this.newComment,
-          date: "à l'instant"
-        })
-        this.newComment = ""
+    changeVideo(video) {
+      this.currentVideo = video;
+      this.isPlaying = false;
+      this.$nextTick(() => {
+        const player = this.$refs.videoPlayer;
+        player.load();
+      });
+    },
+    toggleChapter(chapter) {
+      chapter.isOpen = !chapter.isOpen;
+    },
+    toggleSidebar() {
+      this.isSidebarCollapsed = !this.isSidebarCollapsed;
+    },
+    togglePlay() {
+      const player = this.$refs.videoPlayer;
+      if (this.isPlaying) {
+        player.pause();
+      } else {
+        player.play();
       }
     },
-    changeVideo(video) {
-      this.currentVideo = video
+    skip(seconds) {
+      const player = this.$refs.videoPlayer;
+      player.currentTime += seconds;
+    },
+    toggleFullscreen() {
+      const player = this.$refs.videoPlayer;
+      if (!this.isFullscreen) {
+        if (player.requestFullscreen) {
+          player.requestFullscreen();
+        } else if (player.webkitRequestFullscreen) {
+          player.webkitRequestFullscreen();
+        } else if (player.msRequestFullscreen) {
+          player.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+      }
+      this.isFullscreen = !this.isFullscreen;
     }
+  },
+  mounted() {
+    document.addEventListener('fullscreenchange', () => {
+      this.isFullscreen = !!document.fullscreenElement;
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      this.isFullscreen = !!document.webkitFullscreenElement;
+    });
+    document.addEventListener('msfullscreenchange', () => {
+      this.isFullscreen = !!document.msFullscreenElement;
+    });
   }
 }
 </script>
 
 <style scoped>
-.video-page-container {
-  max-width: 1400px;
-  margin: 0 auto;
+/* Vos styles existants restent les mêmes */
+.video-training-page {
+  height: 100vh;
+  background: #f5f7fa;
   padding: 20px;
 }
 
-.main-content {
+.video-layout {
   display: flex;
-  gap: 20px;
-}
-
-.video-container {
-  flex: 2;
-  min-width: 0;
-}
-
-.suggestions-sidebar {
-  flex: 1;
-  max-width: 400px;
-}
-
-/* Style du lecteur vidéo */
-.video-player {
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #000;
-  border-radius: 12px;
+  height: calc(100vh - 40px);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Informations sur la vidéo */
+.video-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .video-info {
-  margin-top: 15px;
+  margin-top: 20px;
 }
 
 .video-info h1 {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin: 0;
-  line-height: 1.4;
+  font-size: 1.5rem;
+  margin: 0 0 10px 0;
+  color: #2d3748;
 }
 
 .video-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 10px 0;
+  margin-bottom: 15px;
 }
 
-.channel-info {
+.course-info {
   display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.channel-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.channel-name {
+  gap: 15px;
+  color: #4a5568;
   font-size: 0.9rem;
-  font-weight: 500;
-  color: #333;
 }
 
-.subscribers {
-  font-size: 0.85rem;
-  color: #606060;
-  margin-left: 5px;
-}
-
-.subscribe-btn {
-  background: #000;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.subscribe-btn:hover {
-  background: #333;
-}
-
-/* Boutons d'action */
 .video-actions {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
 }
 
 .action-btn {
-  background: #f0f0f0;
+  background: #edf2f7;
   border: none;
-  padding: 8px 16px;
-  border-radius: 20px;
+  padding: 8px 12px;
+  border-radius: 6px;
   cursor: pointer;
+  font-size: 0.85rem;
+  color: #2d3748;
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
-  color: #333;
 }
 
-.action-btn i {
-  font-size: 1rem;
+.action-btn svg {
+  margin-right: 5px;
 }
 
-.action-btn:hover {
-  background: #e0e0e0;
+.video-description {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4a5568;
 }
 
-.more-btn {
-  padding: 8px;
+/* Sidebar styles */
+.video-sidebar {
+  width: 350px;
+  border-left: 1px solid #e2e8f0;
+  background: white;
+  position: relative;
+  transition: all 0.3s ease;
+  overflow-y: auto;
 }
 
-/* Section commentaires */
-.comments-section {
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid #eee;
+.video-sidebar.collapsed {
+  width: 50px;
 }
 
-.comments-section h3 {
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-}
-
-.comment-form textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  resize: vertical;
-  min-height: 90px;
-  margin-bottom: 12px;
-  font-size: 0.9rem;
-}
-
-.comment-form button {
-  background: #065fd4;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-
-.comments-list {
-  margin-top: 20px;
-}
-
-.comment {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #eee;
-}
-
-.user-avatar {
-  width: 40px;
-  height: 40px;
+.collapse-btn {
+  position: absolute;
+  left: -15px;
+  top: 20px;
+  width: 30px;
+  height: 30px;
+  background: black;
+  border: 1px solid #e2e8f0;
   border-radius: 50%;
-  object-fit: cover;
-}
-
-.comment-content {
-  flex: 1;
-}
-
-.comment-content p {
-  margin: 8px 0;
-  white-space: pre-line;
-}
-
-.comment-content small {
-  color: #606060;
-  font-size: 0.8rem;
-}
-
-/* Suggestions */
-.suggested-video {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
   cursor: pointer;
-  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-content {
+  padding: 15px;
+  margin: 0;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  margin: 0 0 10px 0;
+  padding: 0;
+  color: #2d3748;
+}
+
+.chapters-list {
+  margin: 0;
+}
+
+.chapter {
+  margin-bottom: 15px;
+}
+
+.chapter-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d3748;
+  padding: 8px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-title svg {
+  font-size: 0.8rem;
+  color: #718096;
+}
+
+.videos-list {
+  margin-top: 5px;
+  padding-left: 20px;
+}
+
+.video-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
   border-radius: 4px;
 }
 
-.suggested-video:hover {
-  background: #f5f5f5;
+.video-item:hover {
+  background: #f7fafc;
+}
+
+.video-item.active {
+  background: #ebf8ff;
 }
 
 .video-thumbnail {
-  width: 110px;
-  height: 62px;
+  position: relative;
+  flex-shrink: 0;
+  width: 80px;
+  height: 45px;
   border-radius: 4px;
+  overflow: hidden;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+.video-thumbnail .video-duration {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 0.7rem;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
 .video-details {
   flex: 1;
+  min-width: 0;
 }
 
-.video-details h4 {
-  font-size: 0.9rem;
-  line-height: 1.2;
-  margin: 0 0 3px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.video-details h5 {
+  font-size: 0.85rem;
+  margin: 0 0 5px 0;
+  color: #2d3748;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.video-progress {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
   overflow: hidden;
 }
 
-.video-details p {
-  color: #606060;
-  font-size: 0.8rem;
-  margin: 2px 0;
+.progress-bar {
+  height: 100%;
+  background: #4299e1;
 }
 
-.video-stats {
-  color: #606060;
-  font-size: 0.75rem;
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .video-sidebar {
+    width: 300px;
+  }
+  
+  .video-sidebar.collapsed {
+    width: 40px;
+  }
 }
 
-/* Responsivité */
-@media (max-width: 900px) {
-  .main-content {
+@media (max-width: 768px) {
+  .video-layout {
     flex-direction: column;
+    height: auto;
   }
-
-  .suggestions-sidebar {
-    max-width: none;
-  }
-
-  .video-player {
+  
+  .video-sidebar {
     width: 100%;
-    min-height: 200px;
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+  }
+  
+  .video-sidebar.collapsed {
+    width: 100%;
+    height: 40px;
+    overflow: hidden;
+  }
+  
+  .collapse-btn {
+    left: 50%;
+    transform: translateX(-50%);
+    top: -15px;
+  }
+  
+  .video-main {
+    padding-bottom: 0;
   }
 }
 
-@media (max-width: 600px) {
-  .video-info h1 {
-    font-size: 1.1rem;
+@media (max-width: 480px) {
+  .video-training-page {
+    padding: 10px;
   }
-
-  .channel-info {
+  
+  .video-info h1 {
+    font-size: 1.2rem;
+  }
+  
+  .video-meta {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
-
-  .subscribers {
-    margin-left: 0;
-  }
-
-  .subscribe-btn {
-    margin-top: 8px;
-    width: 100%;
-    text-align: center;
-  }
-
+  
   .video-actions {
-    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
   }
-
-  .suggested-video {
-    gap: 6px;
-  }
-
-  .video-thumbnail {
-    width: 90px;
-    height: 51px;
-  }
-
-  .video-details h4 {
-    font-size: 0.85rem;
-  }
-
-  .video-details p,
-  .video-stats {
-    font-size: 0.7rem;
+  
+  .action-btn {
+    flex: 1;
+    justify-content: center;
   }
 }
 </style>

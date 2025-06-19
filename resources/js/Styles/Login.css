@@ -1,78 +1,185 @@
+@import '../Styles/Allcolors.css';
+
+body {
+  margin: 0;
+  padding: 0;
+}
+section {
+  margin: 0;
+  padding: 0;
+  flex-grow: 1; /* Assure que la section remplit l'espace */
+}
 .auth-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
-.auth-section {
-  flex-grow: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem 5%;
-  background-color: #f5f7fa;
-}
-
-.auth-containers {
-  background-color: white;
-  padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+.auth-container {
   width: 100%;
-  max-width: 400px;
+  max-width: 1500px;
+  margin: 0 auto;
+  background-color: transparent;
+  border-radius: 0%;
+  flex-grow: 1; /* Remplit l'espace disponible */
 }
 
-.auth-containers h2 {
+.auth-layout {
+  display: flex;
+  min-height: auto; /* Supprime la hauteur fixe */
+  overflow: hidden;
+  box-shadow: var(--auth-bg);
+  border-radius: 0%;
+  height: 100%; /* S'adapte à la hauteur du conteneur parent */
+}
+.auth-image {
+  flex: 1;
+  position: relative;
+  background-color: var(--primary-color);
+}
+
+.auth-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.welcome-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  color: white;
   text-align: center;
-  color: black;
-  margin-bottom: 1.5rem;
+  z-index: 2;
+}
+
+.welcome-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.welcome-text h1 span {
+  color: var(--secondary-color);
+  font-weight: bold;
+}
+
+.welcome-text p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.auth-form {
+  flex: 1;
+  padding: 3rem;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form h2 {
+  text-align: center;
+  color: var(--black);
+  margin-bottom: 2rem;
+  font-size: 2rem;
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  color: black;
+  color: var(--dark-color);
   font-weight: 500;
 }
 
 .form-group input {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  padding: 0.75rem 2.5rem 0.75rem 1rem; /* Ajoute de l'espace à droite pour l'icône */
+  border: 1px solid var(--border-gray);
+  border-radius: 8px;
   font-size: 1rem;
+  transition: var(--transition);
+  height: 48px; /* Hauteur fixe pour l'input */
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+}
+
+.form-group input:focus {
+  border-color: var(--secondary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.2);
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 2.5rem;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--dark-gray-text);
+  line-height: 1; /* Assure un alignement vertical précis */
+  font-size: 1.2rem; /* Ajustez la taille de l'icône si elle est trop grande ou petite */
+  
 }
 
 .btn-primary {
-  display: block;
   width: 100%;
-  padding: 0.75rem;
-  background-color: #103F69;
-  color: #FFFFFF;
+  padding: 1rem;
+  background-color: var(--secondary-color);
+  color: white;
   border: none;
-  border-radius: 5px;
-  font-weight: 500;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: var(--transition);
+  margin-top: 1rem;
 }
 
 .btn-primary:hover {
-  background-color: #103F69;
+  background-color: var(--secondary-color);
+}
+
+.btn-primary:disabled {
+  background-color: var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: var(--success-color);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.error-message {
+  color: var(--error-color);
+  margin-top: 1rem;
+  text-align: center;
 }
 
 .signup-link {
   text-align: center;
-  margin-top: 1rem;
-  color: #7f8c8d;
-  font-size: 0.9rem;
+  margin-top: 1.5rem;
+  color: var(--gray-color);
 }
 
 .signup-link a {
-  color: #103F69;
+  color: var(--secondary-color);
   text-decoration: none;
   font-weight: 500;
 }
@@ -84,64 +191,41 @@
 .forgot-password {
   text-align: center;
   margin-top: 0.5rem;
-  font-size: 0.9rem;
+  color: var(--gray-color);
 }
 
 .forgot-password a {
-  color: red;
+  color: var(--error-color);
   text-decoration: none;
+  font-weight: 500;
 }
 
 .forgot-password a:hover {
   text-decoration: underline;
 }
 
-/* Style pour le bouton actif dans la navigation */
-.auth-buttons .active {
-  background-color: white;
-  color: #555;
+/* Responsive */
+@media (max-width: 992px) {
+  .auth-layout {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .auth-image {
+    display: none;
+  }
+
+  .auth-form {
+    padding: 2rem;
+  }
 }
 
-.auth-buttons .active:hover {
-  background-color: white;
-  color: #555;
-}
+@media (max-width: 576px) { 
+  .auth-form {
+    padding: 1.5rem;
+  }
 
-.password-input {
-  position: relative;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 10px; /* Alignement à droite par défaut */
-  top: 50%;
-  transform: translateY(20%);
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  outline: none;
-  display: flex; /* Utiliser flex pour centrer l'icône */
-  align-items: center;
-  justify-content: center;
-  height: 0%; /* Prendre toute la hauteur de l'input */
-  width: 20px; /* Ajuster la largeur selon la taille de l'icône */
-}
-
-/* Supprimer le style de focus par défaut */
-.toggle-password:focus {
-  outline: none;
-}
-
-.toggle-password svg {
-  font-size: 0.9em;
-  color: #555;
-}
-
-/* Ajustement pour les petits écrans (exemple: moins de 600px de largeur) */
-@media (max-width: 600px) {
-  .toggle-password {
-    right: 5px; /* Réduire la marge à droite sur les petits écrans */
+  .welcome-text h1 {
+    font-size: 2rem;
   }
 }

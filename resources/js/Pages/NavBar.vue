@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import logos from '../../images/logos.jpg'; // Chemin relatif
+import logos from '../../images/logos.jpg';  
 
 export default {
   name: 'NavBar',
@@ -40,7 +40,7 @@ export default {
   },
   methods: {
     handleLogout() {
-      // Votre logique de déconnexion ici
+      // logique de déconnexion ici
       console.log("Déconnexion de l'utilisateur");
       window.location.href = '/login';
     }
