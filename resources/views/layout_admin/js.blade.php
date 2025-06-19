@@ -1,4 +1,6 @@
-<script src="{{ asset('vendors/base/vendor.bundle.base.js') }}"></script>
+
+<!-- Ajoute ceci AVANT tous tes scripts qui utilisent jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script><script src="{{ asset('vendors/base/vendor.bundle.base.js') }}"></script>
 <!-- endinject -->
 <!-- Plugin js for this page-->
 <script src="{{ asset('vendors/chart.js/Chart.min.js') }}"></script>
@@ -66,46 +68,50 @@
 </script>
 
 <script>
-    let chapterCount = {{ isset($existingModules) ? count($existingModules) : 0 }}; // Compte les chapitres existants ou initialise à 0
-    let nextOrder = {{ $nextOrder ?? 1 }}; // Prochain ordre disponible
+    // Utilise une seule déclaration, adapte selon le contexte
+    let chapterCount = {{ isset($existingModules) ? count($existingModules) : 1 }};
+    let nextOrder = {{ $nextOrder ?? 1 }};
 
-    document.getElementById('add-chapter-btn').addEventListener('click', function () {
-        const container = document.getElementById('new-chapters-container');
-        const newChapter = document.createElement('div');
-        newChapter.classList.add('form-group');
-        newChapter.innerHTML = `
-            <label for="modules[${chapterCount}][titre]">Titre du Chapitre</label>
-            <input type="text" name="modules[${chapterCount}][titre]" class="form-control" required>
-            <label for="modules[${chapterCount}][ordre]">Ordre</label>
-            <input type="number" name="modules[${chapterCount}][ordre]" class="form-control" value="${nextOrder}" readonly>
-        `;
-        container.appendChild(newChapter);
-        chapterCount++;
-        nextOrder++;
-    });
+    // Pour le premier bouton
+    const addChapterBtn1 = document.getElementById('add-chapter-btn');
+    const newChaptersContainer = document.getElementById('new-chapters-container');
+    if (addChapterBtn1 && newChaptersContainer) {
+        addChapterBtn1.addEventListener('click', function () {
+            const newChapter = document.createElement('div');
+            newChapter.classList.add('form-group');
+            newChapter.innerHTML = `
+                <label for="modules[${chapterCount}][titre]">Titre du Chapitre</label>
+                <input type="text" name="modules[${chapterCount}][titre]" class="form-control" required>
+                <label for="modules[${chapterCount}][ordre]">Ordre</label>
+                <input type="number" name="modules[${chapterCount}][ordre]" class="form-control" value="${nextOrder}" readonly>
+            `;
+            newChaptersContainer.appendChild(newChapter);
+            chapterCount++;
+            nextOrder++;
+        });
+    }
+
+    // Pour le second bouton (si besoin)
+    const modulesContainer = document.getElementById('modules-container');
+    if (addChapterBtn1 && modulesContainer) {
+        addChapterBtn1.addEventListener('click', function () {
+            const newChapter = document.createElement('div');
+            newChapter.classList.add('module-item');
+            newChapter.innerHTML = `
+                <div class="form-group">
+                  <label for="modules[${chapterCount}][titre]">Titre du Chapitre</label>
+                  <input type="text" name="modules[${chapterCount}][titre]" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="modules[${chapterCount}][ordre]">Ordre</label>
+                  <input type="number" name="modules[${chapterCount}][ordre]" class="form-control" value="${chapterCount + 1}" readonly>
+                </div>
+            `;
+            modulesContainer.appendChild(newChapter);
+            chapterCount++;
+        });
+    }
 </script>
-
-<script>
-    let chapterCount = 1;
-
-    document.getElementById('add-chapter-btn').addEventListener('click', function () {
-      const container = document.getElementById('modules-container');
-      const newChapter = document.createElement('div');
-      newChapter.classList.add('module-item');
-      newChapter.innerHTML = `
-        <div class="form-group">
-          <label for="modules[${chapterCount}][titre]">Titre du Chapitre</label>
-          <input type="text" name="modules[${chapterCount}][titre]" class="form-control" required>
-        </div>
-        <div class="form-group">
-          <label for="modules[${chapterCount}][ordre]">Ordre</label>
-          <input type="number" name="modules[${chapterCount}][ordre]" class="form-control" value="${chapterCount + 1}" readonly>
-        </div>
-      `;
-      container.appendChild(newChapter);
-      chapterCount++;
-    });
-  </script>
 
   <script>
 document.addEventListener('DOMContentLoaded', function () {

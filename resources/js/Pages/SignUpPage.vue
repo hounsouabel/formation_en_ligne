@@ -72,38 +72,43 @@
     },
     methods: {
       register() {
-        this.errorMessage = '';
-        this.successMessage = '';
-        this.loading = true;
+  this.errorMessage = '';
+  this.successMessage = '';
+  this.loading = true;
 
-        if (this.motdepasse !== this.confirmation) {
-          this.errorMessage = "Les mots de passe ne correspondent pas.";
-          this.loading = false;
-          return;
-        }
+  if (this.motdepasse !== this.confirmation) {
+    this.errorMessage = "Les mots de passe ne correspondent pas.";
+    this.loading = false;
+    return;
+  }
 
-        const userData = {
-          nom: this.nom,
-          prenom: this.prenom,
-          email: this.email,
-          motdepasse: this.motdepasse,
-        };
+  const userData = {
+    nom: this.nom,
+    prenom: this.prenom,
+    email: this.email,
+    phone: this.phone,
+    password: this.motdepasse,
+    password_confirmation: this.confirmation, // Pour la validation Laravel
+  };
 
-        Inertia.post('/register', userData, {
-          onSuccess: () => {
-            this.successMessage = "Inscription réussie ! Redirection en cours...";
-            this.loading = false;
-            setTimeout(() => {
-              Inertia.visit('/');
-            }, 1500);
-          },
-          onError: (errors) => {
-            this.errorMessage = "Erreur lors de l'inscription.";
-            // Vous pouvez personnaliser l'affichage des erreurs ici
-            this.loading = false;
-          },
-        });
-      },
+  axios.post('/register-apprenant', userData)
+    .then(() => {
+      this.successMessage = "Inscription réussie ! Redirection en cours...";
+      this.loading = false;
+      setTimeout(() => {
+        window.location.href = '/formation';
+      }, 1500);
+    })
+    .catch(error => {
+  if (error.response && error.response.data && error.response.data.errors) {
+    // Affiche la première erreur de validation
+    this.errorMessage = Object.values(error.response.data.errors)[0][0];
+  } else {
+    this.errorMessage = error.response?.data?.message || "Erreur lors de l'inscription.";
+  }
+  this.loading = false;
+});
+},
       togglePasswordVisibility() {
         this.passwordVisible = !this.passwordVisible;
       },

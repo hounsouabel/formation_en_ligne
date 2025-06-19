@@ -1,6 +1,6 @@
 
 .navbare {
-    background-color: #f8f8f8;
+    background-color: #ffffff;
     color: #333;
     padding: 1rem 2rem;
     display: flex;
@@ -14,13 +14,9 @@
 }
 
 .logos img { 
-    max-height: 40px;
+    max-height: 60px;
     margin-right: 1rem;
-}
 
-.logos h1 { 
-    margin: 0;
-    font-size: 1.5rem;
 }
 
 .nav-links {

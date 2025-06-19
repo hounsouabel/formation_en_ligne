@@ -147,19 +147,18 @@ export default {
         });
         this.successMessage = response.data.message;
         setTimeout(() => {
-          window.location.href = "/dashboard-trainer"; // <-- utilise l'URL du backend
-        }, 1000);
+          window.location.href = response.data.redirect_url; // Redirection dynamique
+        }, 1200);
       } catch (error) {
-  if (error.response && error.response.data && error.response.data.errors) {
-    // Affiche tous les messages d'erreur
-    this.errorMessage = Object.values(error.response.data.errors).flat().join(' ');
-  } else if (error.response && error.response.data && error.response.data.message) {
-    this.errorMessage = error.response.data.message;
-  } else {
-    this.errorMessage = 'Une erreur est survenue lors de l’enregistrement.';
-  }
-  this.loading = false;
-} finally {
+        if (error.response && error.response.data && error.response.data.errors) {
+          this.errorMessage = Object.values(error.response.data.errors).flat().join(' ');
+        } else if (error.response && error.response.data && error.response.data.message) {
+          this.errorMessage = error.response.data.message;
+        } else {
+          this.errorMessage = 'Une erreur est survenue lors de l’enregistrement.';
+        }
+        this.loading = false;
+      } finally {
         this.loading = false;
       }
     }

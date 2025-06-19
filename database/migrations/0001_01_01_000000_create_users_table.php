@@ -13,18 +13,19 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('nom');
-            $table->string('prenom');
+            $table->string('nom')->nullable();
+            $table->string('prenom')->nullable();
             $table->string('email')->unique();
             $table->string('telephone')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('cv')->nullable(); 
             $table->string('domaine_formation')->nullable();
-            $table->boolean('isActive');
+            $table->boolean('isActive')->default(false)->nullable();
             $table->string('photo')->nullable();
             $table->string('verification_code')->nullable(); // Ajout de la colonne pour le code de vérification
             $table->string('connexion_code')->nullable();
+            $table->string('formateur_status')->nullable()->default(null); 
             $table->rememberToken();
             $table->timestamps();
         });

@@ -18,13 +18,6 @@
               <div class="card">
                 <div class="card-body">
                   <h4 class="card-title">Striped Table</h4>
-                  <div>
-                    <a class="nav-link" href="">
-                        <button type="button" class="btn btn-primary btn-icon-text btn-rounded">
-                            <i class="ti-plus btn-icon-prepend"></i>Ajouter une catégorie
-                        </button>
-                    </a>
-                  </div>
                   <div class="table-responsive">
                     <table class="table table-striped">
                       <thead>

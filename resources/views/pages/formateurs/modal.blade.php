@@ -18,14 +18,14 @@
               @if ($formateur->cv)
                 <a href="{{ asset('storage/' . $formateur->cv) }}" target="_blank">{{ $formateur->cv_original_name ?? basename($formateur->cv) }}</a>
                 <div class="mt-2">
-                    @php
-                        $extension = strtolower(pathinfo($formateur->cv, PATHINFO_EXTENSION));
-                    @endphp
-                    @if($extension === 'pdf')
-                        <embed src="{{ asset('storage/' . $formateur->cv) }}" type="application/pdf" style="width:100%; min-height:70vh; border:none;" />
-                    @else
-                        <a href="{{ asset('storage/' . $formateur->cv) }}" target="_blank" class="btn btn-info">Ouvrir le CV</a>
-                    @endif
+                  @php
+                    $extension = strtolower(pathinfo($formateur->cv, PATHINFO_EXTENSION));
+                  @endphp
+                  @if($extension === 'pdf')
+                    <embed src="{{ asset('storage/' . $formateur->cv) }}" type="application/pdf" style="width:100%; min-height:70vh; border:none;" />
+                  @else
+                    <a href="{{ asset('storage/' . $formateur->cv) }}" target="_blank" class="btn btn-info">Ouvrir le CV</a>
+                  @endif
                 </div>
               @else
                 Aucun CV
@@ -40,6 +40,28 @@
                  style="max-height: 200px;">
           </div>
         </div>
+        <hr>
+        <!-- Section Révision de la demande -->
+        <div class="mt-3">
+          <h5>Révision de la demande</h5>
+          <div id="revision-section-{{ $formateur->id }}">
+            <button type="button" class="btn btn-success mb-2" onclick="accepterDemande({{ $formateur->id }})" id="btn-accepter-{{ $formateur->id }}">
+              Envoyer le code de vérification
+            </button>
+            <div class="mb-2">
+              <button class="btn btn-danger" type="button" data-bs-toggle="collapse" data-bs-target="#refusForm-{{ $formateur->id }}">
+                Refuser la demande
+              </button>
+              <div class="collapse mt-2" id="refusForm-{{ $formateur->id }}">
+                <form onsubmit="event.preventDefault(); refuserDemande({{ $formateur->id }}, this.motif.value)">
+                  <textarea name="motif" class="form-control mb-2" placeholder="Motif du refus (optionnel)"></textarea>
+                  <button class="btn btn-danger" type="submit">Envoyer le message de refus</button>
+                </form>
+              </div>
+            </div>
+            <div id="revision-message-{{ $formateur->id }}" class="mt-2"></div>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
@@ -47,3 +69,48 @@
     </div>
   </div>
 </div>
+<script>
+function accepterDemande(id) {
+  const btn = document.getElementById('btn-accepter-' + id);
+  btn.disabled = true;
+  fetch('/admin/formateurs/' + id + '/accepter', {
+    method: 'POST',
+    headers: {
+      'X-CSRF-TOKEN': '{{ csrf_token() }}',
+      'Accept': 'application/json'
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (btn) btn.style.display = 'none';
+    document.getElementById('revision-message-' + id).innerHTML =
+      '<div class="alert alert-success">' + data.message + '</div>';
+  })
+  .catch(() => {
+    btn.disabled = false;
+    document.getElementById('revision-message-' + id).innerHTML =
+      '<div class="alert alert-danger">Erreur lors de l\'envoi du code.</div>';
+  });
+}
+
+function refuserDemande(id, motif) {
+  fetch('/admin/formateurs/' + id + '/refuser', {
+    method: 'POST',
+    headers: {
+      'X-CSRF-TOKEN': '{{ csrf_token() }}',
+      'Accept': 'application/json',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ motif })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('revision-message-' + id).innerHTML =
+      '<div class="alert alert-warning">' + data.message + '</div>';
+  })
+  .catch(() => {
+    document.getElementById('revision-message-' + id).innerHTML =
+      '<div class="alert alert-danger">Erreur lors de l\'envoi du refus.</div>';
+  });
+}
+</script>

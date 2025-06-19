@@ -26,6 +26,7 @@
             </button>
           </div>
           <button type="submit" class="btn btn-primary">Se connecter</button>
+          <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
         </form>
         <p class="signup-link">Pas encore de compte ? <a href="/choixprofile" >Inscrivez-vous</a></p>
         <p class="forgot-password"><a href="#">Mot de passe oublié ?</a></p>
@@ -67,35 +68,49 @@ export default {
 async login() {
   this.loading = true;
   this.errorMessage = '';
-
-  // Vérification admin en dur
-  if (
-    this.email === 'hounsouabel24@gmail.com' &&
-    this.motdepasse === 'JOYEUX2005'
-  ) {
-    window.location.href = '/dashboard-admin';
-    return;
-  }
-
   try {
-    const response = await axios.post('/api/login', {
+    const response = await axios.post('/login', {
       email: this.email,
       password: this.motdepasse,
     });
 
-    // Redirection selon le backend
-    window.location.href = response.data.redirect_url;
+    if (response.data.role === 'apprenant') {
+      localStorage.setItem('apprenant_connected', '1');
+      // Redirection après login
+      const redirect = localStorage.getItem('after_login_redirect');
+      if (redirect) {
+      localStorage.removeItem('after_login_redirect');
+      window.location.href = redirect;
+      } else {
+        window.location.href = '/formation';
+      }
+      return;
+    }
+    if (response.data.role === 'administrateur') {
+      window.location.href = '/dashboard-admin';
+      return;
+    }
+    if (response.data.role === 'formateur') {
+      window.location.href = '/dashboard-trainer';
+      return;
+    }
+    if (response.data.role === 'pending_formateur') {
+      localStorage.setItem('pending_formateur_email', this.email);
+      window.location.href = '/saisir-code'; // Redirige vers la saisie du code
+      return;
+    }
+
+    this.errorMessage = response.data.message || "Erreur de connexion.";
+    this.loading = false;
   } catch (error) {
-    console.log(error.response); // Ajoute ceci pour déboguer
     if (error.response && error.response.data.message) {
       this.errorMessage = error.response.data.message;
     } else {
-      this.errorMessage = 'Une erreur est survenue. Veuillez réessayer.';
+      this.errorMessage = "Une erreur est survenue.";
     }
     this.loading = false;
   }
 }
-// ...existing code...
   },
 };
 import '../Styles/Login.css';

@@ -9,10 +9,13 @@ use App\Http\Controllers\FormateurController;
 use App\Http\Controllers\CoursController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\LeçonController;
+use App\Http\Controllers\ApprenantController;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Role;
 use App\Models\Categorie;
 use App\Models\Cours;
+use App\Http\Kernel;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/home', function () {
     return Inertia::render('HomePage', [
@@ -27,6 +30,7 @@ Route::get('/signup', function () {
 Route::get('/login', function () {
     return Inertia::render('LoginPage');
 })->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 Route::get('/formation', function () {
     return Inertia::render('FormationPage');
@@ -122,14 +126,21 @@ Route::get('/footer', function () {
     return Inertia::render('Footer');
 });
 
+Route::get('/demande-en-revision', function () {
+    return Inertia::render('DemandeEnRevision');
+});
 
-
-
-
+Route::get('/saisir-code', function () {
+    return Inertia::render('SaisirCode');
+});
 
 Route::get('/dashboard-admin', function () {
+    $user = Auth::user();
+    if (!$user || !$user->hasRole('Administrateur')) {
+        abort(403, 'Accès interdit');
+    }
     return view('layout_admin.layout');
-})->name('setAdmin.dashboard');
+})->middleware('auth')->name('setAdmin.dashboard');
 
 Route::get('/dashboard-trainer', function () {
     return view('layout_trainer.layout');
@@ -178,14 +189,11 @@ Route::prefix('lecons/lives')->name('leçons.lives.')->group(function () {
     Route::delete('/{id}', [LeçonController::class, 'destroyLive'])->name('destroy');
 });
 
-// Route pour afficher la liste des apprenants
-Route::get('/apprenants', [UserController::class, 'listApprenants'])->name('apprenants.index');
-
-// Route pour enregistrer un utilisateur (inscription)
-Route::post('/api/register', [UserController::class, 'register'])->name('api.register');
+Route::post('/register-apprenant', [ApprenantController::class, 'register'])->name('apprenant.register');
 
 // Route pour la connexion
 Route::post('/api/login', [AuthController::class, 'login'])->name('api.login');
+Route::post('/verify-code', [AuthController::class, 'verifyCode']);
 
 // Route pour la déconnexion
 Route::post('/api/logout', [AuthController::class, 'logout'])->name('api.logout');
@@ -196,13 +204,12 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/api/formateurs/register', [FormateurController::class, 'register'])->name('formateurs.register');
 Route::post('/api/formateurs/{id}/upload-files', [FormateurController::class, 'uploadFiles'])->name('formateurs.upload-files');
 Route::get('/api/formateurs/{id}/files/{type}', [FormateurController::class, 'showFile'])->name('formateurs.show-file');
-Route::get('/formateurs', [FormateurController::class, 'listFormateurs'])->name('formateurs.index');
+Route::get('/admin/formateurs', [FormateurController::class, 'index'])->name('formateurs.index');
+Route::post('/admin/formateurs/{id}/accepter', [FormateurController::class, 'accepterDemande'])->name('formateurs.accepter');
+Route::post('/admin/formateurs/{id}/refuser', [FormateurController::class, 'refuserDemande'])->name('formateurs.refuser');
 Route::delete('/formateurs/{id}', [FormateurController::class, 'deleteFormateur'])->name('formateurs.destroy');
+Route::get('/admin/apprenants', [ApprenantController::class, 'index'])->name('apprenants.index');
 
-// Route pour la page de succès
-Route::get('/formateur-success', function () {
-    return Inertia::render('FormateurSuccess');
-})->name('formateur.success');
 
 Route::get('/api/categories', function () {
     return \App\Models\Categorie::withCount(['cours as cours_count' => function ($query) {
