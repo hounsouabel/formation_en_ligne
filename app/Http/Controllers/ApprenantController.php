@@ -6,6 +6,7 @@ use App\Models\Apprenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
 
 class ApprenantController extends Controller
@@ -16,7 +17,7 @@ class ApprenantController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'email' => 'required|email|unique:apprenants,email',
-            'phone' => 'nullable|string|max:20',
+            'telephone' => 'nullable|string|max:20',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
@@ -27,12 +28,13 @@ class ApprenantController extends Controller
             ], 422);
         }
 
+        // Création de l'apprenant avec hash du mot de passe
         $apprenant = Apprenant::create([
             'nom' => $request->nom,
             'prenom' => $request->prenom,
             'email' => $request->email,
-            'telephone' => $request->phone,
-            'password' => Hash::make($request->motdepasse),
+            'telephone' => $request->telephone,
+            'password' => Hash::make($request->password), // <-- Utilise bien 'password'
         ]);
 
         // Assigner le rôle "Apprenant" (Spatie)
@@ -40,13 +42,20 @@ class ApprenantController extends Controller
             $apprenant->assignRole('Apprenant');
         }
 
-        // Redirection vers la page de formations
-        return redirect('/formation');
+        // Connexion automatique après inscription (optionnel)
+        Auth::login($apprenant);
+
+        // Réponse API pour le front (Vue.js)
+        return response()->json([
+            'message' => 'Inscription réussie !',
+            'role' => 'apprenant',
+            'redirect_url' => '/formation',
+        ], 201);
     }
 
     public function index()
-{
-    $apprenants = \App\Models\Apprenant::select('nom', 'prenom', 'email', 'telephone')->get();
-    return view('pages.apprenants.index', compact('apprenants'));
-}
+    {
+        $apprenants = Apprenant::select('nom', 'prenom', 'email', 'telephone')->get();
+        return view('pages.apprenants.index', compact('apprenants'));
+    }
 }

@@ -10,13 +10,13 @@
             <a href="/home">Accueil</a>
           </li>
           <li>
-            <a href="#" @click.prevent="handleProtectedLink($event, '/formation')">Formations</a>
+            <a href="#" @click.prevent="handleProtectedLink('/formation')">Formations</a>
           </li>
           <li>
-            <a href="#" @click.prevent="handleProtectedLink($event, '/live')">Live</a>
+            <a href="#" @click.prevent="handleProtectedLink('/live')">Live</a>
           </li>
           <li>
-            <a href="#" @click.prevent="handleProtectedLink($event, '/userhistory')">Historique</a>
+            <a href="#" @click.prevent="handleProtectedLink('/userhistory')">Historique</a>
           </li>
           <li><a href="#">Entreprise</a></li>
           <li><a href="/contactus">Contact</a></li>
@@ -27,10 +27,7 @@
             <button class="btn btn-signup"><a href="/choixprofile">Inscription</a></button>
           </template>
           <template v-else>
-            <div class="logout-container" @click="handleLogout">
-              <i class="fas fa-sign-out-alt logout-icon"></i>
-              <span class="logout-tooltip">Déconnexion</span>
-            </div>
+            <button class="btn btn-logout" @click="handleLogout">Déconnexion</button>
           </template>
         </div>
       </nav>
@@ -46,36 +43,32 @@ export default {
   data() {
     return {
       logos,
-      isAuthenticated: false,
+      isAuthenticated: !!localStorage.getItem('apprenant_connected'),
     };
   },
-  mounted() {
-    // Vérifie si l'apprenant est connecté (par exemple, présence d'un token ou d'un flag)
-    this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
-  },
   methods: {
-    handleLogout() {
-      // Déconnexion : retire le flag et redirige
-      localStorage.removeItem('apprenant_connected');
-      this.isAuthenticated = false;
-      window.location.href = '/login';
-    },
-    handleProtectedLink(event, url) {
-      if (!this.isAuthenticated) {
-        event.preventDefault();
-        // Stocke la page demandée pour rediriger après connexion
+    handleProtectedLink(url) {
+      if (!localStorage.getItem('apprenant_connected')) {
+        // Stocke la page voulue pour redirection après login
         localStorage.setItem('after_login_redirect', url);
         window.location.href = '/login';
       } else {
         window.location.href = url;
       }
+    },
+    handleLogout() {
+      localStorage.removeItem('apprenant_connected');
+      this.isAuthenticated = false;
+      window.location.href = '/home';
     }
   },
-  watch: {
-    // Pour réagir à un changement d'état ailleurs dans l'app
-    isAuthenticated(val) {
-      // Optionnel : actions supplémentaires si besoin
-    }
+  mounted() {
+    // Met à jour l'état d'authentification au montage
+    this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
+    // Permet de réagir à la déconnexion depuis d'autres onglets
+    window.addEventListener('storage', () => {
+      this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
+    });
   }
 };
 import '../Styles/NavBar.css';
