@@ -30,10 +30,10 @@
       <div class="footer-col">
         <h4>Support</h4>
         <ul class="footer-links">
-          <li><router-link to="/faq">FAQ</router-link></li>
-          <li><router-link to="/aide">Centre d'aide</router-link></li>
-          <li><router-link to="/conditions">Conditions</router-link></li>
-          <li><router-link to="/confidentialite">Confidentialité</router-link></li>
+          <li><a to="/faq">FAQ</a></li>
+          <li><a to="/aide">Centre d'aide</a></li>
+          <li><a to="/conditions">Conditions</a></li>
+          <li><a to="/confidentialite">Confidentialité</a></li>
           <li><a href="/contactus">Contact</a></li>
         </ul>
       </div>
@@ -60,9 +60,9 @@
         &copy; {{ new Date().getFullYear() }} Agrivision Holding. Tous droits réservés.
       </div>
       <ul class="footer-nav">
-        <li><router-link to="/mentions-legales">Mentions légales</router-link></li>
-        <li><router-link to="/cgu">CGU</router-link></li>
-        <li><router-link to="/cookies">Cookies</router-link></li>
+        <li><a to="/mentions-legales">Mentions légales</a></li>
+        <li><a to="/cgu">CGU</a></li>
+        <li><a to="/cookies">Cookies</a></li>
       </ul>
     </div>
   </footer>

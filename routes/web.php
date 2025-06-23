@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Role;
 use App\Models\Categorie;
 use App\Models\Cours;
+use App\Models\Leçon;
+use App\Models\Module;
 use App\Http\Kernel;
 use Illuminate\Support\Facades\Auth;
 
@@ -254,3 +256,39 @@ Route::get('/course/{courseId}/module/{moduleId}/lessons', function ($courseId, 
         'categorie' => $category,
     ]);
 });
+
+Route::get('/lecon/document/{id}', function ($id) {
+    $lecon = Leçon::findOrFail($id);
+    return Inertia::render('LessonDocumentView', [
+        'lecon' => $lecon
+    ]);
+})->name('lecon.document.view');
+
+Route::get('/lecon/video/{id}', function ($id) {
+    $lecon = Leçon::with('module', 'cour')->findOrFail($id);
+    $module = $lecon->module()->with('lecons')->first();
+    $cour = $lecon->cour;
+    // Filtrer les vidéos du module
+    $videos = $module->lecons->where('contenu', 'video')->values();
+    // Durée totale des vidéos du module
+    $totalDuration = $videos->reduce(function($carry, $video) {
+        // Suppose que $video->duree est au format "01h12min00s"
+        if (preg_match('/(\d{2})h(\d{2})min(\d{2})s/', $video->duree, $m)) {
+            $carry += ($m[1] * 60) + $m[2] + ($m[3] > 0 ? 1 : 0);
+        }
+        return $carry;
+    }, 0);
+    // Progression simulée (à remplacer par la vraie logique)
+    $videos = $videos->map(function($v) {
+        $v->progress = rand(0, 100);
+        return $v;
+    });
+    return Inertia::render('VideoPage', [
+        'lecon' => $lecon,
+        'module' => $module,
+        'cour' => $cour,
+        'videos' => $videos,
+        'totalDuration' => $totalDuration,
+    ]);
+})->name('lecon.video.view');
+

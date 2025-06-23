@@ -47,9 +47,15 @@
             <h3 class="lesson-title">{{ lecon.titre }}</h3>
             <p class="lesson-summary">{{ lecon.summary }}</p>
           </div>
-          
           <div class="lesson-footer">
-            <span class="lesson-type" :class="lecon.contenu">
+            <span
+              class="lesson-type"
+              :class="[lecon.contenu, { 'disabled': !lecon.content_uploaded }]"
+              :style="{ cursor: lecon.content_uploaded ? 'pointer' : 'not-allowed' }"
+              @click.stop="openLessonType(lecon)"
+              @keydown.enter.stop="openLessonType(lecon)"
+              tabindex="0"
+            >
               <i :class="getLessonTypeIcon(lecon.contenu)"></i>
               {{ getLessonTypeLabel(lecon.contenu) }}
             </span>
@@ -128,7 +134,10 @@ export default {
   },
   computed: {
     lessons() {
-      return this.module.lecons || []
+      return (this.module.lecons || []).map(lecon => ({
+        ...lecon,
+        content_uploaded: true
+      }));
     },
     totalVideoDuration() {
       const lessons = Array.isArray(this.lessons) ? this.lessons : [];
@@ -164,11 +173,32 @@ export default {
       const [, h, min, s] = match.map(Number)
       return h * 60 + min + (s > 0 ? 1 : 0)
     },
+    openLessonType(lecon) {
+  console.log('openLessonType called', lecon);
+  if (!lecon.content_uploaded) return;
+  if (lecon.contenu === 'video') {
+    window.location.href = `/lecon/video/${lecon.id}`;
+  } else if (lecon.contenu === 'document') {
+    window.location.href = `/lecon/document/${lecon.id}`;
+  }
+},
     openLessonContent(lecon) {
+      console.log('openLessonContent called', lecon);
       if (!this.isFormateur && lecon.content_uploaded) {
-        this.$emit('view-lesson', lecon);
+        if (lecon.contenu === 'video') {
+          window.location.href = `/lecon/video/${lecon.id}`;
+        } else if (lecon.contenu === 'document') {
+          this.openLessonDocument(lecon);
+        } else {
+          this.$emit('view-lesson', lecon);
+        }
       } else if (this.isFormateur) {
         this.openFileUpload(lecon);
+      }
+    },
+    openLessonDocument(lecon) {
+      if (lecon.contenu === 'document' && lecon.document_url) {
+        window.location.href = `/lecon/document/${lecon.id}`;
       }
     },
     openFileUpload(lecon) {
@@ -219,13 +249,12 @@ export default {
 </script>
 
 <style scoped>
-/* Variables */
 :root {
-  --primary: #4f46e5; /* Softer indigo */
+  --primary: #4f46e5;
   --primary-light: #e8edff;
-  --secondary: #3b0764; /* Richer purple */
-  --success: #06b6d4; /* Brighter cyan */
-  --text: #1f2937; /* Darker for better contrast */
+  --secondary: #3b0764;
+  --success: #06b6d4;
+  --text: #1f2937;
   --text-light: #6b7280;
   --border: #e5e7eb;
   --bg: #f9fafb;
@@ -233,7 +262,6 @@ export default {
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Layout */
 .chapter-container {
   max-width: 900px;
   margin: 0 auto;
@@ -242,7 +270,6 @@ export default {
   color: var(--text);
 }
 
-/* Navigation */
 .navigation {
   display: flex;
   align-items: center;
@@ -275,7 +302,6 @@ export default {
   color: var(--text);
 }
 
-/* Chapter Header */
 .chapter-header {
   margin-bottom: 3rem;
   text-align: center;
@@ -325,7 +351,6 @@ export default {
   font-size: 1.2rem;
 }
 
-/* Lessons Grid */
 .lessons-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -440,6 +465,10 @@ export default {
   color: #db2777;
 }
 
+.lesson-type.disabled {
+  opacity: 0.5;
+}
+
 .lesson-duration {
   color: var(--text-light);
   display: flex;
@@ -447,7 +476,6 @@ export default {
   gap: 0.4rem;
 }
 
-/* Modal styles */
 .upload-modal {
   position: fixed;
   top: 0;
@@ -533,10 +561,9 @@ export default {
   background: #e5e7eb;
 }
 
-/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to { opacity: 1;}
 }
 
 @keyframes scaleIn {
@@ -544,7 +571,6 @@ export default {
   to { transform: scale(1); }
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .chapter-container {
     padding: 2rem 1rem;

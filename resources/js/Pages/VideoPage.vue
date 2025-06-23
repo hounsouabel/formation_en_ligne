@@ -12,11 +12,11 @@
             class="video-js"
             controls
             preload="auto"
-            :poster="currentVideo.thumbnail"
+            :poster="lecon.thumbnail || currentVideo.thumbnail"
             @play="isPlaying = true"
             @pause="isPlaying = false"
           >
-            <source :src="currentVideo.source" type="video/mp4">
+            <source :src="videoSource" type="video/mp4">
             Votre navigateur ne supporte pas la balise vidéo HTML5.
           </video>
           
@@ -38,13 +38,15 @@
         
         <!-- Informations sur la vidéo -->
         <div class="video-info">
-          <h1>{{ currentVideo.title }}</h1>
+          <h1>{{ currentVideo.titre }}</h1>
           <div class="video-meta">
             <div class="course-info">
-              <span class="course-module">Module {{ currentVideo.module }}</span>
-              <span class="course-duration">{{ currentVideo.duration }}</span>
+              <span class="course-module">Module {{ moduleOrder }} : {{ moduleTitle }}</span>
+              <span class="course-duration">{{ currentVideo.duree }}</span>
+              <span class="module-total-duration">Total module : {{ totalDuration }} min</span>
             </div>
             <div class="video-actions">
+              <img v-if="courseImage" :src="courseImage" alt="Image du cours" style="height:40px;border-radius:6px;">
               <button class="action-btn">
                 <font-awesome-icon :icon="faShare" /> Partager
               </button>
@@ -62,27 +64,27 @@
       <!-- Sidebar des suggestions -->
       <div class="video-sidebar" :class="{ 'collapsed': isSidebarCollapsed }">
         <div class="sidebar-content">
-          <h3 class="sidebar-title"> Contenu de la formation </h3>
+          <h3 class="sidebar-title">Vidéos du module</h3>
           <div class="chapters-list">
-            <div v-for="chapter in courseChapters" :key="chapter.id" class="chapter">
-              <h4 class="chapter-title" @click="toggleChapter(chapter)">
-                <font-awesome-icon :icon="chapter.isOpen ? faChevronDown : faChevronRight" />
-                {{ chapter.title }}
+            <div class="chapter">
+              <h4 class="chapter-title">
+                <font-awesome-icon :icon="faChevronDown" />
+                {{ moduleTitle }}
               </h4>
-              <div v-if="chapter.isOpen" class="videos-list">
+              <div class="videos-list">
                 <div
-                  v-for="video in chapter.videos"
+                  v-for="video in videos"
                   :key="video.id"
                   class="video-item"
                   :class="{ 'active': video.id === currentVideo.id }"
                   @click="changeVideo(video)"
                 >
                   <div class="video-thumbnail">
-                    <img :src="video.thumbnail" alt="">
-                    <span class="video-duration">{{ video.duration }}</span>
+                    <img :src="cour.image ? `/storage/${cour.image}` : 'https://via.placeholder.com/160x90'" alt="">
+                    <span class="video-duration">{{ video.duree }}</span>
                   </div>
                   <div class="video-details">
-                    <h5>{{ video.title }}</h5>
+                    <h5>{{ video.titre }}</h5>
                     <div class="video-progress">
                       <div class="progress-bar" :style="{ width: video.progress + '%' }"></div>
                     </div>
@@ -125,89 +127,21 @@ export default {
     Footer,
     FontAwesomeIcon
   },
+  props: {
+    lecon: Object,
+    module: Object,
+    cour: Object,
+    videos: Array,
+    totalDuration: Number
+  },
   data() {
     return {
       isSidebarCollapsed: false,
       isPlaying: false,
       isFullscreen: false,
-      // Icônes
-      faPlay,
-      faPause,
-      faBackward,
-      faForward,
-      faExpand,
-      faCompress,
-      faChevronRight,
-      faChevronLeft,
-      faChevronDown,
-      faShare,
-      faDownload,
-      // Données vidéo
-      currentVideo: {
-        id: 1,
-        title: "Introduction à l'agriculture biologique",
-        module: "1.1",
-        duration: "15:25",
-        description: "Dans cette vidéo, nous allons découvrir les principes de base de l'agriculture biologique et son importance dans le contexte actuel.",
-        thumbnail: "https://via.placeholder.com/160x90",
-        source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-      },
-      courseChapters: [
-        {
-          id: 1,
-          title: "Module 1 : Les fondamentaux",
-          isOpen: true,
-          videos: [
-            {
-              id: 1,
-              title: "Introduction à l'agriculture biologique",
-              duration: "15:25",
-              progress: 100,
-              thumbnail: "https://via.placeholder.com/160x90",
-              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-            },
-            {
-              id: 2,
-              title: "Les principes de base",
-              duration: "12:40",
-              progress: 75,
-              thumbnail: "https://via.placeholder.com/160x90",
-              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
-            },
-            {
-              id: 3,
-              title: "Préparation des sols",
-              duration: "18:15",
-              progress: 0,
-              thumbnail: "https://via.placeholder.com/160x90",
-              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-            }
-          ]
-        },
-        {
-          id: 2,
-          title: "Module 2 : Techniques avancées",
-          isOpen: false,
-          videos: [
-            {
-              id: 4,
-              title: "Gestion des cultures",
-              duration: "22:30",
-              progress: 0,
-              thumbnail: "https://via.placeholder.com/160x90",
-              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
-            },
-            {
-              id: 5,
-              title: "Lutte biologique",
-              duration: "14:50",
-              progress: 0,
-              thumbnail: "https://via.placeholder.com/160x90",
-              source: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
-            }
-          ]
-        }
-      ]
+      faPlay, faPause, faBackward, faForward, faExpand, faCompress,
+      faChevronRight, faChevronLeft, faChevronDown, faShare, faDownload,
+      currentVideo: this.lecon // La vidéo courante est la leçon reçue
     }
   },
   methods: {
@@ -257,6 +191,23 @@ export default {
         }
       }
       this.isFullscreen = !this.isFullscreen;
+    }
+  },
+  computed: {
+    videoSource() {
+      if (this.currentVideo && this.currentVideo.video_url) {
+        return `/storage/${this.currentVideo.video_url}`;
+      }
+      return '';
+    },
+    moduleOrder() {
+      return this.module?.ordre ?? '';
+    },
+    moduleTitle() {
+      return this.module?.titre ?? '';
+    },
+    courseImage() {
+      return this.cour?.image ? `/storage/${this.cour.image}` : '';
     }
   },
   mounted() {
