@@ -1,258 +1,42 @@
 <template>
     <div>
-        <NavBar /> 
-     <!-- Hero Section -->
-     <section class="hero">
-        <div class="hero-content">
-            <h2>Développez vos compétences avec Agrivision Holding Executive Adacemy</h2>
-            <p>Accédez à des centaines de formations en ligne dans divers domaines agricoles et bien plus encore. Apprenez à votre rythme avec des experts du secteur.</p>
-            <div class="search-bars">
-                <input type="text" placeholder="Rechercher une formation...">
-                <div class="search-bars">
-                    <button>
-                        <font-awesome-icon :icon="faSearch" />
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Categories Section -->
-    <section class="categories">
-        <div class="section-title">
-            <h3>Catégories populaires</h3>
-            <p>Découvrez nos formations dans les domaines les plus demandés</p>
-        </div>
-        <div class="category-grid">
-            <div class="category-card">
-                <font-awesome-icon :icon="faBook" class="category-icon"/>
-                <div class="category-info">
-                    <h3>Agriculture durable</h3>
-                    <p>24 formations</p>
-                </div>
-            </div> 
-            <div class="category-card">
-                <font-awesome-icon :icon="faBook" class="category-icon" />
-                <div class="category-info">
-                    <h3>Machinisme agricole</h3>
-                    <p>18 formations</p>
-                </div>
-            </div>
-            <div class="category-card">
-                <font-awesome-icon :icon="faBook" class="category-icon"/>
-                <div class="category-info">
-                    <h3>Agroécologie</h3>
-                    <p>15 formations</p>
-                </div>
-            </div>
-            <div class="category-card">
-                <font-awesome-icon :icon="faBook" class="category-icon"/>
-                <div class="category-info">
-                    <h3>Gestion d'exploitation</h3>
-                    <p>22 formations</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Featured Courses -->
-    <section class="featured-courses">
-        <div class="courses-container">
-            <div class="section-title">
-                <h3>Formations à la une</h3>
-                <p>Découvrez nos formations les plus populaires</p>
-            </div>
-            <div class="course-tabs">
-                <button class="tab-btn active">Toutes</button>
-                <button class="tab-btn">Nouveautés</button>
-                <button class="tab-btn">Populaires</button>
-                <button class="tab-btn">Gratuites</button>
-            </div>
-            <div class="course-grid">
-                <div class="course-card">
-                    <div class="course-image">
-                        <img src="https://via.placeholder.com/400x225" alt="Formation">
-                        <div class="course-price">49€</div>
-                    </div> 
-                    <div class="course-info">
-                        <h4>Introduction à l'agriculture biologique</h4>
-                        <div class="course-instructor">
-                            <img src="https://via.placeholder.com/30" alt="Formateur">
-                            <p>Dr. Jean Dupont</p>
-                        </div>
-                        <div class="course-meta">
-                            <span><i class="far fa-clock"></i> 8h</span>
-                            <span><i class="far fa-user"></i> 125 étudiants</span>
-                        </div>
-                        <div class="course-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(24)</span>
-                        </div>
-                        <button class="course-btn">Voir la formation</button>
-                    </div>
-                </div>
-                <div class="course-card">
-                    <div class="course-image">
-                        <img src="https://via.placeholder.com/400x225" alt="Formation">
-                        <div class="course-price free">Gratuit</div>
-                    </div>
-                    <div class="course-info">
-                        <h4>Les bases de la permaculture</h4>
-                        <div class="course-instructor">
-                            <img src="https://via.placeholder.com/30" alt="Formateur">
-                            <p>Marie Lambert</p>
-                        </div>
-                        <div class="course-meta">
-                            <span><i class="far fa-clock"></i> 5h</span>
-                            <span><i class="far fa-user"></i> 342 étudiants</span>
-                        </div>
-                        <div class="course-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="far fa-star"></i>
-                            <span>(42)</span>
-                        </div>
-                        <button class="course-btn">Voir la formation</button>
-                    </div>
-                </div>
-                <div class="course-card">
-                    <div class="course-image">
-                        <img src="https://via.placeholder.com/400x225" alt="Formation">
-                        <div class="course-price">79€</div>
-                    </div>
-                    <div class="course-info">
-                        <h4>Gestion financière d'une exploitation</h4>
-                        <div class="course-instructor">
-                            <img src="https://via.placeholder.com/30" alt="Formateur">
-                            <p>Pierre Martin</p>
-                        </div>
-                        <div class="course-meta">
-                            <span><i class="far fa-clock"></i> 12h</span>
-                            <span><i class="far fa-user"></i> 87 étudiants</span>
-                        </div>
-                        <div class="course-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(15)</span>
-                        </div>
-                        <button class="course-btn">Voir la formation</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="stats-container">
-            <div class="stat-item">
-                <h3>250+</h3>
-                <p>Formations disponibles</p>
-            </div>
-            <div class="stat-item">
-                <h3>15K+</h3>
-                <p>Étudiants inscrits</p>
-            </div>
-            <div class="stat-item">
-                <h3>50+</h3>
-                <p>Experts formateurs</p>
-            </div>
-            <div class="stat-item">
-                <h3>98%</h3>
-                <p>Satisfaction</p>
-            </div>
-        </div>
-    </section>
-     <!-- Testimonials -->
-     <section class="testimonials">
-        <div class="testimonials-container">
-            <div class="section-title">
-                <h3>Témoignages</h3>
-                <p>Ce que disent nos étudiants</p>
-            </div>
-            <div class="testimonial-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>Les formations sur AgriLearn m'ont permis d'acquérir des compétences pratiques que j'ai pu immédiatement appliquer dans mon exploitation. La qualité du contenu est exceptionnelle.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://via.placeholder.com/50" alt="Étudiant">
-                        <div class="author-info">
-                            <h5>Thomas Leroy</h5>
-                            <p>Agriculteur</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>En tant que débutant dans le domaine agricole, j'ai trouvé les cours très accessibles et bien structurés. Les formateurs sont disponibles et répondent rapidement aux questions.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://via.placeholder.com/50" alt="Étudiant">
-                        <div class="author-info">
-                            <h5>Sophie Dubois</h5>
-                            <p>Nouvelle agricultrice</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>La plateforme est intuitive et les formations sont de haute qualité. J'ai particulièrement apprécié les études de cas concrets qui illustrent parfaitement les concepts théoriques.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://via.placeholder.com/50" alt="Étudiant">
-                        <div class="author-info">
-                            <h5>Marc Bertrand</h5>
-                            <p>Ingénieur agronome</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="cta-container">
-            <h3>Prêt à développer vos compétences ?</h3>
-            <p>Rejoignez notre communauté d'apprenants et accédez à des centaines de formations de qualité dans le domaine agricole.</p>
-            <div class="cta-buttons">
-                <button class="cta-btn btn-primary01"><a href="/formation">Parcourir les formations</a></button>
-                <button class="cta-btn btn-secondary02"><a href="/formulaire">Devenir formateur</a></button>
-            </div>
-        </div>
-    </section>
-    <Footer /> 
+    <NavBar /> 
+    <Hero />
+    <Courses />
+    <categories />
+    <WhyUs />
+    <Stats />
+    <CTA />
+    <Testimonial />
+    <Footer />
     </div>
-  </template>
+</template>
    
-  <script>
-  import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-  import { faSearch, faBook } from '@fortawesome/free-solid-svg-icons';
+<script>
   import NavBar from '/resources/js/Pages/NavBar.vue';
+  import Hero from '/resources/js/Pages/Hero.vue';
+  import Courses from '/resources/js/Pages/Courses.vue';
+  import Categories from '/resources/js/Pages/Categories.vue';
+  import WhyUs from '/resources/js/Pages/WhyUs.vue';
+  import Stats from '/resources/js/Pages/Stats.vue';
+  import CTA from '/resources/js/Pages/CTA.vue';
+  import Testimonial from '/resources/js/Pages/Testimonial.vue';
   import Footer from '/resources/js/Pages/Footer.vue';
-
+  
   export default {
     name: "HomePage",
     components: {
     NavBar,
+    Hero,
+    Courses,
+    Categories,
+    WhyUs,
+    Stats,
+    CTA,
+    Testimonial,
     Footer,
-    FontAwesomeIcon,
-    },
-    data() {
-      return {
-        faSearch,
-        faBook,
-      };
     },
   };
-  
-  import '../Styles/HomePage.css';
-  </script>
+</script>
   
     

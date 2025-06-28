@@ -5,7 +5,13 @@
         <div class="logos">
           <img :src="logos" alt="AgriLearn Logo">
         </div>
-        <ul class="nav-links">
+        
+        <!-- Menu Hamburger -->
+        <div class="menu-icon" @click="toggleMenu">
+          <font-awesome-icon :icon="faBars" />
+        </div>
+        
+        <ul class="nav-links" :class="{ 'open': isMenuOpen }">
           <li>
             <a href="/home">Accueil</a>
           </li>
@@ -21,35 +27,45 @@
           <li><a href="#">Entreprise</a></li>
           <li><a href="/contactus">Contact</a></li>
         </ul>
+        
         <div class="auth-buttons">
           <template v-if="!isAuthenticated">
             <button class="btn btn-login"><a href="/login">Connexion</a></button>
             <button class="btn btn-signup"><a href="/choixprofile">Inscription</a></button>
           </template>
           <template v-else>
-            <button class="btn btn-logout" @click="handleLogout">Déconnexion</button>
+            <div class="logout-container" @click="handleLogout">
+              <button class="btn btn-signup">Déconnexion</button>
+            </div>
           </template>
         </div>
       </nav>
     </header>
-  </div>
+  </div> 
 </template>
 
 <script>
 import logos from '../../images/logos.jpg';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faBars, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 
 export default {
   name: 'NavBar',
+  components: {
+    FontAwesomeIcon
+  },
   data() {
     return {
       logos,
+      faBars,
+      faSignOutAlt,
       isAuthenticated: !!localStorage.getItem('apprenant_connected'),
+      isMenuOpen: false
     };
   },
   methods: {
     handleProtectedLink(url) {
       if (!localStorage.getItem('apprenant_connected')) {
-        // Stocke la page voulue pour redirection après login
         localStorage.setItem('after_login_redirect', url);
         window.location.href = '/login';
       } else {
@@ -60,16 +76,202 @@ export default {
       localStorage.removeItem('apprenant_connected');
       this.isAuthenticated = false;
       window.location.href = '/home';
+    },
+    toggleMenu() {
+      this.isMenuOpen = !this.isMenuOpen;
     }
   },
   mounted() {
-    // Met à jour l'état d'authentification au montage
     this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
-    // Permet de réagir à la déconnexion depuis d'autres onglets
     window.addEventListener('storage', () => {
       this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
     });
   }
 };
-import '../Styles/NavBar.css';
 </script>
+
+<style scoped >
+.navbare {
+    color: #333;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+}
+
+.logos img { 
+    max-height: 60px;
+    margin-right: 1rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+}
+
+.nav-links li a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 1.2rem;
+    font-weight: 450;
+}
+
+
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.btn {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+}
+  
+.btn-login {
+    background-color: #ddd;
+    color: #333;
+    margin-right: 0.5rem;
+}
+
+.btn-login:hover {
+    background-color: #103F69;
+    color: #FFFFFF;
+}
+
+.btn-signup {
+    background-color: #103F69; 
+    color: white;
+}
+
+.btn-signup:hover {
+    background-color: #0d2e4d;
+}
+
+.logout-container {
+    position: relative;
+    margin-left: 1rem;
+    cursor: pointer;
+    color: #333;
+    transition: color 0.3s;
+}
+
+.logout-container:hover {
+    color: #103F69;
+}
+
+.logout-tooltip {
+    visibility: hidden;
+    width: 100px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: -30px; 
+    left: 50%;
+    margin-left: -50px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.logout-container:hover .logout-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Styles pour les écrans plus petits (tablettes, téléphones) */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+        margin-left: auto;
+        z-index: 100;
+    }
+    
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        width: 100%;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        z-index: 99;
+        padding: 1rem 0;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 0;
+        padding: 0.75rem 2rem;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+
+    .auth-buttons {
+        display: none;
+    }
+}
+
+/* Styles spécifiques pour les écrans très petits (téléphones) */
+@media (max-width: 480px) {
+    .navbare {
+        padding: 1rem;
+    }
+    
+    .logos img {
+        max-height: 40px;
+        margin-right: 0.5rem;
+    }
+    
+    .menu-icon {
+        font-size: 1.2rem;
+    }
+    
+    .nav-links li {
+        padding: 0.5rem 1rem;
+    }
+    
+    .logout-tooltip {
+        bottom: -40px;
+    }
+}
+</style>  

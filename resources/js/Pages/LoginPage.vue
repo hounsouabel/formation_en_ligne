@@ -5,7 +5,7 @@
       <div>
         <div class="auth-layout">
           <!-- Image Column -->
-          <div class="auth-image">
+          <div class="auth-images">
             <div class="welcome-text">
               <h1>Bienvenue sur <span>Agrivision</span></h1>
               <p>Connectez-vous pour accéder à vos formations et ressources.</p>
@@ -61,7 +61,7 @@ import Footer from '/resources/js/Pages/Footer.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
-import connexion_image from '../../images/connexion-image.png';
+import connexion_image from '../../images/login1.jpg';
 
 export default {
   name: 'LoginPage',
@@ -139,6 +139,6 @@ import '../Styles/Login.css';
 <style>
 .error-message {
   color: red;
-  margin-top: 10px;
+  margin-top: 10px; 
 }
 </style>

@@ -135,6 +135,35 @@ Route::get('/demande-en-revision', function () {
 Route::get('/saisir-code', function () {
     return Inertia::render('SaisirCode');
 });
+Route::get('/hero', function () {
+    return Inertia::render('Hero');
+});
+Route::get('/heroformation', function () {
+    return Inertia::render('HeroFormation');
+});
+Route::get('/course', function () {
+    return Inertia::render('Courses');
+});
+Route::get('/allcourse', function () {
+    return Inertia::render('AllCourses');
+});
+Route::get('/catégories', function () {
+    return Inertia::render('Categories');
+});
+Route::get('/whyus', function () {
+    return Inertia::render('WhyUs');
+});
+Route::get('/stats', function () {
+    return Inertia::render('Stats');
+});
+Route::get('/CTA', function () {
+    return Inertia::render('CTA');
+});
+Route::get('/testimonial', function () {
+    return Inertia::render('Testimonial');
+});
+
+
 
 Route::get('/dashboard-admin', function () {
     $user = Auth::user();
