@@ -30,7 +30,7 @@
                   required
                 />
                 <font-awesome-icon
-                  :icon="passwordVisible ? faEyeSlash : faEye"
+                  :icon="passwordVisible ? faEye : faEyeSlash"
                   class="eye-icon"
                   @click="togglePasswordVisibility"
                   

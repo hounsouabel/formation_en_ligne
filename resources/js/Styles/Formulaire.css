@@ -40,7 +40,6 @@
   flex: 1;
   max-width: 50%;
   position: relative;
-  background-color: var(--primary-color);
 }
 
 .trainer-image img {
@@ -48,7 +47,6 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.8;
-  max-height: 700px;
 }
 
 .trainer-welcome {
@@ -69,12 +67,14 @@
 
 .trainer-welcome h1 span {
   color: var(--secondary-color);
-  font-weight: bold;
+  font-weight: 1000;
 }
 
 .trainer-welcome p {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 500;
   line-height: 1.6;
+  color: var(--secondary-color);
 }
 
 .trainer-form {
@@ -91,22 +91,24 @@
   margin-bottom: 1.5rem;
   color: var(--black);
   font-size: 2rem;
+  font-weight: 700;
 }
 
 .form-row {
   display: flex;
   gap: 1rem;
   margin-bottom: 1rem;
-  align-items: flex-start; /* Aligne les éléments en haut pour gérer les hauteurs variables */
+  align-items: flex-start;
 }
 
 .form-field {
   flex: 1;
-  min-width: 0; /* Empêche les débordements */
+  min-width: 0;
+  position: relative;
 }
 
 .form-field.full-width {
-  width: 100%; /* Pour Email */
+  width: 100%;
 }
 
 .form-field label {
@@ -129,6 +131,25 @@
   border: 1px solid var(--border-gray);
   border-radius: 5px;
   font-size: 1rem;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 2.5rem;
+  width: 100%;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--dark-gray-text);
+  z-index: 2;
 }
 
 .form-field textarea {
@@ -156,7 +177,7 @@
 }
 
 .btn-primary:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--secondary-color-dark);
 }
 
 .btn-primary:disabled {
@@ -168,11 +189,13 @@
 .success-message {
   color: var(--success-color);
   margin-top: 10px;
+  text-align: center;
 }
 
 .error-message {
   color: var(--error-color);
   margin-top: 10px;
+  text-align: center;
 }
 
 .avatar-preview {
@@ -195,7 +218,7 @@
 }
 
 .cv-preview iframe {
-  max-height: 200px; /* Limite la hauteur pour éviter de déborder */
+  max-height: 200px;
 }
 
 /* Responsive */
@@ -221,11 +244,16 @@
 
   .form-field {
     width: 100%;
+    margin-bottom: 1rem;
   }
 }
 
 @media (max-width: 576px) {
   .trainer-form {
     padding: 1.5rem;
+  }
+  
+  .trainer-welcome h1 {
+    font-size: 2rem;
   }
 }

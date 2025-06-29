@@ -19,23 +19,24 @@
 
 .auth-layout {
   display: flex;
-  min-height: auto; /* Supprime la hauteur fixe pour éviter l'espace */
+  min-height: auto; 
   overflow: hidden;
   box-shadow: var(--auth-bg);
   border-radius: 0%;
-  height: 100%; /* Adapte à la hauteur du conteneur parent */
+  height: 100%; 
 }
 
 section {
   margin: 0;
   padding: 0;
-  flex-grow: 1; /* Remplit l'espace disponible */
+  flex-grow: 1; 
 }
 
 .auth-image {
   flex: 1;
+  max-width: 50%;
   position: relative;
-  background-color: var(--primary-color);
+
 }
 
 .auth-image img {
@@ -58,17 +59,18 @@ section {
 
 .welcome-text h1 {
   font-size: 2.5rem;
-  margin-bottom: 1rem;
 }
 
 .welcome-text h1 span {
   color: var(--secondary-color);
-  font-weight: bold;
+  font-weight: 1000;
 }
 
 .welcome-text p {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   line-height: 1.6;
+  font-weight: 500;
+  color: var(--secondary-color);
 }
 
 .auth-form {
@@ -85,6 +87,7 @@ section {
   color: var(--black);
   margin-bottom: 2rem;
   font-size: 2rem;
+  font-weight: 700;
 }
 
 .form-row {

@@ -39,11 +39,35 @@
               <div class="form-row">
                 <div class="form-field">
                   <label for="password">Mot de passe</label>
-                  <input type="password" id="password" v-model="form.password" required />
+                  <div class="password-input">
+                    <input 
+                      :type="passwordVisible ? 'text' : 'password'" 
+                      id="password" 
+                      v-model="form.password" 
+                      required 
+                    />
+                    <font-awesome-icon 
+                      :icon="passwordVisible ? faEye : faEyeSlash" 
+                      @click="togglePasswordVisibility" 
+                      class="eye-icon"
+                    />
+                  </div>
                 </div>
                 <div class="form-field">
                   <label for="password_confirmation">Confirmer le mot de passe</label>
-                  <input type="password" id="password_confirmation" v-model="form.password_confirmation" required />
+                  <div class="password-input">
+                    <input 
+                      :type="confirmationVisible ? 'text' : 'password'" 
+                      id="password_confirmation" 
+                      v-model="form.password_confirmation" 
+                      required 
+                    />
+                    <font-awesome-icon 
+                      :icon="confirmationVisible ? faEye : faEyeSlash" 
+                      @click="toggleConfirmationVisibility" 
+                      class="eye-icon"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -65,7 +89,7 @@
                   <label for="cv">Curriculum Vitae (PDF)</label>
                   <input type="file" id="cv" accept="application/pdf" @change="onFileChange($event, 'cv')" required />
                   <div v-if="cvPreview" class="cv-preview mt-2">
-                    <iframe :src="cvPreview" width="100%" height="200px"></iframe> <!-- Hauteur réduite -->
+                    <iframe :src="cvPreview" width="100%" height="200px"></iframe>
                     <a :href="cvPreview" target="_blank" class="btn btn-link mt-1">Ouvrir le CV</a>
                   </div>
                 </div>
@@ -108,8 +132,9 @@
 import NavBar from '/resources/js/Pages/NavBar.vue';
 import Footer from '/resources/js/Pages/Footer.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
-import connexion_image from '../../images/connexion-image.png';
+import connexion_image from '../../images/login1.jpg';
 
 export default {
   name: "Formulaire",
@@ -138,6 +163,10 @@ export default {
       successMessage: '',
       defaultAvatar: '/images/default-avatar.jpeg',
       connexion_image,
+      passwordVisible: false,
+      confirmationVisible: false,
+      faEye,
+      faEyeSlash,
     };
   },
   methods: {
@@ -164,6 +193,12 @@ export default {
         }
       }
     },
+    togglePasswordVisibility() {
+      this.passwordVisible = !this.passwordVisible;
+    },
+    toggleConfirmationVisibility() {
+      this.confirmationVisible = !this.confirmationVisible;
+    },
     async submitForm() {
       this.loading = true;
       this.errorMessage = '';
@@ -181,7 +216,7 @@ export default {
         });
         this.successMessage = response.data.message;
         setTimeout(() => {
-          window.location.href = response.data.redirect_url; // Redirection dynamique
+          window.location.href = response.data.redirect_url;
         }, 1200);
       } catch (error) {
         if (error.response && error.response.data && error.response.data.errors) {
@@ -189,7 +224,7 @@ export default {
         } else if (error.response && error.response.data && error.response.data.message) {
           this.errorMessage = error.response.data.message;
         } else {
-          this.errorMessage = 'Une erreur est survenue lors de l’enregistrement.';
+          'Une erreur est survenue lors de l’enregistrement.';
         }
         this.loading = false;
       } finally {
@@ -198,5 +233,8 @@ export default {
     }
   }
 };
-import '../Styles/Formulaire.css';
 </script>
+
+<style scoped>
+@import '../Styles/Formulaire.css';
+</style>

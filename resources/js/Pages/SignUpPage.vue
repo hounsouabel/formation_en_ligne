@@ -47,7 +47,7 @@
                     required 
                   />
                   <font-awesome-icon 
-                    :icon="passwordVisible ? faEyeSlash : faEye" 
+                    :icon="passwordVisible ? faEye : faEyeSlash" 
                     @click="togglePasswordVisibility" 
                     class="eye-icon"
                   />
@@ -64,7 +64,7 @@
                     required 
                   />
                   <font-awesome-icon 
-                    :icon="confirmationVisible ? faEyeSlash : faEye" 
+                    :icon="confirmationVisible ? faEye : faEyeSlash" 
                     @click="toggleConfirmationVisibility" 
                     class="eye-icon"
                   />
@@ -94,7 +94,7 @@
   import Footer from '/resources/js/Pages/Footer.vue';
   import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
   import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
-  import connexion_image from '../../images/connexion-image.png';  
+  import connexion_image from '../../images/login1.jpg';  
 
 
   export default {
@@ -161,14 +161,14 @@
   this.loading = false;
 });
 },
-      togglePasswordVisibility() {
-        this.passwordVisible = !this.passwordVisible;
-      },
-      toggleConfirmationVisibility() {
-        this.confirmationVisible = !this.confirmationVisible ;
-      },
-    },
-  };
+togglePasswordVisibility() {
+  this.passwordVisible = !this.passwordVisible;
+},
+toggleConfirmationVisibility() {
+  this.confirmationVisible = !this.confirmationVisible ;
+},
+},
+};
   import '../Styles/SignUp.css';
 </script>
 

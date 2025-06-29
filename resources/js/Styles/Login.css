@@ -86,6 +86,7 @@ section {
   color: var(--black);
   margin-bottom: 2rem;
   font-size: 2rem;
+  font-weight: 700;
 }
 
 .form-group {
@@ -115,25 +116,23 @@ section {
   outline: none;
   box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.2);
 }
-
 .password-input {
   position: relative;
 }
 
 .password-input input {
   padding-right: 2.5rem;
+  width: 100%;
 }
 
 .eye-icon {
   position: absolute;
   right: 15px;
-  top: 50%;
+  top: 70%;
   transform: translateY(-50%);
   cursor: pointer;
   color: var(--dark-gray-text);
-  line-height: 1; /* Assure un alignement vertical précis */
-  font-size: 1.2rem; /* Ajustez la taille de l'icône si elle est trop grande ou petite */
-  
+  z-index: 2;
 }
 
 .btn-primary {

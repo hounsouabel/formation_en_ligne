@@ -26,9 +26,20 @@
           </li>
           <li><a href="#">Entreprise</a></li>
           <li><a href="/contactus">Contact</a></li>
+          
+          <!-- Ajout des boutons dans le menu mobile -->
+          <li class="mobile-auth-buttons" v-if="isMobileView">
+            <template v-if="!isAuthenticated">
+              <a href="/login" class="btn btn-login">Connexion</a>
+              <a href="/choixprofile" class="btn btn-signup">Inscription</a>
+            </template>
+            <template v-else>
+              <a href="#" @click.prevent="handleLogout" class="btn btn-signup">Déconnexion</a>
+            </template>
+          </li>
         </ul>
         
-        <div class="auth-buttons">
+        <div class="auth-buttons" v-if="!isMobileView">
           <template v-if="!isAuthenticated">
             <button class="btn btn-login"><a href="/login">Connexion</a></button>
             <button class="btn btn-signup"><a href="/choixprofile">Inscription</a></button>
@@ -43,7 +54,6 @@
     </header>
   </div> 
 </template>
-
 <script>
 import logos from '../../images/logos.jpg';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -60,7 +70,8 @@ export default {
       faBars,
       faSignOutAlt,
       isAuthenticated: !!localStorage.getItem('apprenant_connected'),
-      isMenuOpen: false
+      isMenuOpen: false,
+      isMobileView: false
     };
   },
   methods: {
@@ -79,17 +90,24 @@ export default {
     },
     toggleMenu() {
       this.isMenuOpen = !this.isMenuOpen;
+    },
+    checkScreenSize() {
+      this.isMobileView = window.innerWidth <= 768;
     }
   },
   mounted() {
     this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
+    this.checkScreenSize();
     window.addEventListener('storage', () => {
       this.isAuthenticated = !!localStorage.getItem('apprenant_connected');
     });
+    window.addEventListener('resize', this.checkScreenSize);
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.checkScreenSize);
   }
 };
 </script>
-
 <style scoped >
 .navbare {
     color: #333;
@@ -129,8 +147,6 @@ export default {
     font-size: 1.2rem;
     font-weight: 450;
 }
-
-
 
 .auth-buttons {
     display: flex;
@@ -203,12 +219,58 @@ export default {
 }
 
 .menu-icon {
-    display: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #333;
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+.mobile-auth-buttons {
+  display: none;
+  flex-direction: column;
+  padding: 1rem 2rem;
+  gap: 0.5rem;
 }
 
+.mobile-auth-buttons .btn {
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem;
+}
+.mobile-auth-buttons .btn-login {
+  background-color: #ddd;
+  color: #333;
+}
+
+.mobile-auth-buttons .btn-login:hover {
+  background-color: #103F69;
+  color: #FFFFFF;
+}
+
+.mobile-auth-buttons .btn-signup {
+  background-color: #103F69; 
+  color: white;
+}
+
+.mobile-auth-buttons .btn-signup:hover {
+  background-color: #0d2e4d;
+}
+
+
+@media (max-width: 768px) {
+  .auth-buttons {
+    display: none;
+  }
+  
+  .mobile-auth-buttons {
+    display: flex;
+  }
+  
+  .nav-links li.mobile-auth-buttons {
+    border-top: 1px solid #ddd;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+  }
+}
 /* Styles pour les écrans plus petits (tablettes, téléphones) */
 @media (max-width: 768px) {
     .menu-icon {
@@ -230,7 +292,11 @@ export default {
         z-index: 99;
         padding: 1rem 0;
     }
-
+    .nav-links :hover {
+      background-color: grey;
+      
+    }
+    
     .nav-links.open {
         display: flex;
     }
