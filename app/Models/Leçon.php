@@ -4,6 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
 class Leçon extends Model
 {
     use HasFactory;
@@ -33,6 +34,6 @@ class Leçon extends Model
 
     public function cour()
     {
-        return $this->belongsTo('App\Models\Cour');
+        return $this->belongsTo('App\Models\Cours');
     }
 }
