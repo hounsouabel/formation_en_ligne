@@ -40,6 +40,10 @@ class CoursController extends Controller
      */
     public function store(Request $request)
     {
+        if (!auth()->user() || !(method_exists(auth()->user(), 'hasRole') && auth()->user()->hasRole('Formateur'))) {
+            return back()->with('error', 'Seuls les formateurs peuvent créer des cours.');
+        }
+
         $validator = Validator::make($request->all(), [
             'titre' => 'required|string|max:255',
             'description' => 'required|string',

@@ -1,4 +1,3 @@
-{{-- filepath: c:\xampp\htdocs\agrivision\resources\views\pages\leçons\lives\create.blade.php --}}
 @include('layout_admin.css')
 
 <body>
@@ -20,15 +19,16 @@
                       <input type="text" name="titre" id="titre" class="form-control" required>
                     </div>
                     <div class="form-group">
-                      <label>Durée</label>
-                      <div class="d-flex align-items-center">
-                        <input type="number" min="0" max="99" name="duree[h]" class="form-control" style="width:70px;" value="00" placeholder="hh" required>
-                        <span class="mx-1">h</span>
-                        <input type="number" min="0" max="59" name="duree[min]" class="form-control" style="width:70px;" value="00" placeholder="mm" required>
-                        <span class="mx-1">min</span>
-                        <input type="number" min="0" max="59" name="duree[s]" class="form-control" style="width:70px;" value="00" placeholder="ss" required>
-                        <span class="mx-1">s</span>
-                      </div>
+                      <label for="description">Description</label>
+                      <textarea name="description" id="description" class="form-control" rows="3" placeholder="Description du live"></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label for="live_link">Lien Google Meet</label>
+                      <input type="url" name="live_link" id="live_link" class="form-control" placeholder="https://meet.google.com/..." required>
+                    </div>
+                    <div class="form-group">
+                      <label for="start_time">Date et heure du live</label>
+                      <input type="datetime-local" name="start_time" id="start_time" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-primary">Créer le live</button>
                   </form>

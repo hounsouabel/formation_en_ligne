@@ -24,18 +24,19 @@ class RefusFormateur extends Notification
         return ['mail'];
     }
 
-    public function toMail($notifiable)
+        public function toMail($notifiable)
     {
         $mail = (new MailMessage)
-            ->subject('Votre demande de formateur a été refusée')
+            ->subject('❌ Refus de votre demande Formateur Agrivision')
             ->greeting('Bonjour ' . $this->formateur->prenom . ' ' . $this->formateur->nom . ',')
-            ->line('Nous sommes au regret de vous informer que votre demande pour devenir formateur a été refusée.');
+            ->line('Nous sommes au regret de vous informer que votre demande pour devenir formateur sur Agrivision a été refusée.');
 
         if ($this->motif) {
-            $mail->line('Motif du refus : ' . $this->motif);
+            $mail->line('**Motif du refus :** ' . $this->motif);
         }
 
-        $mail->line('Vous pouvez contacter l\'administration pour plus d\'informations.');
+        $mail->line('Vous pouvez contacter l\'administration pour plus d\'informations ou pour toute question complémentaire.')
+            ->salutation('L’équipe Agrivision');
 
         return $mail;
     }

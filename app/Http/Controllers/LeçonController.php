@@ -356,26 +356,63 @@ public function createLive()
  */
 public function storeLive(Request $request)
 {
+
     $request->validate([
         'titre' => 'required|string|max:255',
-        'duree' => 'required|array',
-        'duree.h' => 'required|numeric|min:0|max:99',
-        'duree.min' => 'required|numeric|min:0|max:59',
-        'duree.s' => 'required|numeric|min:0|max:59',
+        'description' => 'nullable|string|max:1000',
+        'live_link' => 'required|url',
+        'start_time' => 'required|date', // Ajouté ici
     ]);
-
-    $duree = str_pad($request->duree['h'], 2, '0', STR_PAD_LEFT) . 'h'
-           . str_pad($request->duree['min'], 2, '0', STR_PAD_LEFT) . 'min'
-           . str_pad($request->duree['s'], 2, '0', STR_PAD_LEFT) . 's';
 
     \App\Models\Leçon::create([
         'titre' => $request->titre,
+        'description' => $request->description,
         'contenu' => 'live',
-        'live_link' => $this->generateLiveLink(),
-        'duree' => $duree,
+        'live_link' => $request->live_link,
+        'start_time' => $request->start_time, // Ajouté ici
+        'is_publie' => false,
+        'user_id' => auth()->id(), // <-- Ajoute cette ligne
+
     ]);
 
     return redirect()->route('leçons.lives.index')->with('success', 'Leçon live créée avec succès.');
+}
+
+public function publishLive($id)
+{
+    $lecon = \App\Models\Leçon::where('contenu', 'live')->findOrFail($id);
+    $lecon->update(['is_publie' => true]);
+    return redirect()->route('leçons.lives.index')->with('success', 'Leçon live publiée avec succès.');
+}
+
+/**
+ * Afficher la liste des leçons lives pour le front-end.
+ */
+public function frontLives()
+{
+    $lives = Leçon::with(['user'])
+        ->where('contenu', 'live')
+        ->where('is_publie', true)
+        ->get()
+        ->map(function($live) {
+            return [
+                'id' => $live->id,
+                'title' => $live->titre,
+                'description' => $live->description,
+                'link' => $live->live_link,
+                'start_time' => $live->start_time,
+                'user' => $live->user ? [
+                    'nom' => $live->user->nom,
+                    'prenom' => $live->user->prenom,
+                    'photo_url' => $live->user->photo_url,
+                    'domaine_formation' => $live->user->domaine_formation,
+                ] : null,
+            ];
+        });
+
+    return inertia('LivePage', [
+        'lives' => $lives,
+    ]);
 }
 
 /**

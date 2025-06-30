@@ -16,6 +16,9 @@ class Leçon extends Model
         'document_url',
         'live_link',
         'duree',
+        'description',
+        'is_publie',
+        'start_time',
         'module_id',
         'cour_id',
     ];
@@ -35,5 +38,10 @@ class Leçon extends Model
     public function cour()
     {
         return $this->belongsTo('App\Models\Cours');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'user_id');
     }
 }

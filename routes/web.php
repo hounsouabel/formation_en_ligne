@@ -86,10 +86,6 @@ Route::get('/certificate', function () {
     return Inertia::render('Certificate');
 });
 
-Route::get('/live', function () {
-    return Inertia::render('LivePage');
-});
-
 Route::get('/videopage', function () {
     return Inertia::render('VideoPage');
 });
@@ -220,7 +216,9 @@ Route::prefix('lecons/lives')->name('leçons.lives.')->group(function () {
     Route::get('/create', [LeçonController::class, 'createLive'])->name('create');
     Route::post('/', [LeçonController::class, 'storeLive'])->name('store');
     Route::delete('/{id}', [LeçonController::class, 'destroyLive'])->name('destroy');
+    Route::patch('/{id}/publish', [LeçonController::class, 'publishLive'])->name('publish');
 });
+Route::get('/live', [LeçonController::class, 'frontLives'])->name('live');
 
 Route::post('/register-apprenant', [ApprenantController::class, 'register'])->name('apprenant.register');
 

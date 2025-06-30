@@ -27,10 +27,16 @@ class CodeVerificationFormateur extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->subject('Votre code de vérification formateur')
+            ->subject('🎓 Votre code de vérification Formateur Agrivision')
             ->greeting('Bonjour ' . $this->formateur->prenom . ' ' . $this->formateur->nom . ',')
-            ->line('Votre demande pour devenir formateur a été acceptée.')
-            ->line('Voici votre code de vérification :' . $this->code . ' pour finaliser votre inscription.')
-            ->line('Merci de le saisir lors de votre première connexion.');
+            ->line('Félicitations, votre demande pour devenir formateur sur Agrivision a été acceptée !')
+            ->line('Voici votre code de vérification personnel :')
+            ->line('')
+            ->line('➡️ **' . $this->code . '** ⬅️')
+            ->line('')
+            ->action('Finaliser mon inscription', route('login')) // <-- Utilise la route nommée 'login'
+            ->line('Veuillez saisir ce code lors de votre première connexion pour activer votre compte formateur.')
+            ->line('Bienvenue dans la communauté des formateurs Agrivision et merci pour votre engagement !')
+            ->salutation('L’équipe Agrivision');
     }
 }

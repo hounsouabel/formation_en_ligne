@@ -5,45 +5,73 @@
       <div>
         <div>
           <div class="auth-form">
-            <!-- Liste des Lives -->
             <div class="live-header">
-              <h2><font-awesome-icon :icon="faCircle" class="live-icon" /> Formations en Direct – Apprenez en Live !</h2>
+              <h2>
+                <font-awesome-icon :icon="faCircle" class="live-icon" />
+                Formations en Direct – Apprenez en Live !
+              </h2>
             </div>
-            <div class="live-list">
-              <div 
-                v-for="live in ongoingLives" 
-                :key="live.id" 
-                class="live-card"
-              >
-                <div class="live-badge">
-                  <font-awesome-icon :icon="faCircle" class="live-icon" /> EN DIRECT
+
+            <!-- Si aucun live publié -->
+            <div v-if="publishedLives.length === 0" class="empty-message">
+              Aucun live en cours pour le moment.
+            </div>
+
+            <!-- Sinon, affiche le compte à rebours puis le live -->
+            <div v-else>
+              <div v-if="showCountdown" class="countdown-container">
+                <h3 class="countdown-title">
+                  <span class="live-dot"></span>
+                  Le live commence dans :
+                </h3>
+                <div class="countdown-animated">
+                  <span class="countdown-part pulse">{{ countdown.hours }}</span>
+                  <span class="countdown-label">h</span>
+                  <span class="countdown-part pulse">{{ countdown.minutes }}</span>
+                  <span class="countdown-label">min</span>
+                  <span class="countdown-part pulse">{{ countdown.seconds }}</span>
+                  <span class="countdown-label">s</span>
                 </div>
-                <div class="card-content">
-                  <h3>{{ live.title }}</h3>
-                  <p class="live-description">{{ live.description }}</p>
-                  <div class="live-meta">
-                    <span><font-awesome-icon :icon="faUserTie" /> {{ live.trainer }}</span>
-                    <span><font-awesome-icon :icon="faHourglassHalf" /> {{ live.duration }}</span>
+              </div>
+              <div v-else class="live-list">
+                <div 
+                  v-for="live in publishedLives" 
+                  :key="live.id" 
+                  class="live-card"
+                >
+                  <div class="live-badge">
+                    <font-awesome-icon :icon="faCircle" class="live-icon" /> EN DIRECT
                   </div>
-                </div>
-                <div class="live-actions">
-                  <a 
-                    :href="live.link" 
-                    class="join-button"
-                    target="_blank"
-                  >
-                    Rejoindre
-                  </a>
-                  <span class="live-time">
-                    <font-awesome-icon :icon="faClock" /> {{ live.startTime }}
-                  </span>
+                  <div class="card-content">
+                    <h3>{{ live.title }}</h3>
+                    <p class="live-description">{{ live.description }}</p>
+                    <div class="live-meta course-instructor">
+                      <img :src="live.user?.photo_url || '/images/default-avatar.jpeg'" alt="Formateur" style="width:32px;height:32px;border-radius:50%;margin-right:8px;">
+                        <div class="instructor-info">
+                          <strong>Formateur :</strong>
+                            <span>
+                              {{ live.user ? live.user.nom + ' ' + live.user.prenom : 'Auteur inconnu' }}
+                            </span>
+                            <div style="font-size:0.85em;color:#888;">
+                            {{ live.user?.domaine_formation || '' }}
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+                  <div class="live-actions">
+                    <a 
+                      v-if="live.link"
+                      :href="live.link" 
+                      class="join-button"
+                      target="_blank"
+                    >
+                      Rejoindre
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <p v-if="ongoingLives.length === 0" class="empty-message">
-              Aucun live en cours pour le moment.
-            </p>
           </div>
         </div>
       </div>
@@ -56,7 +84,7 @@
 import NavBar from '/resources/js/Pages/NavBar.vue';
 import Footer from '/resources/js/Pages/Footer.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { faClock, faCircle, faUserTie, faHourglassHalf } from '@fortawesome/free-solid-svg-icons';
+import { faCircle, faUserTie } from '@fortawesome/free-solid-svg-icons';
 
 export default {
   name: 'LivePage',
@@ -65,50 +93,66 @@ export default {
     Footer,
     FontAwesomeIcon
   },
+  props: {
+    lives: {
+      type: Array,
+      default: () => []
+    }
+  },
   data() {
     return {
-      lives: [
-        {
-          id: 1,
-          title: "Marketing Digital Avancé",
-          description: "Maîtrisez les outils Google Ads et Facebook Business avec des cas pratiques concrets pour booster vos campagnes.",
-          trainer: "Jean Dupont",
-          duration: "1h30",
-          link: "https://meet.google.com/abc-xyz",
-          status: "ongoing",
-          startTime: "14:00"
-        },
-        {
-          id: 2,
-          title: "Gestion de Projet Agile",
-          description: "Découvrez comment implémenter Scrum dans vos projets avec des retours d'expérience d'experts du secteur.",
-          trainer: "Marie Martin",
-          duration: "2h",
-          link: "https://meet.google.com/def-uvw",
-          status: "ongoing",
-          startTime: "16:00"
-        },
-        {
-          id: 3,
-          title: "Développement Web Moderne",
-          description: "Apprenez Vue.js et Tailwind CSS à travers un projet pratique de création de tableau de bord administrateur.",
-          trainer: "Thomas Lambert",
-          duration: "1h45",
-          link: "https://meet.google.com/ghi-rst",
-          status: "ongoing",
-          startTime: "10:00"
-        }
-      ],
-      faClock,
+      countdown: {
+        hours: '00',
+        minutes: '00',
+        seconds: '00'
+      },
+      showCountdown: true,
+      countdownInterval: null,
+      liveStarted: false,
       faCircle,
-      faUserTie,
-      faHourglassHalf
+      faUserTie
     };
   },
   computed: {
-    ongoingLives() {
-      return this.lives.filter(live => live.status === 'ongoing');
+    publishedLives() {
+      return this.lives;
+    },
+    nextLive() {
+      // On prend le premier live publié (ou adapte selon ton besoin)
+      return this.publishedLives.length > 0 ? this.publishedLives[0] : null;
     }
+  },
+  mounted() {
+  if (this.nextLive && this.nextLive.start_time) {
+    this.startCountdown();
+  } else {
+    this.showCountdown = false;
+    this.liveStarted = true;
+  }
+},
+methods: {
+  startCountdown() {
+    const startTime = new Date(this.nextLive.start_time).getTime();
+    this.countdownInterval = setInterval(() => {
+      const now = Date.now();
+      let diff = Math.floor((startTime - now) / 1000);
+      if (diff <= 0) {
+        this.showCountdown = false;
+        this.liveStarted = true;
+        clearInterval(this.countdownInterval);
+        return;
+      }
+      const hours = Math.floor(diff / 3600);
+      const minutes = Math.floor((diff % 3600) / 60);
+      const seconds = diff % 60;
+      this.countdown.hours = String(hours).padStart(2, '0');
+      this.countdown.minutes = String(minutes).padStart(2, '0');
+      this.countdown.seconds = String(seconds).padStart(2, '0');
+    }, 1000);
+  }
+},
+  beforeDestroy() {
+    if (this.countdownInterval) clearInterval(this.countdownInterval);
   }
 };
 </script>
@@ -212,7 +256,7 @@ h3 {
   padding: 0.4rem 0.8rem;
   font-size: 0.8rem;
   border-radius: 6px;
-  background: var(--primary-color);
+  background: var(--primary-color, #2563eb);
   color: white;
   text-decoration: none;
   transition: background 0.2s;
@@ -250,4 +294,102 @@ h3 {
     align-self: flex-end;
   }
 }
+.countdown-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 3rem 0 2rem 0;
+  background: linear-gradient(90deg, #e0e7ff 0%, #f0fdfa 100%);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(30,67,110,0.08);
+  padding: 2.5rem 1.5rem 2rem 1.5rem;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.countdown-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #17436e;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff3b3b 60%, #ffbaba 100%);
+  box-shadow: 0 0 12px 2px #ff3b3b88;
+  animation: blink 1.2s infinite alternate;
+  margin-right: 0.5rem;
+}
+
+@keyframes blink {
+  0% { opacity: 1; box-shadow: 0 0 12px 2px #ff3b3b88;}
+  100% { opacity: 0.6; box-shadow: 0 0 24px 8px #ff3b3b44;}
+}
+
+.countdown-animated {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Roboto Mono', 'Consolas', monospace;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #17436e;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+.countdown-part {
+  display: inline-block;
+  min-width: 70px;
+  text-align: center;
+  background: linear-gradient(90deg, #103F69 0%, #E1E1D6 100%);
+  color: #fff;
+  border-radius: 12px;
+  margin: 0 0.1em;
+  box-shadow: 0 2px 16px #103F69 22%;
+  animation: pulse 1s infinite;
+  transition: background 0.3s;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 2px 16px #2563eb22;}
+  50% { transform: scale(1.08); box-shadow: 0 4px 32px #38bdf866;}
+  100% { transform: scale(1); box-shadow: 0 2px 16px #2563eb22;}
+}
+
+.countdown-label {
+  font-size: 1.2rem;
+  color: #17436e;
+  font-weight: 600;
+  margin: 0 0.1em;
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .countdown-animated {
+    font-size: 2rem;
+  }
+  .countdown-part {
+    min-width: 40px;
+    font-size: 1.2em;
+  }
+  .countdown-container {
+    padding: 1.2rem 0.5rem 1rem 0.5rem;
+  }
+  }
 </style>
